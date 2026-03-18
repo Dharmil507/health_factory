@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "custom_css": [
+        ".page-header {padding-top: 140px;}",
+        ".page-header nav.sf-breadcrumb {display: none;}",
+        ".page-header .page-header__breadcrumb {display: none;}",
+        "@media only screen and (max-width: 768px) {.page-header {padding-top: 110px; }}"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

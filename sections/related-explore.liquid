@@ -1,0 +1,402 @@
+{% style %}
+
+#shopify-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  {% if section.settings.color_background != blank %}
+    background-color: {{ section.settings.color_background }};
+  {% endif %}
+  {% if section.settings.color_text != blank %}
+    color: {{ section.settings.color_text }};
+  {% endif %}
+  overflow: hidden;
+  .common-pagination {
+        position: relative;
+        margin-top: 24px;
+        justify-content: center;
+        span.swiper-pagination-bullet {
+            background: #682A2F !important;
+            &::after{
+                 background: #682A2F !important;
+            }
+        }  
+        span.swiper-pagination-bullet.swiper-pagination-bullet-active{
+            background: hsl(355deg 42% 29% / 20%) !important;
+        }
+  }
+}
+
+h3.related-title {
+  color:#682A2F !important;
+    max-width: 300px;
+    margin: auto;
+}
+.ml-card img {
+    max-height: 350px;
+    min-height: 350px;
+    object-fit: cover;
+}
+@media(max-width:768px){
+   #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.mobile_padding_top }}px;
+    padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+  }
+}
+
+{% endstyle %}
+
+
+<section class="more-like-section" id="section-{{ section.id }}">
+  <div class="page-width container-related">
+
+    <div class="top-header">
+      {% if section.settings.main_title != blank %}
+        <h2 class="ml-title">{{ section.settings.main_title }}</h2>
+      {% endif %}
+<a class="ml-explore-btn desktop" id="explore-btn-desktop-{{ section.id }}">
+ <span> {{ section.settings.pagination_text }}</span>
+</a>
+    </div>
+
+    {% if section.settings.sub_title != blank %}
+      <p class="ml-subtitle">{{ section.settings.sub_title }}</p>
+    {% endif %}
+
+    <!-- SINGLE SWIPER ALWAYS ACTIVE -->
+    <div class="swiper ml-swiper" id="swiper-{{ section.id }}">
+      <div class="swiper-wrapper">
+
+        {% for block in section.blocks %}
+          <div class="swiper-slide ml-slide {% if forloop.index > 3 %}locked-slide{% endif %}">
+            <div class="ml-card">
+
+              <img src="{{ block.settings.card_image | image_url: width: 500 }}" alt="">
+
+              <p class="related-p">{{ block.settings.card_text }}</p>
+
+              <h3 class="related-title">{{ block.settings.card_title }}</h3>
+
+            </div>
+          </div>
+        {% endfor %}
+
+      </div>
+<div class="paginate">
+      <div class="swiper-pagination mobile-only common-pagination"></div></div>
+
+    </div>
+<a class="ml-explore-btn mobile" id="explore-btn-mobile-{{ section.id }}">
+  {{ section.settings.pagination_text }}
+</a>
+  </div>
+</section>
+
+
+
+<style>
+
+.more-like-section {
+  padding: 40px 0;
+}
+
+.ml-title {
+  font-family: 'obviouslynarrow_bold';
+  font-weight: 470;
+  font-size: 56px;
+  text-transform: uppercase;
+  color:#682A2F !important;
+}
+
+.page-width.container-related {
+  padding: 0px 80px;
+}
+
+.ml-subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.ml-explore-btn.mobile{display:none}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+/* EXPLORE BUTTON */
+.ml-explore-btn {
+  font-family: 'obviouslynarrow_bold';
+  font-weight: 470;
+  font-size: 18px;
+  background:#682A2F;
+  padding: 16px 55px 22px;
+  color:#FFFFFF;
+  border-radius: 50px;
+  cursor: pointer;
+  max-height:60px;
+}
+
+/* CARD DESIGN */
+.ml-card {
+  border-radius: 10px;
+  text-align: center;
+}
+
+.ml-card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+p.related-p {
+  font-family: 'obviouslynarrow_bold';
+  font-weight: 470;
+  font-size: 20px;
+  text-align: center;
+  text-transform: uppercase;
+  background: #FFD57B;
+  width: 159px;
+  margin: 24px auto 8px;
+  padding: 2px 6px 8px;
+  color:#682A2F;
+}
+
+/* YOUR ORIGINAL BORDER SYSTEM */
+.ml-card:nth-child(1){ padding-right: 35px; }
+.ml-card:nth-child(3){ padding-left: 35px; }
+
+.ml-card:nth-child(2) {
+    border-left: 2px solid #682A2F33;
+    border-right: 2px solid #682A2F33;
+    border-radius: unset;
+    padding: 0px 35px;
+}
+
+/* Hide slides after 3 until explore */
+.locked-slide {
+  display: none !important;
+}
+
+/* Mobile pagination only */
+.mobile-only {
+  display: none;
+}
+
+
+
+
+@media(min-width: 769px) {
+
+  /* FIRST card of each 3-card row */
+  .swiper-slide:nth-child(3n+1) .ml-card {
+    /* yahan apna CSS likho */
+    padding-right: 35px;
+  }
+
+  /* MIDDLE card (already added by you) */
+  .swiper-slide:nth-child(3n+2) .ml-card {
+    border-left: 2px solid #682A2F33;
+    border-right: 2px solid #682A2F33;
+    padding: 0 35px;
+    border-radius: unset;
+  }
+
+  /* LAST card of each 3-card row */
+  .swiper-slide:nth-child(3n) .ml-card {
+    /* yahan apna CSS likho */
+    padding-left: 35px;
+  
+    border-radius:unset;
+  }
+  h3.related-title{
+    font-size:24px;
+    color:#682a2f!important;
+  }
+}
+/* MOBILE */
+@media(max-width: 768px) {
+
+  .mobile-only {
+    display: block;
+  }
+.ml-explore-btn.mobile{display:block;max-width: 198px;
+        margin: 24px auto 0px;}
+  .ml-card:nth-child(1),
+  .ml-card:nth-child(2),
+  .ml-card:nth-child(3) {
+    padding: 0;
+    border: none;
+  }
+.top-header {display:unset;}
+.ml-title{text-align:center;        margin: 0px 0px 32px;}
+
+.ml-explore-btn.desktop{display:none;}
+.page-width.container-related{padding:0px 16px;}
+p.related-p{font-size:18px;margin: 20px auto 10px;}
+.related-title{font-size:20px;}
+.more-like-section .paginate {max-width:200px;margin:0 auto;}
+    .swiper .swiper-pagination{display:flex;}
+    .ml-title{font-size:32px !important;}
+    .ml-explore-btn{font-size;16px;}
+ 
+}
+
+.blog-product-card {
+    margin-top: -30px;
+}
+button.pc-btn {
+    line-height: 100%;
+}
+h3.pc-top-title {
+    margin-bottom: 16px;
+}
+</style>
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  let swiper = new Swiper(`#swiper-{{ section.id }}`, {
+    slidesPerView: 1,
+    spaceBetween: 0,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    breakpoints: {
+       0: {
+        slidesPerView: 1,
+        spaceBetween: 16,
+      },
+      769: {
+        slidesPerView: 3,
+        pagination: false,
+      }
+    }
+  });
+
+  function unlockSlides() {
+    document
+      .querySelectorAll("#swiper-{{ section.id }} .locked-slide")
+      .forEach(slide => slide.classList.remove("locked-slide"));
+
+    if (desktopBtn) desktopBtn.style.display = "none";
+    if (mobileBtn) mobileBtn.style.display = "none";
+
+    swiper.update();
+  }
+
+  const desktopBtn = document.getElementById("explore-btn-desktop-{{ section.id }}");
+  const mobileBtn = document.getElementById("explore-btn-mobile-{{ section.id }}");
+
+  if (desktopBtn) desktopBtn.addEventListener("click", unlockSlides);
+  if (mobileBtn) mobileBtn.addEventListener("click", unlockSlides);
+
+});
+</script>
+
+
+{% schema %}
+{
+  "name": "More Like This",
+  "settings": [
+    {
+      "id": "main_title",
+      "type": "text",
+      "label": "Main Title"
+    },
+    {
+      "id": "sub_title",
+      "type": "text",
+      "label": "Sub Title"
+    },
+    {
+      "id": "pagination_text",
+      "type": "text",
+      "label": "Explore Button Text",
+      "default": "Explore All"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Padding Bottom",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Padding Top",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Padding Bottom",
+      "default": 10
+    },
+    {
+      "id": "color_background",
+      "type": "color",
+      "label": "Background Color"
+    },
+    {
+      "id": "color_text",
+      "type": "color",
+      "label": "Text Color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "id": "card_image",
+          "type": "image_picker",
+          "label": "Image"
+        },
+        {
+          "id": "card_title",
+          "type": "text",
+          "label": "Title"
+        },
+        {
+          "id": "card_text",
+          "type": "text",
+          "label": "Description"
+        },
+        {
+          "id": "card_link",
+          "type": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "More Like This"
+    }
+  ]
+}
+{% endschema %}

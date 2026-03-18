@@ -1,0 +1,180 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "disabled": true,
+      "settings": {}
+    },
+    "ef72ef45-9c00-409f-9b89-b8e0f7c91b54": {
+      "type": "slider",
+      "blocks": {
+        "template--15741606887633__ef72ef45-9c00-409f-9b89-b8e0f7c91b54-1685514134d405a079-0": {
+          "type": "slider_item",
+          "settings": {
+            "background": "shopify://shop_images/More-Bread-with-Pleasure_Desktop.jpg",
+            "mb_background": "shopify://shop_images/Home-Supscription_Mobile.png",
+            "content_in_container": false,
+            "content_position": "center middle",
+            "text_alignment": "center",
+            "text_size": "medium",
+            "text_color": "black",
+            "subheading": "",
+            "title": "",
+            "description": "",
+            "image_link": "#shopify-section-template--15741606887633__91205cc2-48b7-41c2-87b0-c1acc3523e9f",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "sf__btn-primary",
+            "button_size": "",
+            "show_footer": false,
+            "footer_alignment": "end",
+            "footer_text": "New Collection",
+            "footer_button": "Shop Now",
+            "footer_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15741606887633__ef72ef45-9c00-409f-9b89-b8e0f7c91b54-1685514134d405a079-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "w-full",
+        "slideshow_height": "adapt",
+        "show_overlay": false,
+        "dots_position": "bottom",
+        "dots_color": "dark",
+        "show_dots": true,
+        "show_arrows": false,
+        "autorotate": false,
+        "autorotate_speed": 5,
+        "use_content_above": false,
+        "custom_class": "subscribe-now-button"
+      }
+    },
+    "7e63c4b4-801d-4d80-a421-e89d1357457a": {
+      "type": "slider",
+      "blocks": {
+        "template--15741606887633__7e63c4b4-801d-4d80-a421-e89d1357457a-1685514134d405a079-0": {
+          "type": "slider_item",
+          "settings": {
+            "background": "shopify://shop_images/desktop-banner.png",
+            "content_in_container": false,
+            "content_position": "center middle",
+            "text_alignment": "center",
+            "text_size": "medium",
+            "text_color": "black",
+            "subheading": "",
+            "title": "",
+            "description": "",
+            "image_link": "",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "sf__btn-primary",
+            "button_size": "",
+            "show_footer": false,
+            "footer_alignment": "end",
+            "footer_text": "New Collection",
+            "footer_button": "Shop Now",
+            "footer_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15741606887633__7e63c4b4-801d-4d80-a421-e89d1357457a-1685514134d405a079-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "w-full",
+        "slideshow_height": "adapt",
+        "show_overlay": false,
+        "dots_position": "bottom",
+        "dots_color": "dark",
+        "show_dots": false,
+        "show_arrows": false,
+        "autorotate": false,
+        "autorotate_speed": 5,
+        "use_content_above": false,
+        "custom_class": ""
+      }
+    },
+    "join_club_MMRpk7": {
+      "type": "Join_club",
+      "name": "Join Club Banner",
+      "settings": {
+        "custom_class": "",
+        "text1": "Join The health",
+        "text2": "factory Club",
+        "image": "shopify://shop_images/Vector_9.webp",
+        "join1": "Join the THF community. For the freshest loaves, insider offers, early updates and early access to new launches.",
+        "image1": "shopify://shop_images/Vector_10.webp",
+        "join2": "Subscribe Now",
+        "image2": "shopify://shop_images/Group_80.webp",
+        "href": "",
+        "padding_top": 160,
+        "padding_bottom": 160,
+        "laptop_padding_top": 140,
+        "laptop_padding_bottom": 140,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "color_text": "#682a2f",
+        "color_background": "#ffffff"
+      }
+    },
+    "91205cc2-48b7-41c2-87b0-c1acc3523e9f": {
+      "type": "featured-collection",
+      "custom_css": [
+        ".container-fluid {margin-bottom: 0;}"
+      ],
+      "settings": {
+        "cc": "subcribe-grid",
+        "heading": "Subscription available only for Mumbai and Delhi locations.",
+        "subheading": "",
+        "description": "",
+        "header_alignment": "center",
+        "container": "container-fluid",
+        "background_color": "rgba(0,0,0,0)",
+        "collection": "shop-all",
+        "enable_flashsale": false,
+        "show_countdown": false,
+        "product_to_show": 8,
+        "items_per_row": 5,
+        "item_gap": 30,
+        "pcard_layout": "",
+        "pcard_image_ratio": "",
+        "show_vendor": false,
+        "hide_title": false,
+        "enable_slider": false,
+        "show_pagination": false,
+        "show_navigation": false,
+        "button_type": "link",
+        "button_text": "",
+        "button_style": "sf__btn-primary",
+        "button_size": "",
+        "infinite_load": false,
+        "max_page_load": 3,
+        "use_scroll_mobile": true,
+        "item_gap_mobile": 16,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": "subscribe-featured-collection"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ef72ef45-9c00-409f-9b89-b8e0f7c91b54",
+    "7e63c4b4-801d-4d80-a421-e89d1357457a",
+    "join_club_MMRpk7",
+    "91205cc2-48b7-41c2-87b0-c1acc3523e9f"
+  ]
+}

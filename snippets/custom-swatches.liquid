@@ -1,0 +1,408 @@
+{%- if customer -%}
+  {%- for address in customer.addresses -%}
+    {%- assign pincode = address.zip -%}
+    {%- break -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- capture payment_block -%}
+<input type="hidden" name="product-type" id="product-type" value="{{ product.type }}">
+<div class="purchase-section{% if product.variants.size > 1 %} multiple{% endif %}">
+  <div class="purchase">
+    {% unless product.available %}
+      <p>{{ 'products.product.sold_out_html' | t }}</p>
+    {% else %}
+      <button id="custom-add-to-cart" onclick="validate_fields();" class="sf__btn sf__btn-primary custom-add-to-cart" type="button">
+        <span>{{"products.product.add_to_cart" | t}}</span>
+      </button>
+      <div id="cart-animation" style="display:none">1</div>
+    {% endunless %}
+  </div>
+  <div class="product-price-showing" style="display: none;margin-top : 25px">
+    <p class="text-color-regular-price" style="display: block; font-weight: bold;margin-bottom: 10px;">Subscription Price</p>
+    <div class="price-wrapper inline-flex items-center flex-wrap">
+      <span class="price f-price-item f-price-item--sale text-xl md:text-2xl prod__price text-color-regular-price"></span>
+      <span class="compare-at-price"></span>
+      <span class="discount-amount-wrap" style="display: none;">
+        <span class="prod__tag-discounted f-badge f-badge--sale py-0.5 px-2 ml-3 font-medium rounded-xl prod__tag prod__tag-saving">
+          Save <span class="discount-amount font-medium" data-saved-price=""></span>%
+        </span>
+      </span>
+    </div>
+  </div>
+</div>
+{%- endcapture -%}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign current_variant_price = current_variant.price | times:1 -%}
+{%- assign current_variant_compare_price = current_variant.compare_at_price | times:1 -%}
+{%- if current_variant_compare_price > current_variant_price -%}
+  {%- assign current_variant_discount = current_variant_compare_price | minus: current_variant_price | times: 100.0 | divided_by: current_variant_compare_price | money_without_currency | times: 100 | remove: '.0' %}
+{%- endif -%}
+<div class="custom_purchase_wrapper">
+  {% comment %}
+  {%- for option in product.options -%}
+    {%- assign option_index = forloop.index0 -%}
+    {%- assign option_handle = option | handleize -%}
+    {%- if option_handle == 'bread' -%}
+      <div class="selector-wrapper" style="display:block;">
+        <label>Type</label>
+        <select name="custom_bread" data-index="0" class="custom-single-option-selector">
+          {% assign values = '' %}
+          {% for variant in product.variants %}
+            {% assign value_handle = variant.options[option_index] | handleize %}
+            {% unless value_handle contains 'one-time' %}
+              {% assign value = variant.options[option_index] %}
+              {% unless values contains value %}
+                {% assign values = values | join: ',' %}
+                {% assign values = values | append: ',' | append: value %}
+                <option data-index="0" value="{{ value }}">{{ value }}</option>
+              {% endunless %}
+            {% endunless %}
+          {%- endfor -%}
+        </select>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+  {% endcomment %}
+
+  {% assign drop_products = '' %}
+  {%- for pro in collections['all'].products -%}
+  	{%- if pro.type == product.type -%}
+      {%- if drop_products == '' or drop_products == blank -%}
+		{%- assign drop_products = pro.handle -%}
+      {%- else -%}
+  		{%- assign drop_products = drop_products | append: ',' | append: pro.handle  -%}
+  	  {%- endif -%}
+  	{%- endif -%}
+  {%- endfor -%}
+  {% if drop_products != '' and drop_products != blank %}
+    <div class="selector-wrapper" style="display:block;">
+      <label>Type</label>
+      <select name="custom_bread" class="custom-single-option-selector">
+        {% assign drop_products = drop_products | split:',' %}
+        {% for hand in drop_products %}
+          {% assign extra = all_products[hand] %}
+          <option {% if product.handle == hand %} selected="selected" {% endif %} value="{{ extra.url }}">{{ extra.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  {% endif %}
+  <div class="custom_purchase_radios option_one_time" name="postcoderequired">
+    <input name="custom_purchase" id="one_time_purchase" data-value-handle="one_time_purchase" data-option-index="1" data-value="One time purchase" value="One time purchase" type="radio" class="fancy_radio_1" />
+    <label class="fancy_radio_label_1 purchase_option_parent" for="one_time_purchase">
+      One time purchase
+    </label>
+    <span class="priceofirst">{{ product.selected_or_first_available_variant.price | money }}</span>
+    <div class="purchase_subscription_options option_datepicker active">
+      <div class="dated-wrap">
+      <span class="error_message"></span>
+      <div class="custom_radio_flex">
+        <div class="dated-picker-wrap">
+          <span class="custom_heading is-date">Date</span>
+            <div class="custom_radio_grid is-date-icon">
+              
+              {%- comment -%}{% comment %}{% assign seconds = 6 | times: 24 | times: 60 | times: 60 %}
+              {% assign date = 'now' | date: "%s" | plus: seconds | date: "%m/%d/%Y" %} {% endcomment %}
+
+              {% assign dateStart = '2023-03-14' | date: '%s' %}
+              {% assign nowTimestamp = 'now' | date: '%s' %}
+              {% assign diffSeconds = nowTimestamp | minus: dateStart %}
+              {% assign diffDays = diffSeconds | divided_by: 3600 | divided_by: 24 | round | remove : '-' %}
+              {% assign seconds = diffDays | times: 24 | times: 60 | times: 60 %}
+              {%- endcomment -%}
+              {% assign current_time =  'now' |  date : "%H%M" %}
+              {%- if current_time >= "1930" -%}
+                {%- if get_days == 'fri' or get_days == 'Fri' -%}
+                  {% assign seconds = 1 | times: 24 | times: 60 | times: 60 | times: 3 %}
+                  {% assign date = 'now' | date: "%s" | plus: seconds | date: "%d/%m/%Y" %}
+                {%- elsif get_days == 'sat' or get_days == 'Sat' -%}
+                  {% assign seconds = 1 | times: 24 | times: 60 | times: 60 | times: 2 %}
+                  {% assign date = 'now' | date: "%s" | plus: seconds | date: "%d/%m/%Y" %}
+                {%- else -%}
+                  {% assign seconds = 1 | times: 24 | times: 60 | times: 60  | times: 2 %}
+                  {% assign date = 'now' | date: "%s" | plus: seconds | date: "%d/%m/%Y" %}
+                {%- endif -%}
+              {%- else -%}
+                {% assign get_days = "now" | date: "%a" %}
+                {%- if get_days == 'sat' or get_days == 'Sat' -%}
+                    {% assign seconds = 1 | times: 24 | times: 60 | times: 60 | times: 2 %}
+                  {% assign date = 'now' | date: "%s" | plus: seconds | date: "%d/%m/%Y"  %}
+                {%- else -%}
+                  {% assign seconds = 1 | times: 24 | times: 60 | times: 60 %}
+                  {% assign date = 'now' | date: "%s" | plus: seconds | date: "%d/%m/%Y" %}
+                {%- endif -%}
+              {%- endif -%}
+              <input {{ current_time }}-{{ date }} type="text" id="datepicker" name="Date" data-name="properties[Date]" placeholder="DD/MM/YYYY" class="form-control datepicker" value="{{ date }}" readonly />
+            </div>
+            {% render 'date_icon' %}
+          </div>
+        </div>
+        <div class="quantity-wrapper clearfix">
+            <quantity-input class="quantity-input h-[46px] flex border border-color-border rounded {{ class }}" data-product-id="{{ product.id }}">
+              <button
+                      class="quantity-input__button flex items-center justify-center h-[46px] w-[46px]"
+                      type="button"
+                      aria-label="{{ 'products.product.decrease_quantity' | t: title: product.title }}"
+                      data-quantity-selector="decrease"
+                      data-product-id="{{ product.id }}"
+                      name="minus"
+              >
+                  <svg class="w-[12px] h-[12px]" fill="currentColor" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M376 232H8c-4.42 0-8 3.58-8 8v32c0 4.42 3.58 8 8 8h368c4.42 0 8-3.58 8-8v-32c0-4.42-3.58-8-8-8z"/></svg>
+              </button>
+              <input id="quantity" type="text" data-step="1" value="1" maxlength="2" size="2" class="item-quantity" style="border: none;width: 60px;text-align: center;">
+              <button
+                      class="quantity-input__button flex items-center justify-center h-[46px] w-[46px]"
+                      type="button"
+                      aria-label="{{ 'products.product.increase_quantity' | t: title: product.title }}"
+                      data-quantity-selector="increase"
+                      data-product-id="{{ product.id }}"
+                      name="plus"
+              >
+                  <svg class="w-[12px] h-[12px]" fill="currentColor" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M376 232H216V72c0-4.42-3.58-8-8-8h-32c-4.42 0-8 3.58-8 8v160H8c-4.42 0-8 3.58-8 8v32c0 4.42 3.58 8 8 8h160v160c0 4.42 3.58 8 8 8h32c4.42 0 8-3.58 8-8V280h160c4.42 0 8-3.58 8-8v-32c0-4.42-3.58-8-8-8z"/></svg>
+              </button>
+            </quantity-input>          
+      </div>
+      </div>
+      {% assign current_day = "now" | date: "%a" %}
+      {%- if current_day == 'Fri' or current_day == 'Sat' or current_day == 'Sun'  -%}
+        <p class="error" style="margin-top: 15px;color: red;margin-bottom: 0;">Order placed after 7:30 pm will be delivered on Monday</p>
+      {%- else -%}
+        <p class="error" style="margin-top: 15px;color: red;margin-bottom: 0;text-transform: none;">Order placed after 7:30 pm will be delivered the day after tomorrow. We do not deliver on Sunday.</p>
+      {%- endif -%}
+    </div>
+    <div class="custom_payment_block_wrapper">
+      <div class="purchase-section{% if product.variants.size > 1 %} multiple{% endif %}">
+        <div class="purchase">
+          {% unless product.available %}
+          <p>{{ 'products.product.sold_out_html' | t }}</p>
+          {% else %}
+          
+          <button id="custom-add-to-cart" onclick="validate_fields();" class="sf__btn sf__btn-primary custom-add-to-cart" type="button">
+            <span>{{"products.product.add_to_cart"|t}}</span>
+          </button>
+          <div id="cart-animation" style="display:none">1</div>
+          {% endunless %}
+        </div>
+        <span class="one_error_message"></span>
+      </div>
+    </div>
+  </div>
+  
+  {%- unless template.suffix contains 'combo-product' or product.handle == 'zero-maida-pizza-base' -%}
+  <div class="custom_purchase_radios option_subscribe" name="postcoderequired">
+    <input name="custom_purchase" id="subscribe" data-value-handle="subscribe" value="Subscribe" data-option-index="1" data-value="Subscribe" type="radio" class="fancy_radio_1" />
+    <label class="fancy_radio_label_1 purchase_option_parent" for="subscribe">
+    {% if product.handle == 'zero-maida-bombay-pav-x-2-packs'  or product.handle == 'zero-maida-simply-whole-wheat' or product.handle == 'copy-of-zero-maida-bread-simply-whole-wheat' or product.handle == 'zero-maida-multigrain' %}
+      Subscribe
+    {%- elsif product.handle == 'zero-maida-classic-sourdough-bread' or product.handle == 'zero-maida-rye-sourdough-bread' -%}
+      Subscribe and Save
+    {%- elsif product.handle == 'protein-bread-whole-wheat' -%}
+      Subscribe and Save upto 30%
+    {%- elsif product.handle == 'protein-bread-multi-protein' or product.handle == 'multi-protein-lite-vegan'  -%}
+      Subscribe and Save upto 30%      
+    {% else %}
+      Subscribe and Save upto 30%
+    {% endif %}
+    </label>
+   {% for option in product.options %}
+        {% assign option_index = forloop.index0 %}
+        {% assign option_handle = option | handleize %}
+
+        {%- if option_handle == 'purchase' -%}
+          <div class="purchase_subscription_options option_purchase">
+            <span class="custom_heading">
+              Choose your subscription type
+            </span>
+            <span class="error_message"></span>
+
+            <div class="custom_radio_flex">
+              {% assign values = '' %}
+              {% for variant in product.variants %}
+                {% assign value_handle = variant.options[option_index] | handleize %}
+                {% unless value_handle contains 'one-time' %}
+                  {% assign value = variant.options[option_index] %}
+                  {% unless values contains value %}
+                    {% assign values = values | append: ',' | append: value %}
+
+                    <div class="custom_radio_grid">
+                      <input
+                        data-qty="{{ value | split:' ' | first }}"
+                        class="fancy_radio_2"
+                        name="custom_purchase"
+                        type="radio"
+                        data-option-index="{{ option_index }}"
+                        data-value="{{ value }}"
+                        id="custom_purchase_option_{{ value_handle }}"
+                        value="{{ value }}"
+                      />
+
+                      <label
+                        data-weeks-val="{{ value | split:' weeks' | first }}"
+                        class="data-week-value fancy_radio_label_2"
+                        for="custom_purchase_option_{{ value_handle }}">
+                        {{ value }}
+                      </label>
+                    </div>
+
+                  {% endunless %}
+                {% endunless %}
+              {% endfor %}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if option_handle == 'type' -%}
+          <div class="purchase_subscription_options option_type">
+            <span class="custom_heading">
+              Choose your time in a week
+            </span>
+            <span class="error_message"></span>
+
+            <select id="custom_type_select"
+                    class="custom_select"
+                    data-option-index="{{ option_index }}">
+              <option value="">Select frequency</option>
+
+              {% assign values = '' %}
+              {% for variant in product.variants %}
+                {% assign value = variant.options[option_index] %}
+                {% unless values contains value %}
+                  {% assign values = values | append: ',' | append: value %}
+                  <option value="{{ value }}">{{ value }}</option>
+                {% endunless %}
+              {% endfor %}
+            </select>
+            {% render 'accordian_arrow' %}
+          </div>
+        {%- endif -%}
+        <div class="hidden_type_radios" style="display:none;">
+              {% assign values = '' %}
+              {% for variant in product.variants %}
+                {% assign value = variant.options[option_index] %}
+                {% unless values contains value %}
+                  {% assign values = values | append: ',' | append: value %}
+                  <input
+                    type="radio"
+                    name="custom_type"
+                    class="js_hidden_type_radio"
+                    data-option-index="{{ option_index }}"
+                    value="{{ value }}"
+                    id="hidden_type_{{ value | handleize }}">
+                {% endunless %}
+              {% endfor %}
+        </div>
+   {% endfor %}
+    <div class="purchase_subscription_options option_days">
+      <label class="custom_heading">Choose your days</label>
+
+      <select id="days_once" class="days_select" data-qty="1">
+        <option value="">Select day</option>
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+      </select>
+
+      <select id="days_twice" class="days_select" data-qty="2" hidden>
+        <option value="">Select days</option>
+        <option value="Monday & Thursday">Monday & Thursday</option>
+        <option value="Tuesday & Friday">Tuesday & Friday</option>
+        <option value="Wednesday & Saturday">Wednesday & Saturday</option>
+      </select>
+
+      <select id="days_thrice" class="days_select" data-qty="3" hidden>
+        <option value="">Select days</option>
+        <option value="Monday & Wednesday & Friday">Mon / Wed / Fri</option>
+        <option value="Tuesday & Thursday & Saturday">Tue / Thu / Sat</option>
+      </select>
+
+      <select id="days_six" class="days_select" data-qty="6" hidden>
+        <option value="Monday to Saturday">Monday to Saturday</option>
+      </select>
+      {% render 'accordian_arrow' %}
+    </div>
+    <div class="custom_payment_block_wrapper">
+      {{ payment_block }}
+    </div>
+  </div>
+  {%- endunless -%}
+  <button type="button" id="tigger_modal_location" class="choose_location_btn">
+    
+    <span class="deliver_to">
+      <strong> </strong>{% if pincode != blank %}{{ pincode }} <small>(change)</small>{% else %}<small>Choose Location</small>{% endif %}
+    </span>
+    <span class="error_message"></span>
+  </button>
+  <a href="#" data-target="#messages_popup" id="messages_popup_trigger" data-toggle="modal" class="hidden_section">mesage</a>
+</div>
+<div id="messages_popup" class="hidden modal messages_popup quick-shop" role="dialog" aria-hidden="true" tabindex="-1" data-width="800">
+  <div class="city-deliery-msg">
+    <h4 class="heading">Mumbai and Pune</h4>
+    <ul>
+      <li>Orders being placed before 6 pm are eligible for free next-day delivery.</li>
+      <li>For orders being placed post 6 pm, delivery will happen the day after tomorrow.</li>
+    </ul>
+  </div>
+  <div class="city-deliery-msg">
+    <h4 class="heading">Outside Mumbai and Pune</h4>
+    <ul>
+      <li>Orders will be fulfilled in 2-3 days.</li>
+      <li>Orders can be accepted only in multiples of 3 packs.</li>
+      <li>There will be a Rs 50 delivery charge for COD orders outside Mumbai & Pune. </li>
+      <li>For subscription plans please call/ message on <a href="tel:+918169933174">+91 8169933174</a></li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .custom_radio_flex.js_custom_option_once,
+.custom_radio_flex.js_custom_option_twice,
+.custom_radio_flex.js_custom_option_thrice,
+.custom_radio_flex.js_custom_option_six {
+  display: none;
+}
+
+</style>
+<script>
+{% comment %} document.getElementById('custom_type_select').addEventListener('change', function () {
+  const selectedValue = this.value;
+  if (!selectedValue) return;
+  const radio = document.querySelector(
+    '.js_hidden_type_radio[value="' + selectedValue + '"]'
+  );
+  if (radio) {
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+});
+
+const typeSelect = document.getElementById('custom_type_select');
+
+typeSelect.addEventListener('change', function () {
+  const value = this.value.toLowerCase();
+
+  // hide all
+  document.querySelectorAll('.custom_radio_flex.js_custom_option_once, .custom_radio_flex.js_custom_option_twice, .custom_radio_flex.js_custom_option_thrice, .custom_radio_flex.js_custom_option_six')
+    .forEach(el => el.style.display = 'none');
+
+  if (!value) return;
+
+  if (value.includes('once')) {
+    document.querySelector('.js_custom_option_once').style.display = 'flex';
+  } else if (value.includes('twice')) {
+    document.querySelector('.js_custom_option_twice').style.display = 'flex';
+  } else if (value.includes('thrice')) {
+    document.querySelector('.js_custom_option_thrice').style.display = 'flex';
+  } else if (value.includes('six')) {
+    document.querySelector('.js_custom_option_six').style.display = 'flex';
+  }
+});
+typeSelect.addEventListener('change', function () {
+  document.querySelectorAll('input[name="custom_days"]').forEach(radio => {
+    radio.checked = false;
+  });
+}); {% endcomment %}
+
+</script>

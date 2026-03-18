@@ -1,0 +1,463 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "disabled": true,
+      "settings": {}
+    },
+    "clean_hero_zJifYk": {
+      "type": "Clean_hero",
+      "blocks": {
+        "block_UngmUb": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_264_1.webp",
+            "name": "no chemical preservatives"
+          }
+        },
+        "block_bMqw3N": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_264_2.webp",
+            "name": "No Colours"
+          }
+        },
+        "block_dgJtnq": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_264_3.webp",
+            "name": "No Emulsifiers"
+          }
+        },
+        "block_Wz7wm9": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_264_4.webp",
+            "name": "No Palm Oil"
+          }
+        }
+      },
+      "block_order": [
+        "block_UngmUb",
+        "block_bMqw3N",
+        "block_dgJtnq",
+        "block_Wz7wm9"
+      ],
+      "name": "Clean Hero",
+      "settings": {
+        "custom_class": "",
+        "title1": "Promise",
+        "title2": "Clean",
+        "h2image": "shopify://shop_images/Group_213_e3b08492-0955-4c55-9764-2f4047b5800e.webp",
+        "title3": "Label",
+        "title4": "",
+        "image": "shopify://shop_images/Group_292_1_0c9d038f-608b-4c09-bfde-809f2fa4f721.webp",
+        "img1": "shopify://shop_images/Group_3_ac970067-b9b3-4869-8a0f-e26addd9d581.png",
+        "img2": "shopify://shop_images/Group_5_d188edf3-9543-4a3a-ab83-49cb5b2a3507.png",
+        "img3": "shopify://shop_images/Group_458.png",
+        "img4": "shopify://shop_images/Group_1_5690822f-f19c-4b00-9b6b-0dec196a8ed2.png",
+        "padding_top": 160,
+        "padding_bottom": 0,
+        "laptop_padding_top": 140,
+        "laptop_padding_bottom": 0,
+        "mobile_padding_top": 92,
+        "mobile_padding_bottom": 0,
+        "color_text": "#682a2f",
+        "color_background": "#ffd57b"
+      }
+    },
+    "animated_text_facXLQ": {
+      "type": "Animated_text",
+      "blocks": {
+        "block_UyMHWF": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_1_1.png"
+          }
+        },
+        "block_hWQUjq": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_7.png"
+          }
+        },
+        "block_rHNqmb": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_10.png"
+          }
+        },
+        "block_nn8gQ4": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_8.png"
+          }
+        },
+        "block_yicHB6": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_9.png"
+          }
+        }
+      },
+      "block_order": [
+        "block_UyMHWF",
+        "block_hWQUjq",
+        "block_rHNqmb",
+        "block_nn8gQ4",
+        "block_yicHB6"
+      ],
+      "name": "Animated Text",
+      "settings": {
+        "custom_class": "",
+        "title1": "What Does Clean Label Really Mean ?",
+        "desc": "<p>A clean label simply means transparency and simplicity in food products. It focuses on using natural, recognizable ingredients without unnecessary additives, artificial preservatives, or synthetic colors. When you choose clean-label products, you're opting for food that's closer to its natural form, crafted with integrity and mindful nutrition. It’s a movement that empowers consumers to make informed, healthier choices for themselves and their families by knowing exactly what’s on their plate.</p>",
+        "desc2": "",
+        "padding_top": 120,
+        "padding_bottom": 0,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 0,
+        "color_text": "#682a2f",
+        "color_background": ""
+      }
+    },
+    "founder_video_Y6zjLT": {
+      "type": "Founder_video",
+      "blocks": {
+        "block_q9EkqU": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_264_30.png",
+            "title": "no chemical preservatives"
+          }
+        },
+        "block_gkaD3p": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_264_31.png",
+            "title": "No Colours"
+          }
+        },
+        "block_f9DWge": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_264_32.png",
+            "title": "No Palm Oil"
+          }
+        },
+        "block_rWDBGU": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_264_33.png",
+            "title": "No Emulsifiers"
+          }
+        }
+      },
+      "block_order": [
+        "block_q9EkqU",
+        "block_gkaD3p",
+        "block_f9DWge",
+        "block_rWDBGU"
+      ],
+      "name": "Founder Video",
+      "settings": {
+        "custom_class": "",
+        "url": "https://www.youtube.com/embed/PgUMGylOpuQ?si=eI0IGZsmXoWtPHRS",
+        "title": "Our Clean Label Promise",
+        "text1": "",
+        "text2": "",
+        "padding_top": 152,
+        "padding_bottom": 0,
+        "laptop_padding_top": 120,
+        "laptop_padding_bottom": 0,
+        "mobile_padding_top": 52,
+        "mobile_padding_bottom": 0,
+        "color_text": "#ffffff",
+        "color_background": "#682a2f"
+      }
+    },
+    "healthy_claims_3NpcKV": {
+      "type": "Healthy_claims",
+      "blocks": {
+        "block_zrA7nf": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Frame_27.svg",
+            "image1": "shopify://shop_images/Group_270.png",
+            "name": "Water",
+            "text": "<p>Essential for hydrating the flour, activating the gluten, and dissolving the other ingredients to form a dough.</p>"
+          }
+        },
+        "block_CfEfGz": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Frame_20.svg",
+            "image1": "shopify://shop_images/Group_270.png",
+            "name": "Yeast",
+            "text": "<p>A leavening agent that produces carbon dioxide, causing the dough to rise and making the bread light and airy.</p>"
+          }
+        },
+        "block_7z833q": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Frame_23.svg",
+            "image1": "shopify://shop_images/Group_270.png",
+            "name": "Cane Sugar",
+            "text": "<p>Feeds the yeast to enhance fermentation and adds a hint of sweetness.</p>"
+          }
+        },
+        "block_Dqx7gP": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Frame_24.svg",
+            "image1": "shopify://shop_images/Group_270.png",
+            "name": "Salt",
+            "text": "<p>Balances the flavors and strengthens the dough structure.</p>"
+          }
+        },
+        "block_ixb4bV": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Frame_19.svg",
+            "image1": "shopify://shop_images/Group_270.png",
+            "name": "Whole Wheat Flour",
+            "text": "<p>The primary ingredient that provides structure to the bread, with its gluten content responsible for the bread's elasticity.</p>"
+          }
+        },
+        "block_WEgLdn": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Frame_22.svg",
+            "image1": "shopify://shop_images/Group_270.png",
+            "name": "Rice Bran Oil",
+            "text": "<p>Helps keep the bread soft and adds moisture for a better texture.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_zrA7nf",
+        "block_CfEfGz",
+        "block_7z833q",
+        "block_Dqx7gP",
+        "block_ixb4bV",
+        "block_WEgLdn"
+      ],
+      "name": "Healthy Claims",
+      "settings": {
+        "custom_class": "",
+        "title": "Is Your Daily Bread as Healthy as It Claims?",
+        "text": "<p>Traditionally, bread is made using simple and wholesome ingredients: wheat flour, water, yeast, sugar, salt, and sometimes a small amount of oil. Each ingredient plays a crucial role in the bread-making process:</p>",
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 0,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 0,
+        "color_text": "#682a2f",
+        "color_background": ""
+      }
+    },
+    "precaution_section_6cLEif": {
+      "type": "Precaution-section",
+      "blocks": {
+        "block_AFpbee": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_271.png",
+            "name": "Whole Wheat",
+            "text": "<p>Often implies partial use of whole wheat flour but contains refined flour.</p>"
+          }
+        },
+        "block_mfAmfR": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_271.png",
+            "name": "100% Whole Wheat",
+            "text": "<p>Despite the claim, some products include refined flour or other additives.</p>"
+          }
+        },
+        "block_qMXmbL": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_271.png",
+            "name": "Atta Bread/ ”Chakki” Fresh",
+            "text": "<p>Suggests traditional Indian whole wheat flour (atta) but can still contain maida (refined flour).</p>"
+          }
+        },
+        "block_BWJGQ6": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_271.png",
+            "name": "Brown Bread",
+            "text": "<p>Frequently gets its color from caramel or added sugars rather than whole grains.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_AFpbee",
+        "block_mfAmfR",
+        "block_qMXmbL",
+        "block_BWJGQ6"
+      ],
+      "name": "Precaution Section",
+      "settings": {
+        "custom_class": "",
+        "image": "shopify://shop_images/Group_162_2.png",
+        "title": "",
+        "text": "<p>Despite this straightforward recipe, most breads in the market today come with a long list of unnecessary additives, including preservatives, colors, and palm oil, often used to make the bread fluffier and extend its shelf life. This complicates what should be a simple, wholesome food. </p><p><em>Adding to this complexity is the confusing use of terminology by brands:</em></p>",
+        "image1": "shopify://shop_images/Group_271_1.png",
+        "text1": "<p>These misleading claims make it difficult for consumers to identify genuinely healthy options. That’s why at The Health Factory, we chose to name our bread \"Zero Maida,\" which essentially means 100% whole wheat—honest, and free from unnecessary ingredients.</p>",
+        "padding_top": 80,
+        "padding_bottom": 120,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 120,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 60,
+        "color_text": "#682a2f",
+        "color_background": ""
+      }
+    },
+    "creative_faq_RxVBJ8": {
+      "type": "Creative_Faq",
+      "blocks": {
+        "block_REV7HC": {
+          "type": "block",
+          "settings": {
+            "question": "Preservatives Used in Bread Making",
+            "answer": "<p>Preservatives help extend the shelf life of bread by preventing microbial growth and spoilage.</p><ol><li><strong>Calcium Propionate (E282)</strong>Inhibits mold and bacterial growth.<em>EffectsMay cause gastrointestinal discomfort or migraines in sensitive individuals.</em></li><li><strong>Potassium Sorbate (E202)</strong>Prevents mold and yeast formation.<em>EffectsCan cause skin irritation and allergic reactions.</em></li><li><strong>Sodium Benzoate (E211)</strong>Inhibits bacterial growth to prolong shelf life.<em>EffectsLinked to hyperactivity in children and potential hormonal disruption.</em></li><li><strong>Sorbic Acid (E200)</strong>Prevents spoilage and mold growth.<em>EffectsMay cause skin and eye irritation in sensitive individuals.</em></li><li><strong>Sodium Metabisulfite (E223) </strong>Maintains softness and extends shelf life.<em>EffectsCan trigger respiratory issues and allergic reactions, particularly in people with asthma.</em></li></ol>"
+          }
+        },
+        "block_TYMGhK": {
+          "type": "block",
+          "settings": {
+            "question": "Emulsifiers Used in Bread Making",
+            "answer": "<p>Emulsifiers improve the texture, stability, and moisture retention in bread.</p><ol><li><strong>Mono- and Diglycerides (E471)</strong>IUsed to improve bread texture and extend freshness.<em>Effects &gt; May contain trans fat traces, leading to cardiovascular concerns over time.</em></li><li><strong>Diacetyl Tartaric Acid Esters of Mono- and Diglycerides (E472e)</strong>Helps stabilize dough and maintain softness.<em>Effects &gt; Linked to digestive disturbances and potential allergic reactions.</em></li><li><strong>Sodium Stearoyl Lactylate (E481)</strong>Strengthens dough and helps retain bread oisture. <em>Effects &gt; Suspected of interfering with hormonal balance and causing gut health issues.</em></li></ol>"
+          }
+        },
+        "block_XUMBk9": {
+          "type": "block",
+          "settings": {
+            "question": "Colours Used in Bread Making",
+            "answer": "<ol><li><strong>Caramel Coloring (E150a, E150b, E150c, E150d)</strong>Often used to give bread a darker brown color.<em>Effects &gt; Long-term consumption may lead to digestive issues. Some forms (especially E150d) are linked to the presence of 4-methylimidazole, which is a potential carcinogen.</em></li><li><strong>Titanium Dioxide (E171)</strong>Used to provide a white or off-white color to bread, though it's rare in whole wheat or brown bread.<em>Effects &gt; Some studies suggest that titanium dioxide may cause inflammation and potential genotoxicity, which could increase the risk of cancer over time. It is banned in some countries for food use.</em></li><li><strong>Beta-Carotene (E160a)</strong>A natural orange pigment sometimes used to enhance color, often in whole grain breads.<em>Effects &gt; Generally considered safe, but excessive intake may lead to carotenemia, which causes yellowing of the skin.</em></li><li><strong>Annatto (E160b)</strong>A natural coloring agent derived from the seeds of the achiote tree, sometimes used in bread for a yellow or orange tint.<em>EffectsI &gt; In rare cases, it may cause allergic reactions such as rashes or stomach issues.</em></li><li><strong>Paprika Extract (E160c) </strong>Used to enhance the reddish or yellowish hue of bread.<em>Effects &gt; May cause allergic reactions in sensitive individuals, leading to symptoms like rashes or digestive upset.</em></li><li><strong>Red 40 (Allura Red, E129) </strong>Synthetic red dye used in some bread for a more vibrant color, though less common.<em>Effects &gt; Linked to hyperactivity, especially in children, and may cause allergic reactions, such as hives or asthma.</em></li><li><strong>Yellow 5 (Tartrazine, E102) </strong>A synthetic yellow dye sometimes used in bread.<em>Effects &gt; Associated with hyperactivity and behavioral issues in children. Can cause skin rashes and asthma in sensitive individuals.</em></li></ol>"
+          }
+        },
+        "block_JQWig6": {
+          "type": "block",
+          "settings": {
+            "question": "Why Is Palm Oil Widely Used in Bread Making ?",
+            "answer": "<p>Palm oil is a type of vegetable oil derived from the fruit of the oil palm tree. It is widely used in bread making because it’s inexpensive, has a long shelf life, and helps improve the texture and moisture of the bread, making it soft and fluffy. However, there are significant downsides to its use. Palm oil is high in saturated fats, which can increase bad cholesterol levels in the body, raising the risk of heart disease and other health issues when consumed in large amounts.</p><p>At The Health Factory, we prioritize healthier alternatives by using sunflower oil or olive oil in our breads, offering a cleaner and more heart-healthy choice.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_REV7HC",
+        "block_TYMGhK",
+        "block_XUMBk9",
+        "block_JQWig6"
+      ],
+      "name": "Creative Faqs",
+      "settings": {
+        "custom_class": "clean-label-faq",
+        "custom_id": "faq-help",
+        "title": "<p>Bread Red Flags: Ingredients to Avoid.</p>",
+        "text": "<p>When choosing your daily bread, it's essential to look beyond marketing claims and examine the ingredient list. Many commercially produced breads contain additives such as preservatives, emulsifiers, and artificial colors that may pose health risks. These ingredients help improve shelf life, texture, and appearance but can potentially cause gastrointestinal discomfort, allergic reactions, or even hormonal imbalances over time.</p>",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 80,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "color_text": "#682a2f",
+        "color_background": "#f2ede0",
+        "check": true
+      }
+    },
+    "clean_two_block_xT6Dfz": {
+      "type": "Clean-two-block",
+      "blocks": {
+        "block_khTYxf": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_501_4.png",
+            "image1": "shopify://shop_images/Vector_76_1.png",
+            "name": "No Colours"
+          }
+        },
+        "block_KkqUhU": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_501_3.png",
+            "image1": "shopify://shop_images/Vector_84.png",
+            "name": "No Malt Powder"
+          }
+        },
+        "block_yAW8yJ": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_607.png",
+            "image1": "shopify://shop_images/Vector_85.png",
+            "name": "No Palm Oil"
+          }
+        },
+        "block_YreBjF": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_501_2.png",
+            "image1": "shopify://shop_images/Vector_82.png",
+            "name": "No Emulsifiers"
+          }
+        },
+        "block_ddep39": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_500.png",
+            "image1": "shopify://shop_images/Vector_83.png",
+            "name": "No Chemical Preservatives"
+          }
+        }
+      },
+      "block_order": [
+        "block_khTYxf",
+        "block_KkqUhU",
+        "block_yAW8yJ",
+        "block_YreBjF",
+        "block_ddep39"
+      ],
+      "name": "Clean Two Block",
+      "settings": {
+        "custom_class": "",
+        "title": "Reading Labels Right",
+        "text": "<p>Reading labels the right way is a key step in making smarter, healthier choices for your family. At The Health Factory, we believe that transparency is crucial, which is why we encourage you to always check the ingredient list. By doing so, you can easily spot unnecessary preservatives, added sugars, or hidden ingredients that don’t belong in a clean, nourishing diet.</p><p> Labels are more than just a list of what's inside, they give you the power to choose products packed with goodness like whole grains, fiber, and no artificial additives. Make informed decisions, and give your family the healthy, wholesome foods they deserve. It's about choosing quality, because when you choose right, you choose health.</p>",
+        "image": "shopify://shop_images/Group_159_3.png",
+        "image1": "shopify://shop_images/Group_292_3.webp",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 40,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 0,
+        "color_text": "#682a2f",
+        "color_background": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "clean_hero_zJifYk",
+    "animated_text_facXLQ",
+    "founder_video_Y6zjLT",
+    "healthy_claims_3NpcKV",
+    "precaution_section_6cLEif",
+    "creative_faq_RxVBJ8",
+    "clean_two_block_xT6Dfz"
+  ]
+}

@@ -1,0 +1,573 @@
+{% style %}
+
+#shopify-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  {% if section.settings.color_background != blank %}
+    background-color: {{ section.settings.color_background }};
+  {% endif %}
+  {% if section.settings.color_text != blank %}
+    color: {{ section.settings.color_text }};
+  {% endif %}
+  overflow: hidden;
+}
+
+
+#shopify-section-{{ section.id }} {
+
+  background-color: #682A2F;
+
+  color: {{ section.settings.text_color }};
+}
+
+.recipe-container {
+  margin: 0 auto;
+  text-align: center;
+  font-family: 'Avenir Next LT Pro', sans-serif;
+
+}
+
+h2.recipe-heading {
+    font-weight: 470;
+    font-size: 80px !important;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    color: white !important;
+    padding: 120px 0px 78px;
+    font-family: 'obviouslynarrow_bold';
+  }
+
+
+.recipe-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: 72px;
+}
+
+.recipe-tab {
+  cursor: pointer;
+  border: none;
+  background: none;
+
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.recipe-tab img {
+  width: 100px;
+    height: 111px;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.recipe-tab span {
+
+font-weight: 470;
+font-style: Narrow Bold;
+font-size: 20px;
+leading-trim: NONE;
+line-height: 120%;
+letter-spacing: 0%;
+text-align: center;
+text-transform: uppercase;
+color: #682A2F;
+font-family: 'obviouslynarrow_bold';
+}
+
+.recipe-tab.active span {
+  color: {{ section.settings.active_color }};
+    background: #FFD57B;
+    padding: 0px 2px 2px;
+    border-color: #FFF;
+    transform: translate(0%, -60%) rotate(-10deg);
+    display: block;
+}
+
+.recipe-grid {
+  display: grid;
+ grid-template-columns: 1fr 1fr 1fr;
+  row-gap: 60px;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.recipe-card {
+
+
+  transition: all 0.4s ease;
+  opacity: 1;
+}
+.recipe-card:nth-child(3n + 2) {
+  border-left: 1px solid #D9D9D9;
+  border-right: 1px solid #D9D9D9;
+  padding: 0px 35px; /* optional spacing */
+}
+
+.recipe-card:nth-child(3n + 1) {
+    padding-right: 35px;
+}
+.recipe-card:nth-child(3n) {
+padding-left: 35px;
+}
+
+
+.recipe-card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.recipe-card h4 {
+ font-family: Obviously;
+font-weight: 470;
+font-style: Narrow Bold;
+font-size: 24px;
+leading-trim: NONE;
+line-height: 130%;
+letter-spacing: 0%;
+text-align: center;
+text-transform: uppercase;
+font-family: 'obviouslynarrow_bold';
+    max-width: 330px;
+    margin: 8px auto 0px;
+    color:#682A2F !important;
+
+
+}
+.card-info {
+    margin: 24px 0px 0px;
+}
+.wrapper-recipe {
+    background: #FFF9EF;
+    padding: 0px 80px;
+    margin-top:-80px;
+}
+
+.recipe-card p {
+font-family: Obviously;
+font-weight: 470;
+font-style: Narrow Bold;
+font-size: 20px;
+leading-trim: NONE;
+line-height: 120%;
+letter-spacing: 0%;
+text-align: center;
+text-transform: uppercase;
+background: #FFD57B;
+color:#682A2F;
+max-width:185px;
+padding:2px 8px 6px;
+margin:0 auto;
+font-family: 'obviouslynarrow_bold';
+
+}
+.recipe-pagination button {
+    opacity: 0.5;
+}
+
+.recipe-pagination button.active {
+    opacity: 1;
+}
+/* Animation fade */
+.recipe-fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.recipe-fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ----------------- */
+.recipe-pagination button {
+  margin: 0 6px;
+
+ 
+  background: white;
+  color: #682A2F;
+  cursor: pointer;
+  font-family: 'obviouslynarrow_bold';
+}
+
+.recipe-pagination button.active {
+  color: #682A2F;
+ 
+}
+.recipe-pagination {
+       max-width: 380px;
+       margin: 80px auto 0px;
+    background:#FFFFFF;
+    padding:20px 0px;
+    border-radius: 50px;
+        display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+.recipe-pagination button {
+  border: none;
+  background: white;
+
+  border-radius: 50px;
+  cursor: pointer;
+font-family: Quicksand;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 20px;
+line-height: 120%;
+letter-spacing: 0%;
+
+}
+button.prev-btn {
+    margin: 0px 0px 0px 0px;
+    background: #FFD57B;
+    padding: 20px;
+      padding: 16px 15px;
+}
+button.next-btn {
+    margin: 0px 0px 0px 0px;
+     background: #FFD57B;
+    padding: 16px 15px;
+}
+
+.recipe-pagination button svg {
+  vertical-align: middle;
+}
+
+.recipe-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+/* Mobile */
+@media (max-width: 768px) {
+  .recipe-tabs {
+    gap: 12px;
+  }
+  .recipe-tab img {
+    width: 64px;
+    height: 64px;
+    object-fit:cover;
+    margin:0;
+  }
+  .recipe-tab span {
+    font-size: 14px;
+  }
+
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.mobile_padding_top }}px;
+    padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+  }
+.recipe-grid {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+}
+.recipe-card:nth-child(3n + 2) {
+  padding:unset;
+  border:unset;
+}
+.recipe-card:nth-child(3n + 1) {
+    padding-right:unset;
+     border:unset;
+}
+.recipe-card:nth-child(3n) {
+    padding:unset;
+    border:unset;
+}
+
+.wrapper-recipe{padding:16px;}
+.wrapper-recipe {
+    transform: translate(0px, -20px);}
+
+ 
+ .recipe-tabs {
+  display: flex;
+  flex-wrap: nowrap;       /* disable wrap properly */
+  overflow-x: auto;        /* enable horizontal scroll */
+  -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+  gap: 14px;
+  padding-bottom: 6px;     /* avoid cut-off */
+  scrollbar-width: none;   /* Firefox hide scrollbar */
+    margin: 0px 0px 40px;
+    justify-content: flex-start;
+}
+
+/* Hide scrollbar — Chrome, Safari, Edge */
+.recipe-tabs::-webkit-scrollbar {
+  display: none;
+} 
+.recipe-tab {
+    flex-shrink: 0;}
+.recipe-card p{
+  font-size:18px;
+  max-width: 144px;
+}
+.card-info {
+    margin: 20px 0px 0px;
+}
+.recipe-card h4 {margin:10px 0px 0px;padding: 0px 20px; max-width:374px;}
+.recipe-pagination {
+       max-width: 380px;
+       margin: 32px auto 0px;
+       gap: 24px;
+      
+      }
+}
+{% endstyle %}
+
+<section class="recipe-container">
+  {% if section.settings.heading != blank %}
+    <h2 class="recipe-heading">{{ section.settings.heading }}</h2>
+  {% endif %}
+
+<div class="image-berge"><img src="https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Group_1_847f7136-b5aa-4ee8-9bc0-a9f81ed9de78.png?v=1763111683"> </div>
+
+<div class="wrapper-recipe">
+  <!-- Tabs -->
+  <div class="recipe-tabs">
+    <div class="recipe-tab active" data-tab="all">
+      <img src="{{ section.settings.all_icon | image_url: width: 80 }}" alt="All Recipes">
+      <span>All</span>
+    </div>
+
+    {% for block in section.blocks %}
+      {% if block.type == 'tab' %}
+        <div class="recipe-tab" data-tab="{{ block.settings.tab_name | handleize }}">
+          {% if block.settings.tab_icon != blank %}
+            <img src="{{ block.settings.tab_icon | image_url: width: 80 }}" alt="{{ block.settings.tab_name }}">
+          {% endif %}
+          <span>{{ block.settings.tab_name }}</span>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- Grid -->
+  <div class="recipe-grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'card' %}
+        <a href="{{block.settings.card_url }}" class="recipe-wrap-card" data-tab-parent="{{ block.settings.parent_tab | handleize }}">
+          <div class="recipe-card" data-tab-parent="{{ block.settings.parent_tab | handleize }}">
+            {% if block.settings.card_image != blank %}
+              <img src="{{ block.settings.card_image | image_url: width: 600 }}" alt="{{ block.settings.card_title }}">
+            {% endif %}
+            <div class="card-info">
+            <p>{{ block.settings.card_time }}</p>
+            <h4>{{ block.settings.card_title }}</h4>
+            </div>
+          </div>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tabs = document.querySelectorAll('.recipe-tab');
+  const cards = Array.from(document.querySelectorAll('.recipe-wrap-card'));
+  const grid = document.querySelector('.recipe-grid');
+
+  const cardsPerPage = 6;
+  let currentTab = "all";
+  let currentPage = 1;
+
+  // your SVG icons
+  const prevSVG = `
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <g filter="url(#filter0_n_576_5682)">
+      <path d="M19.6074 14.9445C18.6724 15.3734 12.6375 14.6442 12.6375 14.6442C12.6375 14.6442 13.445 17.1534 13.0625 17.9044C11.9575 18.7198 3.5 14.1297 3.5 11.2981C3.5 9.23938 13.1992 5.30011 13.7 6.10749C14.0825 7.18035 13.0625 9.49646 13.0625 9.49646C13.0625 9.49646 18.8424 8.38109 19.5649 8.89584C20.3997 9.49064 20.4964 10.5827 20.4999 11.8129C20.5036 13.0765 20.3375 14.6095 19.6074 14.9445Z" fill="#682A2F"/>
+      </g>
+    </svg>`;
+
+  const nextSVG  = `
+    <svg width="24" height="24" viewBox="0 0 24 24" style="transform:rotate(180deg)" fill="none">
+      <g filter="url(#filter0_n_576_5682)">
+      <path d="M19.6074 14.9445C18.6724 15.3734 12.6375 14.6442 12.6375 14.6442C12.6375 14.6442 13.445 17.1534 13.0625 17.9044C11.9575 18.7198 3.5 14.1297 3.5 11.2981C3.5 9.23938 13.1992 5.30011 13.7 6.10749C14.0825 7.18035 13.0625 9.49646 13.0625 9.49646C13.0625 9.49646 18.8424 8.38109 19.5649 8.89584C20.3997 9.49064 20.4964 10.5827 20.4999 11.8129C20.5036 13.0765 20.3375 14.6095 19.6074 14.9445Z" fill="#682A2F"/>
+      </g>
+    </svg>`;
+
+  function createPagination(totalPages) {
+    let paginationDiv = document.querySelector(".recipe-pagination");
+
+    if (!paginationDiv) {
+      paginationDiv = document.createElement("div");
+      paginationDiv.className = "recipe-pagination";
+      grid.after(paginationDiv);
+    }
+
+    paginationDiv.innerHTML = "";
+
+    // ← PREVIOUS BUTTON
+    const prevBtn = document.createElement("button");
+    prevBtn.innerHTML = prevSVG;
+    prevBtn.classList.add("prev-btn");
+    if (currentPage === 1) prevBtn.disabled = true;
+
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        filterCards(currentTab);
+      }
+    });
+
+    paginationDiv.appendChild(prevBtn);
+
+    // NUMBERS 1 2 3 4
+    for (let i = 1; i <= totalPages; i++) {
+      const btn = document.createElement("button");
+      btn.textContent = i;
+      btn.dataset.page = i;
+
+      if (i === currentPage) btn.classList.add("active");
+
+      btn.addEventListener("click", () => {
+        currentPage = i;
+        filterCards(currentTab);
+      });
+
+      paginationDiv.appendChild(btn);
+    }
+
+    // → NEXT BUTTON
+    const nextBtn = document.createElement("button");
+    nextBtn.innerHTML = nextSVG;
+    nextBtn.classList.add("next-btn");
+    if (currentPage === totalPages) nextBtn.disabled = true;
+
+    nextBtn.addEventListener("click", () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        filterCards(currentTab);
+      }
+    });
+
+    paginationDiv.appendChild(nextBtn);
+  }
+
+  function filterCards(tabName) {
+    currentTab = tabName;
+
+    const visibleCards = cards.filter(card => {
+      return tabName === "all" || card.dataset.tabParent === tabName;
+    });
+
+    const totalPages = Math.ceil(visibleCards.length / cardsPerPage);
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    createPagination(totalPages);
+
+    grid.classList.add("recipe-fade-out");
+
+    setTimeout(() => {
+      cards.forEach(card => card.style.display = "none");
+
+      const start = (currentPage - 1) * cardsPerPage;
+      const end = start + cardsPerPage;
+
+      visibleCards.slice(start, end).forEach(card => {
+        card.style.display = "block";
+      });
+
+      grid.classList.remove("recipe-fade-out");
+      grid.classList.add("recipe-fade-in");
+      setTimeout(() => grid.classList.remove("recipe-fade-in"), 300);
+    }, 300);
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentPage = 1;
+      filterCards(tab.dataset.tab);
+    });
+  });
+
+  filterCards("all");
+});
+</script>
+
+
+{% schema %}
+{
+  "name": "Recipe Gallery Tabs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Section Heading", "default": "Discover Delicious Recipes" },
+    { "type": "image_picker", "id": "all_icon", "label": "All Tab Icon" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#fff" },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#000" },
+    { "type": "color", "id": "active_color", "label": "Active Tab Text Color", "default": "#D67D5D" },
+        {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Padding Bottom",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Padding Top",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Padding Bottom",
+      "default": 10
+    },
+
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Recipe Tab",
+      "settings": [
+        { "type": "text", "id": "tab_name", "label": "Tab Name" },
+        { "type": "image_picker", "id": "tab_icon", "label": "Tab Icon" }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Recipe Card",
+      "settings": [
+        { "type": "text", "id": "parent_tab", "label": "Parent Tab (Must Match Tab Name)" },
+        { "type": "image_picker", "id": "card_image", "label": "Card Image" },
+        { "type": "text", "id": "card_title", "label": "Recipe Title" },
+        { "type": "text", "id": "card_time", "label": "Prep Time / Description" },
+        { "type": "url", "id": "card_url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Recipe Gallery Tabs" }
+  ]
+}
+{% endschema %}
+
+
+

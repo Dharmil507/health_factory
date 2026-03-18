@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page-contact",
+      "disabled": true,
+      "settings": {
+        "container": "container"
+      }
+    },
+    "maps": {
+      "type": "maps",
+      "disabled": true,
+      "settings": {
+        "container": "container",
+        "map_height": "large",
+        "textx": "40.6700",
+        "texty": "-73.9400",
+        "zoom": "11",
+        "text2": "New York",
+        "content_position": "middle-left",
+        "text_alignment": "left",
+        "use_content_in_container": false
+      }
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "blocks": {
+        "socialmedia_i7gVAE": {
+          "type": "socialmedia",
+          "disabled": true,
+          "settings": {
+            "title": "Social Media"
+          }
+        },
+        "block_arrW9J": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_418.png",
+            "text": "<p>Address</p>",
+            "text1": "<p>6th Floor, Business Park,<br/>CRESCENT SOLITAIRE, Sakinaka<br/>Tele Exchange Ln, Saki Naka, <br/>Mumbai, Maharashtra 400072</p>"
+          }
+        },
+        "block_tD6xfm": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_418_2.png",
+            "text": "<p>Customer Support</p>",
+            "text1": "<p>Contact: +91 9769274356 <br/>customercare @thehealthfactory.in <br/>Timing: 10:30 AM to 7:00 PM <br/>Days: Monday to Sunday</p>"
+          }
+        },
+        "block_d6Vw6q": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_418_1.png",
+            "text": "<p>Nodal Officer Info</p>",
+            "text1": "<p>Nodal Officer: Bhushan Patil Contact: +91 8424004105 bhushan@thehealthfactory.in</p>"
+          }
+        }
+      },
+      "block_order": [
+        "socialmedia_i7gVAE",
+        "block_arrW9J",
+        "block_tD6xfm",
+        "block_d6Vw6q"
+      ],
+      "settings": {
+        "container": "container",
+        "text1": "We would love",
+        "text2": "",
+        "title2": "to",
+        "h2image": "shopify://shop_images/Group_396_1.png",
+        "title3": "hear from you.",
+        "title": "",
+        "description": "",
+        "show_name": true,
+        "show_phone": false,
+        "show_signup_email": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "maps",
+    "contact-form"
+  ]
+}

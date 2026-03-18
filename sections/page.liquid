@@ -1,0 +1,85 @@
+{% render 'page-title', title: page.title, container: true %}
+{%- if page.content != blank -%}
+  <div class="container mx-auto xl:pb-16 sm:pb-10 pb-8 my-class for-page">
+    <div class="prose">
+      {{ page.content }}
+    </div>
+  </div>
+{%- endif -%}
+
+
+
+{% style %}
+
+
+.page-header::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 152px;
+    background-image: url(https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Rectangle_32.png?v=1763210836);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    margin-top: 0px;
+    transform: translate(0px, 75px);
+}
+
+
+
+  .my-class.for-page .prose .desc span{color:#682A2F !important;}
+  .my-class.for-page .prose .title span{color:#682A2F}
+  .my-class.for-page .prose .title{
+   font-family: 'quicksandbold' !important;
+font-weight: 700;
+font-style: Bold;
+font-size: 32px;
+line-height: 130%;
+letter-spacing: 0%;
+    text-transform: unset;
+}
+  .my-class.for-page .prose .desc{
+   font-family: 'quicksandbold' !important;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 18px;
+leading-trim: NONE;
+line-height: 150%;
+letter-spacing: 0%;
+
+
+  }
+
+
+  .my-class.for-page .prose  {max-width:800px; margin:0 auto;}
+
+
+  .prose ul li span{
+color:#682A2F !important;}
+  .prose ul li{
+color:#682A2F !important;
+font-family: 'quicksandbold' !important;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 16px;
+leading-trim: NONE;
+line-height: 150%;
+letter-spacing: 0%;
+}
+
+@media(max-width:768px){
+
+  
+
+.page-header::after {
+    height: 43px;
+
+}
+.my-class.for-page .prose .desc{
+  font-size:16px;
+}
+  .my-class.for-page .prose .title{font-size:24px;}
+
+}
+
+{% endstyle %}

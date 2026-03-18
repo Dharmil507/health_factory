@@ -1,0 +1,269 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    .global-container{
+        position:relative;
+    }
+}
+.blog-swiper {
+    margin-top: 48px;
+    overflow:hidden;
+}
+.blog-swiper-wrapper {
+    display: flex;
+}
+.blog-swiper-slide {
+    flex: none;
+    width: 33%;
+}
+
+.blog-swiper .common-pagination {
+    position: relative;
+    top: auto;
+    bottom: 0;
+    display: none;
+}
+.new-article-card {
+    padding-right: 35px;
+    border-right: 1px solid #682A2F33;
+}
+.recipe_swiper .primary-button {
+    position: absolute;
+    top: 0;
+    right: 80px;
+}
+.title-with-btn {
+    display: flex;
+    justify-content: flex-start;
+}
+.title-with-btn h2 {
+    line-height: 100%;
+}
+.blog-swiper-slide:last-child .new-article-card {
+    border: none;
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }  
+    .blog-swiper-slide .new-article-card {
+        padding: 0;
+        border: none;
+    }
+    .recipe_swiper .primary-button {
+        position: relative;
+        right: auto;
+        margin-top: 20px;
+        width: auto;
+    }
+    .blog-swiper-slide {
+        width: 100%;
+    }
+    .title-with-btn {
+        justify-content: center;
+        text-align: center;
+    }
+    .blog-swiper {
+        margin-top: 32px;
+    }
+    .blog-swiper-slide {
+        width: 100%;
+    }
+    .blog-swiper .common-pagination {
+        display: flex;
+        margin-top: 24px;
+        span.swiper-pagination-bullet.swiper-pagination-bullet-active {
+            background:rgba(104, 42, 47, 0.2) !important;
+        }
+        span.swiper-pagination-bullet:after {
+            background: #682A2F !important;
+        }
+    }
+    .flex-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+{% endstyle %}
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div class="title-with-btn">
+            <h2>{{ section.settings.title }}</h2>
+        </div>
+        <div fade-in-anim class="blog-swiper blog-{{ section.id }}">
+            <div class="blog-swiper-wrapper">
+                    {% assign selected_blog = blogs[section.settings.blog] %}
+                    {% if selected_blog and selected_blog.articles.size > 0 %}
+                        {% for article in selected_blog.articles limit: section.settings.products_count %}
+                            <div class="blog-swiper-slide">
+                                {% render 'recipe-card', article: article %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No articles found for this blog.</p>
+                    {% endif %}
+            </div>
+            <div class="common-pagination pagination-{{ section.id }}"></div>
+        </div>
+        {% if section.settings.href != blank %}
+          <div  class="flex-btn">  <a fade-in-anim class="primary-button" href="{{ section.settings.href }}"><span>{{ section.settings.label }}</span></a></div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const swiperblog = new Swiper('.blog-{{ section.id }}', {
+        slidesPerView: 3,
+        spaceBetween: 35,
+        wrapperClass: 'blog-swiper-wrapper',
+        slideClass: 'blog-swiper-slide',
+        pagination: {
+            el: '.pagination-{{ section.id }}',
+            clickable: true,
+        },
+        breakpoints: {
+            0: { slidesPerView: 1, spaceBetween: 8 },
+            768: { slidesPerView: 1, spaceBetween: 8 },
+            991: { slidesPerView: 3, spaceBetween: 8 },
+            1024: { slidesPerView: 3, spaceBetween: 35 },
+        },
+    });
+});
+</script>
+
+{% schema %}
+{
+    "name": "Recipe Swiper",
+    "class": "index-section recipe_swiper",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        }, 
+        {
+            "type": "url",
+            "id": "href",
+            "label": "View All Link"
+        },
+        {
+            "type": "text",
+            "id": "label",
+            "label": "View All Label"
+        },
+        {
+            "type": "blog",
+            "id": "blog",
+            "label": "Select Blog"
+        },
+        {
+            "type": "range",
+            "id": "products_count",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "label": "Number of Products",
+            "default": 8
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "presets": [
+        {
+            "name": "Recipe Swiper"
+        }
+    ]
+}
+{% endschema %}

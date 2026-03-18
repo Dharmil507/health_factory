@@ -1,0 +1,269 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    {% if section.settings.check != false %}   
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+}
+.features-for-non {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+img.center-clean {
+    position: absolute;
+    top: -21%;
+    left: 45%;
+    transform: translate(0%, 0%);
+    max-width: 139px;
+}
+.features-for-non.desktop-only {
+    justify-content: center;
+        margin-left: 80px;
+}
+.features-wrapper {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 60px;
+}
+.scroll-slide {
+    font-weight: 470;
+    font-size: 48px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    font-family: 'obviouslynarrow_bold';
+    text-transform: uppercase;
+}
+.features-for-non.mobile-only {
+    display: none;
+}
+@media only screen and (max-width: 1770px) {
+    img.center-clean {
+        max-width: 119px;
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 1660px) {
+.scroll-slide {
+    font-size: 32px;
+}
+}
+@media only screen and (max-width: 991px) {
+    #shopify-section-{{ section.id }} {
+        .global-container{
+            overflow:hidden;
+        }
+    }
+    .features-for-non{
+        gap: 12px;
+    }
+    .features-for-non.desktop-only {
+        display: none;
+    }
+    .features-for-non.mobile-only {
+        display: flex;
+    }
+    .features-wrapper {
+        gap: 12px;
+        animation: scroll 40s linear infinite;
+    }
+    @keyframes scroll {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(calc(-100% - 12px));
+        }
+    }
+    img.features-images-non {
+        width: 24px;
+        height: 24px;
+    }
+    .scroll-slide {
+        font-size: 20px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}    
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+        {% endif %}
+      .global-container{
+            overflow:hidden;
+        }
+    }  
+    img.center-clean {
+        width: 60px;
+        height: 60px;
+        left: 43%;
+    }
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    {% if section.settings.image != blank %}
+        <img fade-in-anim class="center-clean" width="" height="" src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.title }}">
+    {% endif %}
+    <div class="global-container">
+        <div fade-in-anim class="features-for-non desktop-only">
+            {% for block in section.blocks %}
+                {% if block.settings.image != blank %}
+                <img class="features-images-non" width="" height="" src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}">
+                {% endif %}
+                {% if block.settings.text != blank %}
+                    <div class="scroll-slide">{{ block.settings.text }}</div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div fade-in-anim class="features-for-non mobile-only">
+            {% for i in (1..4) %}
+                <div class="features-wrapper">
+                {% for i in (1..4) %}
+                    {% for block in section.blocks %}
+                    {% if block.settings.image != blank %}
+                        <img class="features-images-non" width="" height="" src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}">
+                    {% endif %}
+                    {% if block.settings.text != blank %}
+                        <div class="scroll-slide">{{ block.settings.text }}</div>
+                    {% endif %}
+                    {% endfor %}
+                {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+    "name": "Common Footer Tag",
+    "class": "index-section common_tag",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Element Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+                {
+                    "type": "text",
+                    "id": "text",
+                    "label": "Title"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Common Footer Tag"
+        }
+    ]
+}
+{% endschema %}

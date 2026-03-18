@@ -1,0 +1,305 @@
+{%- capture body_classes -%}
+template-{{ template.name | handle }} {{ template.name }}-{{ template.suffix }} {{ template.name | append: '-' | append: handle }} {% if cart.item_count == 0 %}cart-empty{% endif %}
+{%- endcapture -%}
+
+{% liquid
+  assign enable_rtl = settings.enable_rtl
+  assign language_support_rtl = settings.language_support_rtl
+  if enable_rtl and language_support_rtl != blank
+    assign shop_locale = localization.language.iso_code
+    assign language_support_rtl_list = language_support_rtl | split: ','
+    assign is_rtl = language_support_rtl_list | where: shop_locale
+    if is_rtl.size > 0
+      assign enable_rtl = true
+    else
+      assign enable_rtl = false
+    endif
+  endif
+%}
+<!doctype html>
+<html
+  class="no-js supports-no-cookies"
+  lang="{{ request.locale.iso_code }}"
+  data-template="{{ template.name }}"
+  {% if enable_rtl %}
+    dir="rtl"
+  {% endif %}
+>
+  <head>
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "jvcz9omqe1");
+</script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16608133285"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-16608133285');
+</script>
+  <script id="seona-js-plugin" defer src="https://assets.usestyle.ai/seonajsplugin"></script>
+<link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
+<link rel='preconnect dns-prefetch' href='https://api.config-security.com/' crossorigin />
+<link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}" type="image/x-icon">
+<script>
+/* >> TriplePixel :: start*/
+~function(W,H,A,L,E,_,B,N){function O(U,T,H,R){void 0===R&&(R=!1),H=new XMLHttpRequest,H.open("GET",U,!0),H.send(null),H.onreadystatechange=function(){4===H.readyState&&200===H.status?(R=H.responseText,U.includes(".txt")?eval(R):N[B]=R):(299<H.status||H.status<200)&&T&&!R&&(R=!0,O(U,T-1))}}if(N=window,!N[H+"sn"]){N[H+"sn"]=1;try{A.setItem(H,1+(0|A.getItem(H)||0)),(E=JSON.parse(A.getItem(H+"U")||"[]")).push(location.href),A.setItem(H+"U",JSON.stringify(E))}catch(e){}A.getItem('"!nC`')||(A=N,A[H]||(L=function(){return Date.now().toString(36)+"_"+Math.random().toString(36)},E=A[H]=function(t,e){return W=L(),(E._q=E._q||[]).push([W,t,e]),W},E.ch=W,B="configSecurityConfModel",N[B]=1,O("//conf.config-security.com/model",0),O("//triplewhale-pixel.web.app/triplefw.txt?",5)))}}("K","TriplePixel",localStorage);
+/* << TriplePixel :: end*/
+</script>
+    <script async defer src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+    <div class="designed-and-developed-by-icounsultify" style="display: none !important;">designed and developed by icounsultify</div>
+    {% render 'zecpe' %}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+
+    {%- liquid
+      render 'preload'
+      render 'SEO'
+      render 'social-meta-tags'
+      render 'font-face'
+    -%}
+
+    {% render 'critical-css' %}
+    {% render 'critical-scripts' %}
+    {% render 'custom-code-head' %}
+
+    <!-- {{ 'theme.css' | asset_url | stylesheet_tag }} -->
+    <!-- {{ 'chunk.css' | asset_url | stylesheet_tag }} -->
+
+    {% render 'style-tags' %}
+ {{ '0_fresh_custom.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor.min.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'theme-global.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'app.min.js' | asset_url }}" defer="defer"></script>
+
+    <!-- Check Delivery Location Cutom Code Functionality Added  -->
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAbvTXe8NrWxAoujwVi7JNtjThe_ZVigq0&libraries=places"></script>
+    <script async defer src="//code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    {% comment %} <script src="{{ 'theme-custom.js' | asset_url }}" defer></script> {% endcomment %}
+    <script src="{{ 'theme-custom.js' | asset_url }}" defer></script>
+    {{ content_for_header }} 
+  
+
+{% if content_for_header contains 'fastbundle.co' %}
+    {% render 'fast_bundle_service' %}
+{% endif %}
+
+<style>
+   h1,h2, h4, h5, h6{
+    {% comment %} font-family: "Bouncer-Bold" !important; {% endcomment %}
+    letter-spacing: 2px;
+    font-family: 'obviouslynarrow_bold' !important;
+    font-weight: 470 !important;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    margin:0;
+  }
+@font-face {
+    font-family: 'obviouslynarrow_bold';
+    src: url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/fonnts.com-obviously_narw_bold_bold-webfont.woff2?v=1762490620') format('woff2'),
+         url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/fonnts.com-obviously_narw_bold_bold-webfont.woff?v=1762490620') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'quicksandbold';
+    src: url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-bold-webfont.woff2?v=1762490646') format('woff2'),
+         url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-bold-webfont.woff?v=1762490645') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'quicksandsemibold';
+    src: url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-semibold-webfont.woff2?v=1762490646') format('woff2'),
+         url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-semibold-webfont.woff?v=1762490645') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'quicksandregular';
+    src: url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-regular-webfont.woff2?v=1762490645') format('woff2'),
+         url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-regular-webfont.woff?v=1762490645') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'quicksandmedium';
+    src: url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-medium-webfont.woff2?v=1762490645') format('woff2'),
+         url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-medium-webfont.woff?v=1762490645') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'quicksandlight';
+    src: url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-light-webfont.woff2?v=1762490646') format('woff2'),
+         url('https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-light-webfont.woff?v=1762490645') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'quicksandbold';
+    src: url('quicksand-bold-webfont.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+</style>
+</head>
+
+  <body
+    id="sf-theme"
+    class="{{ body_classes }} relative min-h-screen{% if customer %} customer-logged-in{% endif %}"
+    {% if template.name == 'product' %}
+      data-product-id="{{ product.id }}"
+    {% endif %}
+  >
+    {%- render 'check-pincode-validator' -%}
+    {% render 'theme-data' %}
+    {% comment %} {% section 'annoucement' %} {% endcomment %}
+    {% comment %} {% section 'Ticker-section' %} {% endcomment %}
+    {% section 'header' %}
+    {% render 'scroll-top-button' %}
+    <div id="nt_menu_canvas" class="act_opened">
+      <div class="bg-dark"></div>
+      <div class="close-icon">
+        <img src="https://cdn.shopify.com/s/files/1/1223/2076/files/close-icon.png?v=1682167279" width="50" height="50x" alt="Close icon">
+      </div>
+      <div id="nt_menu_canvas-wrapper">
+        <div class="mb_nav_tabs flex al_center mb_cat_{{mb_cat}} first_cat_{{first_cat}}">
+          <div class="mb_nav_title active" data-id="shopify-section-mb_cat">Categories</div>
+          <div class="mb_nav_title" data-id="shopify-section-mb_nav">Menu</div>
+        </div>
+        <div class="mb_nav_tab active" data-id="shopify-section-mb_cat" >{%- section 'mb_cat' -%}</div>
+        <div class="mb_nav_tab" data-id="shopify-section-mb_nav">{%- section 'mb_nav' -%}</div>
+      </div>
+    </div>
+    <main role="main" id="MainContent">
+      {% capture ICART_FULL_PAGE_LAYOUT %}{{ content_for_layout }}{% endcapture %}{% include 'icart-variables', ICART_FULL_PAGE_LAYOUT: ICART_FULL_PAGE_LAYOUT %}
+      <div id="cart-drawer-container"></div>
+    </main>
+
+    {%- liquid
+      section 'Common-tag'
+      section 'New-Footer'
+      section 'mobile-sticky-bar'
+    -%}
+    {% render 'custom-code-body' %}
+    {% render 'foxkit-messenger' %}
+    {% render 'script-tags' %}
+    {% render 'cookie-banner' %}
+    <script type="module" src="{{ 'swiper-bundle.min.js' | asset_url }}"></script>
+    <script src="{{ 'foxkit-app.min.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'quick-view.min.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'product-card-swatch.min.js' | asset_url }}" defer="defer"></script>
+    <script type="module" src="{{ 'tlpc-global-script.js' | asset_url }}"></script>
+    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>	
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomBounce.min.js"></script>
+    <script async defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+    <script async defer src="https://tympanus.net/Development/Arctext/js/jquery.arctext.js"></script>
+    <script async defer src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/MotionPathPlugin.min.js"></script> 
+    <script src="https://assets.codepen.io/16327/Flip.min.js"></script>
+    <script async defer src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@latest/bundled/lenis.js"></script>
+    {%- if settings.enable_predictive_search -%}
+      <script src="{{ 'predictive-search.min.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    <script>
+      $(".mb_nav_tabs .mb_nav_title").on("click", function(){
+        console.log($(this).attr("data-id"))
+        $(".mb_nav_title,.mb_nav_tab").removeClass("active");
+        $(this).addClass("active");
+        var targetEle = $(this).attr("data-id");
+        $(`.mb_nav_tab[data-id="${targetEle}"]`).addClass("active")
+      })
+      $('.menu-item-has-children a').click(function () {
+        var label = $(this);
+        var parent = label.parent('.menu-item-has-children');
+        var list = label.siblings('.child-menu-wrapper');
+
+        if ( parent.hasClass('active') ) {
+          list.slideUp('slow');
+          parent.removeClass('active');
+        }
+        else {
+          list.slideDown('slow');
+          parent.addClass('active');
+        }
+      });
+      $("#nt_menu_canvas .bg-dark,#nt_menu_canvas .close-icon").on("click",function(){
+        $("#nt_menu_canvas").removeClass("active")
+      })
+    </script>
+  {% include 'social-login' %}
+    <a href="https://wa.me/+919769274356" tabindex="0" target="_blank" id="wa-chat-btn-root" class="wa-chat-btn-fixed wa-splmn-chat-btn-offset wa-chat-btn-base-icon"><img class="wa-chat-btn-icon-image-only" alt="Whatsapp Chat Button" style="" src="https://cdn.shopify.com/s/files/1/0070/3666/5911/files/icon_only_new_inverted.png?469/"><span></span></a>
+  <script>
+    if($('.template-product').length > 0){
+      if($(`[data-option-position="2"]`).length > 0){
+        setTimeout(function() {
+          $(`[data-option-position="2"]`).first().find("label").click() ;
+        }, 2500);
+      }
+    }
+  </script>
+
+    <style>
+      .icon-with-text-wrapper .icon-with-title-block {
+        width: 20% !important
+      }
+      ._ingredients_nutrition .ingredients_nutrition_wrapper .ingredients .title {
+        font-weight: 300 !important;
+        color: #000 !important;
+      }
+      ._ingredients_nutrition .ingredients_nutrition_wrapper .ingredients .title strong {
+        color : #5b3222 !important;
+      }
+      .icon-with-text-wrapper .icon img {
+        width: 100% !important;
+        height: 100% !important;
+    }
+      @media(max-width : 767px) {
+        .main-product__block-title .prod__title {
+            padding: 0;
+        }
+        .icon-with-text-wrapper .icon-with-title-block {
+              padding: 0px 0px !important;
+        }
+        .icon-with-text-wrapper .icon img {
+            max-height: 100%;
+            max-width: 100%;
+            margin: 0 auto 10px;
+        }
+        .main-product__block.main-product__block-custom_liquid {
+              margin-top: 0px;
+        }
+        .quantity-discount-hook {margin-top: 8px;}
+        .template-product .selector-wrapper select {
+          padding-right: 35px;
+        }
+        .sf-pdt__accordion .sf__accordion-item.open .sf__accordion-button {
+            padding-top: 0;
+        }
+        .choose_location_btn {
+          margin: 0;
+        }
+        .custom_purchase_radios {
+          padding: 20px 5px 0;
+        }
+        .product-template {
+            margin: 0;
+        }
+      }
+    </style>
+  </body>
+</html>

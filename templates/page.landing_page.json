@@ -1,0 +1,180 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "disabled": true,
+      "settings": {}
+    },
+    "whareto_buy_V9VAJM": {
+      "type": "Whareto_buy",
+      "blocks": {
+        "card_H3n7eJ": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_33.png",
+            "href": "https://www.swiggy.com/stores/instamart/campaign-collection/mxn?layoutId=18375&customerPage=BRAND&share=true&custom_back=true"
+          }
+        },
+        "card_Etbke3": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_34.png",
+            "href": "https://blinkit.com/dc?collection_uuid=OTg3NjU0MzIxMjM0NDgwODU=&utm_source=thfblinkit"
+          }
+        },
+        "card_raQDGg": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_35.png",
+            "href": "https://www.zepto.com/pip/zepto-grocery-delivered-in-10-mins/33044"
+          }
+        },
+        "card_kWnMYr": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/bigbasket-seeklogo_1_1.png",
+            "href": "https://www.bigbasket.com/sp/2503200cm-thehealthfacto/?&utm_source=bb-ana-comm&utm_medium=push&utm_campaign=2503200cm-thehealthfacto"
+          }
+        },
+        "card_xcKWN4": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_36.png",
+            "href": "https://www.amazon.in/stores/TheHealthFactory/page/3FA0C345-EF28-49A3-AA79-3D9714FE9A9B?ref_=cm_sw_r_ud_ast_store_XHDJR8R7VRC29E1T9H5D"
+          }
+        },
+        "card_DfLnnA": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_37.png",
+            "href": "https://dl.flipkart.com/dl/health-factory-zero-maida-bread-simply-whole-wheat/p/itm1290b421d655e?pid=BABHYPYK7TGYXEFB&marketplace=HYPERLOCAL&cmpid=product.share.pp&_refId=PP.1c1152a1-39b9-4f42-9e61-aaa2048eeefb.BABHYPYK7TGYXEFB&_appId=CL"
+          }
+        },
+        "card_6UxME8": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_38.png",
+            "href": "https://link.app.milkbasket.com/hCzP"
+          }
+        },
+        "card_XcpzcK": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/jiomart-beta-seeklogo_1_1.png",
+            "href": "https://www.jiomart.com/groceries/b/the-health-factory/3122"
+          }
+        },
+        "card_PgJgKr": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_39.png",
+            "href": "https://www.dmart.in/search?brand=The%20Health%20Factory"
+          }
+        }
+      },
+      "block_order": [
+        "card_H3n7eJ",
+        "card_Etbke3",
+        "card_raQDGg",
+        "card_kWnMYr",
+        "card_xcKWN4",
+        "card_DfLnnA",
+        "card_6UxME8",
+        "card_XcpzcK",
+        "card_PgJgKr"
+      ],
+      "name": "WhereToBuy Banner",
+      "settings": {
+        "custom_class": "",
+        "text2": "",
+        "title2": "Where t0",
+        "h2image": "shopify://shop_images/Group_396_2.png",
+        "title3": "Buy",
+        "desc": "",
+        "label1": "CLICK FOR INSTANT DELIVERY",
+        "label": "Shop From",
+        "href": "shopify://collections/shop-all",
+        "image": "shopify://shop_images/Frame_31.png",
+        "padding_top": 152,
+        "padding_bottom": 0,
+        "laptop_padding_top": 152,
+        "laptop_padding_bottom": 0,
+        "mobile_padding_top": 100,
+        "mobile_padding_bottom": 0,
+        "color_text": "#682a2f",
+        "color_background": "#fff9ef",
+        "check": false
+      }
+    },
+    "store_section_kW3DGP": {
+      "type": "Store_section",
+      "disabled": true,
+      "name": "Store section",
+      "settings": {
+        "custom_class": "",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 80,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "color_text": "",
+        "color_background": "#fff9ef",
+        "check": false
+      }
+    },
+    "apps_wj96hR": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "header_alignment": "center",
+        "container": "container",
+        "background_color": "#fff9ef",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": "store-content"
+      }
+    },
+    "join_club_TxnC8M": {
+      "type": "Join_club",
+      "name": "Join Club Banner",
+      "settings": {
+        "custom_class": "",
+        "text1": "Join The health",
+        "text2": "factory Club",
+        "image": "shopify://shop_images/Vector_9.webp",
+        "join1": "Join the THF community. For the freshest loaves, insider offers, early updates and early access to new launches.",
+        "image1": "shopify://shop_images/Vector_10.webp",
+        "join2": "Subscribe Now",
+        "image2": "shopify://shop_images/Group_80.webp",
+        "href": "shopify://pages/subscription",
+        "padding_top": 160,
+        "padding_bottom": 160,
+        "laptop_padding_top": 140,
+        "laptop_padding_bottom": 140,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "color_text": "#682a2f",
+        "color_background": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "whareto_buy_V9VAJM",
+    "store_section_kW3DGP",
+    "apps_wj96hR",
+    "join_club_TxnC8M"
+  ]
+}

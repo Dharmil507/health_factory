@@ -1,0 +1,43 @@
+
+
+<div class="page-header">
+  {% if container == true %}<div class="container">{% endif %}
+  <h1 class="page-header__title">{{ title }}</h1>
+  <div class="page-header__breadcrumb mt-2">
+    {% render 'breadcrumb', container: 'container', justify: 'center' %}
+  </div>
+  {% if container == true %}</div>{% endif %}
+</div>
+
+
+
+
+
+{% style %}
+.page-header{
+background:#F2EDE0;
+    padding: 46px 0px;;
+
+}
+
+
+
+h1.page-header__title {
+   font-family: 'obviouslynarrow_bold';
+    font-weight: 470;
+    font-size: 80px !important;
+    line-height: 120%;
+    letter-spacing: 0%;
+    text-align: center;
+    text-transform: uppercase;
+    color:#682A2F !important;
+}
+
+@media(max-width:768px){
+h1.page-header__title {font-size:32px !important;}
+.page-header {
+    padding: 28px 0px 46px 0px;}
+}
+
+
+{% endstyle %}

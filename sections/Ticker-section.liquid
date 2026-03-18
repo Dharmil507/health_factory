@@ -1,0 +1,213 @@
+{%- if section.blocks.size > 0 -%}
+{% style %}
+#shopify-section-{{ section.id }} {
+padding-top: {{ section.settings.padding_top }}px;
+padding-bottom: {{ section.settings.padding_bottom }}px;
+background-color: {{ section.settings.color_background }};
+color: {{ section.settings.color_text }};
+overflow:hidden;
+}
+.wrap-for {
+    display: flex;
+    gap: {{ section.settings.gap | default:'48' }}px;
+    align-items: center;
+}
+.scrolls-slide {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    font-family: 'quicksandbold';
+}
+.wrap-for {
+    display: none;
+}
+.scroll-wrapper {
+    display: flex;
+    gap: {{ section.settings.gap | default:'48' }}px;
+    animation: scroll {{ section.settings.speed | default:'120' }}s linear infinite;
+    flex: none;
+    align-items: center;
+}
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(-100% - {{ section.settings.gap | default:'48' }}px));
+    }
+}
+
+@media only screen and (max-width: 768px) {
+#shopify-section-{{ section.id }} {
+padding-top: {{ section.settings.mobile_padding_top }}px;
+padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+}
+.scroll-wrapper,
+.wrap-for {
+    gap: {{ section.settings.gap | divided_by:'3' }}px;
+}
+.wrap-for {
+    display: flex;
+}
+.scroll-desktop-wrapper{
+    display: none;
+}
+.scrolls-slide{
+    font-size: 12px;
+}
+}
+{% endstyle %}
+
+<div gsap-fadin-anim class="relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="fixed-container">
+        <div class="center-block"><h2>{{ section.settings.title }}</h2></div>
+        <div class="scroll-desktop-wrapper">
+            {% for block in section.blocks %}
+                <div class="both-wrap">
+                    {% if block.settings.image != blank %}
+                    <img class="block-images" src="{{ block.settings.image | img_url: 'master'  }}" width="" height=""  alt="{{ block.settings.title }}">
+                    {% endif %}
+                    {% if block.settings.title1 != blank %}
+                    <div class="scrolls-slide">{{ block.settings.title1 }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="wrap-for">
+            {% for i in (1..4) %}
+            <div class="scroll-wrapper">
+                {% for i in (1..4) %}
+                {% for block in section.blocks %}
+                <div class="both-wrap">
+                    {% if block.settings.image != blank %}
+                    <img class="block-images" src="{{ block.settings.image | img_url: 'master'  }}" width="" height=""  alt="{{ block.settings.title }}">
+                    {% endif %}
+                    {% if block.settings.title1 != blank %}
+                    <div class="scrolls-slide">{{ block.settings.title1 }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{%- endif -%}
+<script>
+
+</script>
+{% schema %}
+{
+"name": "Ticker Section",
+"class": "index-section ticker-section",
+"settings": [
+{
+"type": "text",
+"id": "custom_class",
+"label": "Custom Class"
+},
+{
+"type": "text",
+"id": "title",
+"label": "Title"
+},
+{
+"type": "range",
+"id": "speed",
+"min": 20,
+"max": 400,
+"step": 10,
+"unit": "px",
+"label": "Speed",
+"default": 120
+},
+{
+"type": "range",
+"id": "gap",
+"min": 0,
+"max": 80,
+"step": 4,
+"unit": "px",
+"label": "Gap",
+"default": 48
+},
+{
+"type": "range",
+"id": "padding_top",
+"min": 0,
+"max": 120,
+"step": 4,
+"unit": "px",
+"label": "Desktop Padding Top",
+"default": 36
+},
+{
+"type": "range",
+"id": "padding_bottom",
+"min": 0,
+"max": 120,
+"step": 4,
+"unit": "px",
+"label": "Desktop Padding Bottom",
+"default": 36
+},
+{
+"type": "range",
+"id": "mobile_padding_top",
+"min": 0,
+"max": 120,
+"step": 4,
+"unit": "px",
+"label": "Mobile Padding Top",
+"default": 20
+},
+{
+"type": "range",
+"id": "mobile_padding_bottom",
+"min": 0,
+"max": 120,
+"step": 4,
+"unit": "px",
+"label": "Mobile Padding Bottom",
+"default": 20
+},
+{
+"type": "color",
+"id": "color_text",
+"label": "Text Color"
+},
+{
+"type": "color",
+"id": "color_background",
+"label": "Background Color"
+}
+],
+"blocks": [
+{
+"type": "block",
+"name": "Block",
+"settings": [
+{
+"type": "richtext",
+"id": "title1",
+"label": "title"
+},
+{
+"type": "image_picker",
+"id": "image",
+"label": "Image"
+},
+]
+}
+],
+"presets": [
+{
+"name": "Ticker Section",
+}
+]
+}
+{% endschema %}

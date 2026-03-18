@@ -1,0 +1,11 @@
+<div class="new-article-card">
+    <a class="new-article-img-wrap" href="{{ article.url }}">
+        {% if article.image != blank %}
+            <img class="new-article-img" src="{{ article.image | img_url: 'master' }}" width="" height="" alt="{{ article.image.alt }}">
+        {% endif %}
+    </a>
+    <div class="new-articale-detail-block">
+        <h3 class="new-article-title"><a href="{{ article.url }}">{{ article.title | truncatewords: 10, "..." }}</a></h3>
+        <a class="read-link" href="{{ article.url }}">Read More</a>
+    </div>
+</div>

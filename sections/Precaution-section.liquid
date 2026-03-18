@@ -1,0 +1,348 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    color: {{ section.settings.color_text }};
+    background-color: {{ section.settings.color_background }};
+    position: relative;
+    overflow:hidden;
+    .global-container {
+        max-width: 1040px;
+        margin: auto;
+    }
+}
+img.precaution-icon {
+    width: 120px;
+    height: 120px;
+}
+
+.center-line {
+    height: 80px;
+    background: #682A2F;
+    width: 1px;
+    margin-top: 10px;
+}
+
+.precaution_section .along-text {
+    max-width: 850px;
+    font-size: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.along-text em {
+    font-size: 18px;
+    font-style: normal;
+}
+
+.precaution-swiper {
+    margin: auto;
+}
+
+
+.precaution-wrapper {
+    padding: 60px;
+    background: #FFF;
+    margin-top: 40px;
+    border-radius: 12px;
+    color: #682A2F;
+}
+
+.precaution-name {
+    font-family: 'obviouslynarrow_bold';
+    font-weight: 470;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.precaution-text {
+    font-family: 'quicksandsemibold';
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 120%;
+    letter-spacing: 0;
+    margin-top: 8px;
+}
+
+img.precaution-true-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.precaution-content-block {
+    display: flex;
+    gap: 16px;
+}
+.precaution-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.disclaimer-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    background: #FFD57B;
+    color: #682A2F;
+    border: 4px solid #FFF;
+    border-radius: 6px;
+    margin-top: 40px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0;
+    font-family: 'quicksandsemibold';
+}
+
+img.disclaimer-icon {
+    width: 28px;
+}
+@media only screen and (max-width: 1660px) {
+
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 1400px) {
+
+}
+@media only screen and (max-width: 991px) {
+
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+    img.precaution-icon {
+    width: 100px;
+    height: 100px;
+}
+
+.center-line {
+    margin-top: 10px;
+}
+
+.precaution_section .along-text {
+    font-size: 16px;
+    gap: 24px;
+}
+
+.along-text em {
+    font-size: 16px;
+}
+
+.precaution-wrapper {
+    margin-top: 40px;
+    padding: 20px 16px;
+    gap: 16px;
+}
+
+.precaution-text {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.precaution-name {
+    font-size: 16px;
+}
+
+.disclaimer-text {
+    margin-top: 16px;
+    font-size: 14px;
+    padding: 10px;
+}
+
+img.disclaimer-icon {
+    width: 24px;
+    height: 24px;
+}
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div class="centerlized-block">
+            {% if section.settings.image != blank %}
+                <img scale-down-scrub class="precaution-icon" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}"> 
+            {% endif %}
+            <div fade-in-anim class="center-line"></div>
+            {% if section.settings.title != blank %}
+            <h2>{{ section.settings.title }}</h2>
+            {% endif %}
+            <div fade-in-anim class="along-text">{{ section.settings.text }}</div>
+        </div>
+        <div fade-in-anim class="precaution-swiper">
+            <div class="precaution-wrapper">
+                {% for block in section.blocks %}
+                    <div fade-in-anim class="precaution-swiper-block">
+                        <div class="precaution-content-block">
+                        {% if block.settings.image != blank %}
+                            <img class="precaution-true-icon" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}"> 
+                        {% endif %}
+                        <div class="precaution-text-wrap">
+                            <div class="precaution-name">{{ block.settings.name }}</div>
+                            <div class="precaution-text">{{ block.settings.text }}</div>
+                        </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div fade-in-anim class="disclaimer-text">
+            {% if section.settings.image1 != blank %}
+                <img class="disclaimer-icon" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}"> 
+            {% endif %}
+            {{ section.settings.text1 }}
+        </div>
+    </div>
+</div>
+<script>
+
+</script>
+
+{% schema %}
+{
+    "name": "Precaution Section",
+    "class": "index-section precaution_section",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "text",
+            "label": "Description"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Disclaimer Image"
+        },
+        {
+            "type": "richtext",
+            "id": "text1",
+            "label": "Disclaimer"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Healthy Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+                {
+                    "type": "text",
+                    "id": "name",
+                    "label": "Name"
+                },
+                {
+                    "type": "richtext",
+                    "id": "text",
+                    "label": "Description"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Precaution Section"
+        }
+    ]
+}
+{% endschema %}

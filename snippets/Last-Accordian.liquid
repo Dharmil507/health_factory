@@ -1,0 +1,42 @@
+{% if product.metafields.custom.additional_information_desktop != blank or product.metafields.custom.additional_information_desktop != blank %}
+<div class="accodianwrap">
+    <div class="faqs-title">
+      <div class="faq-heading"> Additional Information</div>
+      <div class="faq-icond">{% render 'accordian_arrow' %}</div>
+    </div>
+    <div class="faq-contents-top">
+      <div class="faq-actual-content">{{ block.settings.answer }}</div>
+      {% if product.metafields.custom.additional_information_desktop != blank %}
+        <div class="faq-actual-image is-desktop"><img src="{{ product.metafields.custom.additional_information_desktop | img_url: 'master' }}" width="" height="" alt="{{ product.metafields.custom.additional_information_desktop.alt }}"></div>
+      {% endif %}
+      {% if product.metafields.custom.additional_information_mobile != blank %}
+        <div class="faq-actual-image is-mobile"><img src="{{ product.metafields.custom.additional_information_mobile | img_url: 'master' }}" width="" height="" alt="{{ product.metafields.custom.additional_information_mobile.alt }}"></div>
+      {% endif %}
+      <div class="below-block-additional">
+        {% if product.metafields.custom.fresh_title != blank or section.settings.fresh_title != blank %}
+            <div class="below-title">
+            {{ product.metafields.custom.fresh_title | default: section.settings.fresh_title }}
+            </div>
+        {% endif %}
+        <div class="inside-drop-content">
+            <div class="drop-block">
+                <img class="drop-image" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                <div class="drop-rs-content">
+                    <div class="ddrop-title">{{ section.settings.text }}</div>
+                    <div class="ddrop-content-text">{{ product.metafields.custom.days | default: section.settings.text1 }}</div>
+                </div>
+            </div>
+            {% if product.metafields.custom.naturally_fermented != blank %}
+             <div class="drop-block">
+                <img class="drop-image" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+                <div class="drop-rs-content">
+                    <div class="ddrop-title">{{ section.settings.text2 }}</div>
+                    <div class="ddrop-content-text">{{ product.metafields.custom.naturally_fermented | default: section.settings.text3 }}</div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+      </div>
+    </div>
+</div>
+{% endif %}

@@ -1,0 +1,423 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    {% if section.settings.check != false %}
+        margin-top:-90px;
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+}
+.value-image-wrap {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    overflow: hidden;
+}
+
+img.value-image {
+    width: 100%;
+    height: 100%;
+}
+
+.value-title {
+    font-weight: 470;
+    font-size: 24px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+}
+
+.value_content {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0;
+    text-align: center;
+    font-family: 'quicksandsemibold';
+    margin-top: 12px;
+}
+
+.value-block-content {
+    display: flex;
+    position:relative;    
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: #FFFFFF;
+    padding: 60px 40px 60px;
+    /* mask-image: url(https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Group_357.png?v=1762928405);
+    mask-size: cover;
+    mask-repeat: no-repeat; */
+}
+svg.svg-value {
+    position: absolute; 
+    top: -2%;
+    width: 100%;
+    scale: 1.1;
+}
+.value-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 32px;
+}
+
+.value-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 48px;   
+     max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+img.random-image {
+    position: absolute;
+    top: 20%;
+    left: 20%;
+}
+img.random-image.is-1 {
+    top: 16%;
+    left: 33%;
+}
+img.random-image.is-2 {
+    right: 30%;
+    left: auto;
+    top: 23%;
+}
+img.random-image.is-3 {
+    left: auto;
+    right: 5%;
+    top: 6%;
+}
+img.random-image.is-4 {
+    left: 2%;
+    top: 45%;
+}
+img.random-image.is-5 {
+    bottom: 20%;
+    top: auto;
+}
+img.random-image.is-6 {
+    top: auto;
+    bottom: 17%;
+    left: auto;
+    right: 42%;
+}
+img.random-image.is-7 {
+    left: auto;
+    top: auto;
+    bottom: 35%;
+    right: 6%;
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+    
+}
+@media only screen and (max-width: 1240px) {
+.value-block-content {
+    padding: 50px 20px 40px;
+}
+svg.svg-value {
+    top: -3%;
+}
+}
+@media only screen and (max-width: 991px) {
+.value-wrapper {
+    grid-template-columns: 1fr 1fr;
+}
+svg.svg-value {
+    top: 0;
+    scale: 1.2;
+}
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            margin-top:-20px;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+        {% endif %}
+    }  
+}
+@media only screen and (max-width: 767px) {
+.value-title {
+    font-size: 16px;
+}
+
+.value_content {
+    font-size: 12px;
+}
+
+.value-image-wrap {
+    width: 54px;
+    height: 54px;
+}
+
+.value-block-content {
+    padding: 22px 13px;
+}
+
+.value-content {
+    margin-top: 10px;
+}
+
+svg.svg-value {
+    scale: 1;
+    top: -11%;
+}
+
+.value-wrapper {
+    margin-top: 18px;
+    gap: 8px;
+    row-gap: 1px;
+}
+
+img.random-image.is-6 {
+    width: 18px;
+    right: auto;
+    left: 3%;
+    bottom: 6%;
+}
+
+img.random-image.is-5 {
+    width: 18px;
+    left: auto;
+    right: 2%;
+    bottom: 9%;
+}
+
+img.random-image.is-3 {
+    width: 10px;
+}
+
+img.random-image.is-4 {
+    width: 20px;
+}
+
+img.random-image.is-2 {
+    width: 20px;
+    top: 15%;
+}
+
+img.random-image.is-1 {
+    width: 20px;
+    left: 10%;
+    top: 10%;
+}
+
+img.random-image.is-7 {
+    width: 20px;
+    right: 1%;
+    bottom: 46%;
+}
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div fade-in-anim class="title-wrap">
+            {% if section.settings.title != blank %}
+                <h2>{{ section.settings.title }}</h2>
+            {% endif %}
+            {% if section.settings.text1 != blank %}
+                <div fade-in-anim class="tagline-description">{{ section.settings.text1 }}</div>
+            {% endif %}
+        </div>
+        <div  class="value-wrapper">
+            {% for block in section.blocks %}
+                 {% case block.type %}
+                    {% when 'block' %}
+                    <div fade-in-anim class="value-block-content">
+                        {% render 'value-card_svg' %}
+                        {% if block.settings.image != blank %}
+                            <div class="value-image-wrap"> 
+                                <img class="value-image" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                            </div>
+                        {% endif %}
+                        <div class="value-content">
+                            <div class="value-title">{{ block.settings.text }}</div>
+                            <div class="value_content">{{ block.settings.text1 }}</div>
+                        </div>
+                    </div>
+                {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
+{% assign counter = 1 %}
+
+{% for block in section.blocks %}
+  {% case block.type %}
+    {% when 'image' %}
+      {% if block.settings.image != blank %}
+        <img 
+          scale-down-scrub
+          width="" height=""
+          class="random-image is-{{ counter }}" 
+          src="{{ block.settings.image | img_url: 'master' }}" 
+          alt="{{ block.settings.image.alt }}">
+        {% assign counter = counter | plus: 1 %}
+      {% endif %}
+  {% endcase %}
+{% endfor %}
+
+</div>
+
+<script>
+
+</script>
+
+{% schema %}
+{
+    "name": "Value Section",
+    "class": "index-section value_section",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "text1",
+            "label": "Tag Line"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Value Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+                {
+                    "type": "richtext",
+                    "id": "text",
+                    "label": "Title"
+                },
+                {
+                    "type": "richtext",
+                    "id": "text1",
+                    "label": "Designation"
+                },
+            ]
+        },
+         {
+            "type": "image",
+            "name": "Image",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+            ]
+        }
+
+    ],
+    "presets": [
+        {
+            "name": "Value Section"
+        }
+    ]
+}
+{% endschema %}

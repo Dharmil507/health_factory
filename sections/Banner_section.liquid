@@ -1,0 +1,266 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    {% if section.settings.check != false %}
+        margin-top:-90px;
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+}
+.banner-wrap {
+    margin-top: 40px;
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            margin-top:-20px;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+        {% endif %}
+    }  
+    .banner_section .centerlized-block h2 {
+        max-width: 280px;
+    }
+    .banner-wrap {
+        margin-top: 28px;
+        aspect-ratio: 1.5/1;
+        border-radius: 12px;
+        overflow: hidden;
+        height: 240px;
+    }
+    img.banenr {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div class="centerlized-block">
+            {% if section.settings.text1 != blank %}
+            <h1>
+                <span>{{ section.settings.text1 }}</span>
+                <span class="image-heading">
+                        {% if section.settings.title2 != blank %}
+                            <span>{{ section.settings.title2 }}</span>
+                        {% endif %}
+                        {% if section.settings.h2image != blank %}
+                            <div class="gifimg">
+                                <img src="{{ section.settings.h2image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.h2image.alt }}">
+                            </div>
+                        {% endif %}
+                        {% if section.settings.title3 != blank %}
+                            <span>{{ section.settings.title3 }}</span>
+                        {% endif %}
+                </span>
+            </h1>
+            {% endif %}
+            {% if section.settings.text2 != blank %}
+            <h2>
+                <span>{{ section.settings.text2 }}</span>
+                <span class="image-heading">
+                        {% if section.settings.title2 != blank %}
+                            <span>{{ section.settings.title2 }}</span>
+                        {% endif %}
+                       {% if section.settings.h2image != blank %}
+                            <div class="gifimg">
+                                <img src="{{ section.settings.h2image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.h2image.alt }}">
+                            </div>
+                        {% endif %}
+                        {% if section.settings.title3 != blank %}
+                            <span>{{ section.settings.title3 }}</span>
+                        {% endif %}
+                </span>
+            </h2>
+            {% endif %}
+            {% if section.settings.desc != blank %}
+            <div fade-in-anim class="text-description">{{ section.settings.desc }}</div>
+            {% endif %}
+            {% if section.settings.label1 != blank %}
+            <div fade-in-anim class="tagline-label">{{ section.settings.label1 }}</div>
+            {% endif %}
+            {% if section.settings.href != blank %}
+                <a fade-in-anim class="primary-button" href="{{ section.settings.href }}"><span>{{ section.settings.label }}</span></a>
+            {% endif %}
+            <div fade-in-anim class="banner-wrap">
+                {% if section.settings.image != blank %}
+                    <img class="banenr is-desktop" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+                {% if section.settings.image1 != blank %}
+                    <img class="banenr is-mobile" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% schema %}
+{
+    "name": "Banner Section",
+    "class": "index-section banner_section",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+          "type": "header",
+          "content": "Block Content"
+        },
+        {
+            "type": "text",
+            "id": "text1",
+            "label": "Heading H1"
+        },
+        {
+            "type": "text",
+            "id": "text2",
+            "label": "Heading H2"
+        },
+        {
+          "type": "header",
+          "content": "Title With Image"
+        },
+        {
+            "type": "text",
+            "id": "title2",
+            "label": "Text Before Iamge"
+        },
+         {
+            "type": "image_picker",
+            "id": "h2image",
+            "label": "Center Image"
+        },
+        {
+            "type": "text",
+            "id": "title3",
+            "label": "Text After Iamge"
+        },
+        {
+            "type": "richtext",
+            "id": "desc",
+            "label": "Description Text"
+        },
+        {
+            "type": "text",
+            "id": "label1",
+            "label": "Tag Line Text"
+        },
+        {
+            "type": "text",
+            "id": "label",
+            "label": "Button Label"
+        },
+        {
+            "type": "url",
+            "id": "href",
+            "label": "Button url"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Banner Desktop"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Banner Mobile"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        }, 
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": false
+        },
+    ],
+    "presets": [
+        {
+            "name": "Banner Section"
+        }
+    ]
+}
+{% endschema %}

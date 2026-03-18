@@ -1,0 +1,547 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    {% if section.settings.check != false %}
+        margin-top:-90px;
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+}
+.video_banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+img.video-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+img.video-banner {
+    position: absolute;
+    z-index: 0;
+}
+
+img.watch-image {
+    z-index: 1;
+}
+video.video_banner.is-mobile {
+    display: none;
+}
+.video-banner,
+.video_banner{
+    border-radius: 28px;
+}
+.video-wrapper {
+    position: relative;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1.75 / 1;
+}
+.play-pause {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    background: #FFFFFF4D;
+    border: 1px solid #FFFFFF33;
+    backdrop-filter: blur(5px);    
+    cursor: pointer;
+}
+.pause-wrap, .play-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.play-wrap.active, .pause-wrap.active {
+    opacity: 1;
+}
+.grid-video {
+    padding: 0px 240px;
+}
+.video-wrapper {
+    margin-top: 40px;
+}
+img.topimage {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+}
+img.trap-image {
+    position: absolute;
+    left: 15%;
+}
+img.emoji-image {
+    position: absolute;
+    top: auto;
+    bottom: auto;
+}
+img.emoji-image.is-1 {
+    left: -8%;
+}
+img.emoji-image.is-2 {
+    right: -7%;
+}
+img.watch-image {
+    position: absolute;
+    top: -6%;
+    right: 15%;
+}
+.iframe-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+iframe.video-iframe {
+    width: 100%;
+    height: 100%;
+}
+@media only screen and (max-width: 1660px) {
+    .grid-video {
+        padding: 0px 140px;
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 991px) {
+    .grid-video {
+        padding: 0px 80px;
+    }
+    img.trap-image {
+      left: 9%;  
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            margin-top: -30px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+        {% endif %}
+    }
+    video.video_banner.is-desktopvideo {
+        display: none;
+    }
+    .iframe-wrapper {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    video.video_banner.is-mobile {
+        display: block;
+    } 
+    .play-pause {
+        height: 48px;
+        width: 48px;
+    }
+    .grid-video {
+        padding: 0px 16px;
+    }
+    .video-wrapper {
+        aspect-ratio: 2/1;
+    }
+
+    img.trap-image {
+        width: 64px;
+        height: 64px;
+    }
+    img.emoji-image.is-2 {
+        bottom: auto;
+        right: auto;
+        top: -50px;
+        left: 20px;
+        width: 30px;
+        height: 30px;
+    }
+    img.emoji-image.is-1 {
+        bottom: -50px;
+        right: 20px;
+        left: auto;
+        width: 30px;
+        height: 30px;
+    }
+    img.watch-image {
+        width: 111px;
+        top: -11%;
+    } 
+}
+@media only screen and (max-width: 767px) {
+    .video-wrapper {
+        aspect-ratio: 1.75 / 1;
+        border-radius: 16px;
+        margin-top: 60px;
+    }
+
+    .video-banner, .video_banner {
+        border-radius: 16px;
+    }
+
+    img.topimage {
+        margin-bottom: 12px;
+        width: 28px;
+        height: 28px;
+    }
+
+    img.trap-image {
+        left: -10px;
+        top: 11%;
+    }
+
+    img.emoji-image.is-2 {
+        top: -50px;
+        left: 8px;
+    }
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %} video-banner-pdp">
+    <div class="common-container">
+        <div class="grid-video">
+            <div fade-in-anim class="title-wrap">
+                {% if section.settings.btmimage1 != blank %}
+                    <img scale-down-scrub class="trap-image" src="{{ section.settings.btmimage1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.btmimage1.alt }}">
+                {% endif %}
+                {% if section.settings.btmimage != blank %}
+                    <img scale-down-scrub class="topimage" src="{{ section.settings.btmimage | img_url: 'master' }}" width="" height="" alt="{{ section.settings.btmimage.alt }}">
+                {% endif %}
+                {% if section.settings.title != blank %}
+                    <h2>{{ section.settings.title }}</h2>
+                {% endif %}
+                {% if section.settings.tag_line != blank %}
+                    <div fade-in-anim class="along-text">{{ section.settings.tag_line }}</div>
+                {% endif %}
+            </div>
+            <div fade-in-anim class="video-wrapper">
+                {% if section.settings.btmimage2 != blank %}
+                    <img scale-down-scrub class="watch-image" src="{{ section.settings.btmimage2 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.btmimage2.alt }}">
+                {% endif %}
+                {% if section.settings.btmimage3 != blank %}
+                    <img scale-down-scrub class="emoji-image is-1" src="{{ section.settings.btmimage3 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.btmimage2.alt }}">
+                {% endif %}
+                {% if section.settings.btmimage4 != blank %}
+                    <img scale-down-scrub class="emoji-image is-2" src="{{ section.settings.btmimage4 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.btmimage2.alt }}">
+                {% endif %}
+                {% if section.settings.video != blank %}
+                <video class="video_banner is-desktopvideo" gsap-fade-in loop muted playsinline preload="metadata">
+                    {% for source in section.settings.video.sources %}
+                        <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                    {% endfor %}
+                </video>
+                {% endif %}
+                {% if section.settings.video1 != blank %}
+                <video class="video_banner is-mobile" gsap-fade-in loop muted playsinline preload="metadata">
+                    {% for source in section.settings.video1.sources %}
+                        <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                    {% endfor %}
+                </video>
+                {% endif %}
+                {% if section.settings.image != blank %}
+                    <img class="video-banner video-banner-desk" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+                {% if section.settings.image_mobile != blank %}
+                    <img class="video-banner video-banner-mob" src="{{ section.settings.image_mobile | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+                {% assign video_url = section.settings.video_iframe %}
+                {% if video_url contains "youtu.be" %}
+                {% assign video_id = video_url | split: "/" | last | split: "?" | first %}
+                {% assign embed_url = "https://www.youtube.com/embed/" | append: video_id %}
+                {% elsif video_url contains "youtube.com/watch" %}
+                {% assign video_id = video_url | split: "v=" | last | split: "&" | first %}
+                {% assign embed_url = "https://www.youtube.com/embed/" | append: video_id %}
+                {% else %}
+                {% assign embed_url = video_url %}
+                {% endif %}
+
+                {% if embed_url != blank %}
+                <div class="iframe-wrapper">
+                    <iframe class="video-iframe"
+                        src="{{ embed_url }}?autoplay=0&mute=1&controls=1"
+                        frameborder="0"
+                        allow="autoplay; encrypted-media; fullscreen"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                {% endif %}
+
+                <div class="play-pause">
+                    <div class="play-wrap active">{% render 'play_icon' %}</div>
+                    <div class="pause-wrap">{% render 'pause_icon' %}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const wrapper = document.querySelector('.video-wrapper');
+    const playPauseButton = wrapper.querySelector('.play-pause');
+    const playIcon = wrapper.querySelector('.play-wrap');
+    const pauseIcon = wrapper.querySelector('.pause-wrap');
+    const image = wrapper.querySelector('.video-banner');
+
+    const iframe = wrapper.querySelector('.video-iframe');
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const video = iframe ? null :
+        (isMobile 
+            ? wrapper.querySelector('.video_banner.is-mobile')
+            : wrapper.querySelector('.video_banner.is-desktopvideo'));
+
+    /* ---------------------------------------------------
+       IF **IFRAME EXISTS** (YouTube / Vimeo)
+    --------------------------------------------------- */
+    if (iframe) {
+        let isPlaying = false;
+        let isFirstPlay = true;
+
+        playPauseButton.addEventListener("click", () => {
+            const src = new URL(iframe.src);
+
+            if (!isPlaying) {
+                // autoplay on
+                src.searchParams.set("autoplay", "1");
+                iframe.src = src.toString();
+                
+                playIcon.classList.remove("active");
+                pauseIcon.classList.add("active");
+
+                if (image && isFirstPlay) {
+                    image.style.display = "none";
+                    playPauseButton.style.display = "none";
+                    isFirstPlay = false;
+                }
+
+                isPlaying = true;
+            } else {
+                // autoplay off (pause)
+                src.searchParams.set("autoplay", "0");
+                iframe.src = src.toString();
+
+                pauseIcon.classList.remove("active");
+                playIcon.classList.add("active");
+
+                isPlaying = false;
+            }
+        });
+
+        return; // stop, iframe handled
+    }
+
+    /* ---------------------------------------------------
+       IF **NORMAL VIDEO**
+    --------------------------------------------------- */
+    if (video) {
+        video.pause();
+        let isFirstPlay = true;
+
+        playPauseButton.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                playIcon.classList.remove('active');
+                pauseIcon.classList.add('active');
+
+                if (isFirstPlay && image) {
+                    image.style.display = 'none';
+                    isFirstPlay = false;
+                }
+            } else {
+                video.pause();
+                pauseIcon.classList.remove('active');
+                playIcon.classList.add('active');
+            }
+        });
+
+        video.addEventListener('ended', () => {
+            pauseIcon.classList.remove('active');
+            playIcon.classList.add('active');
+        });
+    }
+});
+</script>
+
+
+{% schema %}
+{
+    "name": "Video Banner",
+    "class": "index-section video_banner-section",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "image_picker",
+            "id": "btmimage",
+            "label": "Title Image"
+        },
+        {
+            "type": "image_picker",
+            "id": "btmimage1",
+            "label": "Title Element Image"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "tag_line",
+            "label": "Description Text"
+        },
+        {
+            "type": "video",
+            "id": "video",
+            "label": "Upload or select video For Desktop"
+        },
+        {
+            "type": "video",
+            "id": "video1",
+            "label": "Upload or select video For Mobile"
+        },
+        {
+        "type": "url",
+        "id": "video_iframe",
+        "label": "YouTube / Vimeo Iframe URL (optional)"
+        },
+        {
+        "type": "textarea",
+        "id": "iframe_embed",
+        "label": "Iframe Embed Code (if direct link isn't available)"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Video Image Desktop"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_mobile",
+            "label": "Video Image Mobile"
+        },
+        {
+            "type": "image_picker",
+            "id": "btmimage2",
+            "label": "Watch Image"
+        },
+          {
+            "type": "image_picker",
+            "id": "btmimage3",
+            "label": "element Image"
+        },
+          {
+            "type": "image_picker",
+            "id": "btmimage4",
+            "label": "element Image"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "presets": [
+        {
+            "name": "Video Banner"
+        }
+    ]
+}
+{% endschema %}

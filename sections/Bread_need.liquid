@@ -1,0 +1,510 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+    {% if section.settings.check != false %}
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+}
+.bread-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bread-bottom-wrp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+    position: relative;
+    width: 100%;
+}
+
+.center-image-wrap {
+    width: 500px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+}
+
+.block-bread {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    position: absolute;
+    max-width: 200px;
+}
+
+.bread-icon-wrap {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    background: #FFF;
+}
+
+.bread-title {
+    font-weight: 470;
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+}
+
+.bread-text {
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0;
+    text-align: center;
+    font-family: 'quicksandsemibold';
+    margin-top: 8px;
+}
+.bread-right-block {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.bread-right-block h2 {
+    max-width: 550px;
+}
+
+div#isbread-1 {
+    top: 0;
+    left: 8%;
+}
+
+div#isbread-2 {
+    right: 2%;
+    top: -6%;
+}
+
+div#isbread-3 {
+    bottom: -16%;
+    left: 12%;
+}
+
+div#isbread-4 {
+    right: 7%;
+    bottom: 0;
+}
+
+.bread-right-block {
+    padding-bottom: 177px;
+}
+
+.bread-person-image {
+    margin-bottom: -10px;
+}
+.center-image-wrap {
+    position: relative;
+}
+
+.behind-block {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #F99E3D;
+    border-radius: 100%;
+}
+
+img.centerlizedimage {
+    position: relative;
+    z-index: 1;
+}
+
+.arrowd {
+    position: absolute;
+}
+.arrowd.is-1 {
+    top: 20%;
+    left: 0%;
+}
+.arrowd.is-2 {
+    right: 0;
+    top: 25%;
+}
+.arrowd.is-3 {
+    bottom: 19%;
+    left: 3%;
+}
+.arrowd.is-4 {
+    right: 0;
+    bottom: 20%;
+}
+@media only screen and (max-width: 1660px) {
+    .bread-right-block h2 {
+    max-width: 600px;
+}
+.center-image-wrap {
+    width: 400px;
+    height: 400px;
+}
+.bread-person-image {
+    max-width: 450px;
+}
+.bread-icon-wrap {
+    width: 100px;
+    height: 100px;
+}
+.bread-container {
+    align-items: flex-end;
+}
+div#isbread-3 {
+    bottom: -26%;
+    left: 8%;
+}
+div#isbread-4 {
+            bottom: -6%;
+        right: 4%;
+}
+
+div#isbread-2 {
+         right: 2%;
+        top: -12%;;
+}
+
+div#isbread-1 {
+            top: 1%;
+        left: 5%;
+}
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+        div#isbread-1 {
+        top: 0%;
+        left: -2%;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+        {% endif %}
+    }
+    .bread-container {flex-direction: column;}
+
+.bread-right-block h2 {
+    font-size: 28px !important;
+    max-width: 300px;
+}
+
+.bread-bottom-wrp {
+    margin-top: 160px;
+    margin-bottom: 160px;
+}
+
+.center-image-wrap {
+    width: 300px;
+    height: 300px;
+}
+
+.bread-icon-wrap {
+    width: 48px;
+    height: 48px;
+}
+.bread-title {
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.bread-text {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.block-bread {
+    max-width: 140px;
+}
+
+div#isbread-2 {
+    max-width: 140px;
+    top: -40%;
+    right: -10%;
+}
+
+div#isbread-4 {
+    max-width: 130px;
+    bottom: -42%;
+}
+
+div#isbread-1 {
+    top: -40%;
+}
+
+div#isbread-3 {
+    bottom: -34%;
+    left: -2%;
+}
+
+.arrowd.is-1 {
+    width: 46px;
+    display: flex;
+    rotate: 60deg;
+    top: 20px;
+    left: 10%;
+}
+
+.arrowd.is-2 {
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 10%;
+    right: 7%;
+}
+
+.arrowd.is-3 {
+    width: 40px;
+    display: flex;
+    bottom: 10%;
+}
+
+.arrowd.is-4 {
+    width: 40px;
+    display: flex;
+}
+
+.bread-right-block {
+    padding-bottom: 0;
+}
+}
+@media only screen and (max-width: 767px) {
+.bread-right-block {
+    width: 100%;
+}
+div#isbread-1 {
+    left: 0;
+}
+.arrowd.is-4{
+        right: 20%;
+    bottom: -2%;
+}
+div#isbread-2 {
+    right: 0;
+    top: -45%;
+}
+}
+{% endstyle %}
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+   <div class="global-container">
+        <div class="bread-container">
+            <div class="bread-right-block">
+                <h2>{{ section.settings.title }}</h2>
+                <div class="bread-bottom-wrp">
+                    <div class="center-image-wrap">
+                        {% if product.metafields.custom.bread_image != blank %}
+                            <img class="centerlizedimage is-product" src="{{ product.metafields.custom.bread_image | img_url: 'master' }}" width="" height="" alt="{{ product.title }}">
+                        {% elsif section.settings.image != blank %}
+                            <img class="centerlizedimage" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                        {% endif %}
+                        <div class="behind-block"></div>
+                        <div class="arrowd is-1">{% render 'directional-1' %}</div>
+                        <div class="arrowd is-2">{% render 'directional-2' %}</div>
+                        <div class="arrowd is-3">{% render 'directional-3' %}</div>
+                        <div class="arrowd is-4">{% render 'directional-4' %}</div>
+                    </div>
+                    {% if product.metafields.custom.usp_tag.value != blank %}
+                        {% for benefits in product.metafields.custom.usp_tag.value %}
+                            <div id="isbread-{{ forloop.index }}" class="block-bread">
+                                <div class="bread-icon-wrap">
+                                    {% if benefits.image != blank %}
+                                        <img class="bread-icon" src="{{ benefits.image | img_url: 'master' }}" width="" height="" alt="{{ benefits.image.alt }}">
+                                    {% endif %}
+                                </div>
+                                {% if benefits.title != blank %}
+                                <div class="bread-title">{{ benefits.title }}</div>
+                                {% endif %}
+                                {% if benefits.content != blank %}
+                                <div class="bread-text">{{ benefits.content | metafield_tag }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                    {% for block in section.blocks %}
+                        <div id="isbread-{{ forloop.index }}" class="block-bread">
+                            <div class="bread-icon-wrap">
+                                 {% if block.settings.image != blank %}
+                                    <img class="bread-icon" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                                {% endif %}
+                            </div>
+                            <div class="bread-title">{{ block.settings.title }}</div>
+                            <div class="bread-text">{{ block.settings.text }}</div>
+                        </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+            {% if section.settings.image1 != blank %}
+                <div fade-in-anim class="bread-person-image">
+                    <img class="centerlizedimage-person" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+                </div>
+            {% endif %}
+        </div>
+   </div>
+</div>
+<script>
+$(document).ready(function () {
+		gsap.from(".centerlizedimage, .behind-block, .block-bread", {
+		   scale: 0, duration: 0.5, ease: "power2.out", stagger: 0.2,
+		   scrollTrigger: { trigger: ".bread-container", start: "top 80%", toggleActions: "play none none none" }
+		});
+});
+</script>
+{% schema %}
+{
+    "name": "Bread Need",
+    "class": "index-section bread_need",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product Image"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Person Image"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        }, 
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Upload/Select Image"
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Title"
+                },
+                {
+                    "type": "richtext",
+                    "id": "text",
+                    "label": "Description"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Bread Need"
+        }
+    ]
+}
+{% endschema %}

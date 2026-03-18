@@ -1,0 +1,586 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    color: {{ section.settings.color_text }};
+    position: relative;
+    background-color: {{ section.settings.color_background }};
+    .global-container {
+        background: #FFF9EF;
+        padding-bottom: 120px;
+    }
+    .top-img-wrap {
+        display: none;
+    }
+    {% if section.settings.check != false %}
+        .top-img-wrap {
+            display: grid;
+            position: absolute;
+            top: -85px;
+            justify-content: space-between;
+            grid-template-columns: repeat(6, 1fr);
+            left: 0;
+            width: 100%;
+            height: 100px;
+            .top-wrap-img {
+                width: 100%;
+                height: 100%;
+                background-color: #FFF9EF;                
+                mask-image: url(https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Vector_37.png?v=1763715729);
+                mask-repeat: no-repeat;
+                mask-size: cover;
+            }
+        }
+    {% endif %}
+}
+#MainContent{
+    padding-top:0px;
+}
+.blog-tab:hover,
+.blog-tab.active {
+    background: #FFD57B;border-color: transparent;
+}
+.blog-sswiper-slide {
+    display: block;
+}
+.blog-sswiper-slide.active {
+    display: block;
+}
+.blog-sswiper-slide:nth-child(3n) .new-article-card {
+    padding: 0;
+    border: none;
+}
+.center-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: #FFF;
+    padding-bottom: 140px;
+}
+.center-text h1 {
+    color: inherit !important;
+}
+.relative-nnull {
+    position: relative;
+}
+.blog-tab-wrap {
+    gap: 8px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 48px;
+    padding-top: 40px;
+}
+.blog-tab {
+    transition: all 0.3s;
+    font-weight: 470;
+    font-size: 18px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+    color: #682A2F;
+    cursor: pointer;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 43px;
+    border: 1px solid #682A2F33;
+    border-radius: 50px;
+}
+.global-container {
+    position: relative;
+    z-index: 1;
+}
+.blog-content-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px 35px;
+}
+.blog-fade-out {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.blog-fade-in {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.blog-cenert-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.blog-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 120px;
+    padding: 8px;
+    border-radius: 50px;
+    background: #FFF;
+    gap:28px;
+    .arrow {
+        position: relative;
+        width: 48px;
+        height: 48px;
+        background: #FFD57B;
+    }
+    button.page-num {
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 120%;
+        letter-spacing: 0;
+        font-family: 'quicksandsemibold';
+        opacity: 0.5;
+        transition: 0.3s;
+        color: #682A2F;
+        &.active {
+            opacity: 1;
+        }
+    }
+}
+
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            .top-img-wrap {
+                top: -60px;
+                height: 61px;
+            }
+        {% endif %}
+    }
+}
+@media only screen and (max-width: 991px) {
+    .global-container {
+        padding: 0px 50px;
+    }
+    .blog-content-block {
+        grid-template-columns: 1.1fr 1fr;
+    }
+    .new-article-card {
+        border-right: 1px solid #682A2F33 !important;
+        padding-right: 35px !important;
+    }
+
+    .blog-sswiper-slide:nth-child(2n) .new-article-card {
+        border-right: none !important;
+        padding-right: 0 !important;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            .top-img-wrap {
+                top: -28px;
+                height: 31px;
+            }
+        {% endif %}
+        .global-container {
+            padding-bottom: 40px;
+        }
+    }  
+    .center-text {
+        padding-bottom: 80px;
+    }
+    .blog-pagination {
+        margin-top: 40px;
+        padding: 4px;
+        gap:10px;
+        .arrow {
+            width: 44px;
+            height: 44px;
+        }
+        button.page-num {
+            font-size: 16px;
+        }
+    }
+}
+@media only screen and (max-width: 550px) {
+.blog-content-block {
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.blog-sswiper-slide .new-article-card {
+    border-right: none !important;
+    padding-right: 0px !important;
+    gap: 16px;
+}
+
+.blog-tab-wrap {
+    margin-bottom: 28px;
+}
+
+.blog-tab {
+    font-size: 16px;
+    padding: 7px 22px 10px;
+    height: 34px;
+}
+}
+@media only screen and (max-width: 450px) {
+    #shopify-section-{{ section.id }} {
+        {% if section.settings.check != false %}
+            .top-img-wrap {
+                top: -18px;
+                height: 20px;
+            }
+        {% endif %}
+    }  
+
+    .center-text {
+        padding-bottom: 50px;
+    }
+}
+@media only screen and (max-width: 370px) {
+.blog-tab-wrap{
+        justify-content: flex-start;
+        overflow:auto;
+}
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+        {% if section.settings.text1 != blank %}
+            <div class="center-text">
+                <h1>
+                    <span>{{ section.settings.text1 }}</span>
+                    <span class="image-heading">
+                            {% if section.settings.title2 != blank %}
+                                <span>{{ section.settings.title2 }}</span>
+                            {% endif %}
+                            {% if section.settings.h2image != blank %}
+                                <div class="gifimg">
+                                    <img src="{{ section.settings.h2image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.h2image.alt }}">
+                                </div>
+                            {% endif %}
+                            {% if section.settings.title3 != blank %}
+                                <span>{{ section.settings.title3 }}</span>
+                            {% endif %}
+                    </span>
+                </h1>
+            </div>
+        {% endif %}
+        <div class="relative-nnull">
+    <div fade-in-anim class="top-img-wrap">
+        {% for i  in (1..6) %}
+            <div class="top-wrap-img"></div>
+        {% endfor %}
+     </div>
+        <div class="global-container">
+            <div fade-in-anim class="blog-tab-wrap">
+                <div data-id="all" class="blog-tab active">Blogs</div>
+                {% for block in section.blocks %}
+                <div data-id="{{ block.settings.tab | handleize }}" class="blog-tab">
+                    {{ block.settings.tab }}
+                </div>
+                {% endfor %}
+            </div>
+            <div class="blog-content-block">
+                {% comment %} {% assign blog_handles = 'news,blogs,healthy-recipes-with-zero-maida-breads' | split: ',' %} {% endcomment %}
+                {% assign blog_handles = 'news,blogs' | split: ',' %}
+                {% assign all_articles = blank %}
+
+                {% for handle in blog_handles %}
+                {% assign blog = blogs[handle] %}
+                {% if blog %}
+                    {% assign all_articles = all_articles | concat: blog.articles %}
+                {% endif %}
+                {% endfor %}
+                {% assign all_articles = all_articles | sort: 'published_at' | reverse %}
+                {% assign counter = 0 %}
+                {% for article in all_articles %}
+                {% assign counter = counter | plus: 1 %}
+                {% if counter > 1 %}   <!-- start from the 2nd article -->
+                    {% assign tags_string = article.tags | join: ' ' | handleize | split: ' ' | join: ' ' %}
+                    <div 
+                    class="blog-sswiper-slide" 
+                    data-tags="all {{ tags_string }}"
+                    style="display: none;"
+                    >
+                    {% render 'articale-card', article: article %}
+                    </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <div class="blog-cenert-pagination">
+                <div class="blog-pagination">
+                    <div class="arrow is-prevsvg">{% render 'arrow-left' %}</div>
+                    <div class="arrow is-nextsvg">{% render 'arrow-right' %}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tabs = document.querySelectorAll(".blog-tab");
+  const slides = Array.from(document.querySelectorAll(".blog-sswiper-slide"));
+  const contentBlock = document.querySelector(".blog-content-block");
+
+  const prevArrow = document.querySelector(".blog-pagination .is-prevsvg");
+  const nextArrow = document.querySelector(".blog-pagination .is-nextsvg");
+  const paginationContainer = document.querySelector(".blog-pagination");
+
+  const cardsPerPage = 9;
+  let currentTab = "all";
+  let currentPage = 1;
+
+  /* ---------------- PAGE NUMBER CREATOR ---------------- */
+  function generatePageNumbers(totalPages) {
+    // Remove existing numbers
+    paginationContainer.querySelectorAll("button.page-num").forEach(btn => btn.remove());
+
+    // Insert numbers BETWEEN prev and next arrows
+    const next = nextArrow;
+
+    for (let i = 1; i <= totalPages; i++) {
+      const btn = document.createElement("button");
+      btn.classList.add("page-num");
+      btn.textContent = i;
+
+      if (i === currentPage) btn.classList.add("active");
+
+      btn.addEventListener("click", () => {
+        currentPage = i;
+        filterSlides(currentTab);
+      });
+
+      paginationContainer.insertBefore(btn, next);
+    }
+  }
+
+  /* ---------------- FILTER LOGIC WITH FADE ---------------- */
+  function filterSlides(tabId) {
+    currentTab = tabId;
+
+    const visibleSlides = slides.filter(slide => {
+      const tags = slide.dataset.tags.split(" ");
+      return tabId === "all" || tags.includes(tabId);
+    });
+
+    // Calculate pages
+    const totalPages = Math.ceil(visibleSlides.length / cardsPerPage);
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    // Create page number buttons
+    generatePageNumbers(totalPages);
+
+    // Enable/Disable arrows
+        if (currentPage === 1) {
+        prevArrow.style.opacity = "0.3";
+        prevArrow.style.pointerEvents = "none";
+        } else {
+        prevArrow.style.opacity = "1";
+        prevArrow.style.pointerEvents = "auto";
+        }
+
+        if (currentPage === totalPages) {
+        nextArrow.style.opacity = "0.3";
+        nextArrow.style.pointerEvents = "none";
+        } else {
+        nextArrow.style.opacity = "1";
+        nextArrow.style.pointerEvents = "auto";
+        }
+
+    
+    /* ---- FADE OUT ---- */
+    contentBlock.classList.add("blog-fade-out");
+
+    setTimeout(() => {
+      slides.forEach(slide => (slide.style.display = "none"));
+
+      const start = (currentPage - 1) * cardsPerPage;
+      const end = start + cardsPerPage;
+
+      visibleSlides.slice(start, end).forEach(slide => {
+        slide.style.display = "block";
+      });
+
+      /* ---- FADE IN ---- */
+      contentBlock.classList.remove("blog-fade-out");
+      contentBlock.classList.add("blog-fade-in");
+
+      setTimeout(() => contentBlock.classList.remove("blog-fade-in"), 300);
+    }, 300);
+  }
+
+  /* ---------------- ARROW EVENTS ---------------- */
+  prevArrow.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      filterSlides(currentTab);
+    }
+  });
+
+  nextArrow.addEventListener("click", () => {
+    const totalPages = Math.ceil(
+      slides.filter(slide => {
+        const tags = slide.dataset.tags.split(" ");
+        return currentTab === "all" || tags.includes(currentTab);
+      }).length / cardsPerPage
+    );
+
+    if (currentPage < totalPages) {
+      currentPage++;
+      filterSlides(currentTab);
+    }
+  });
+
+  /* ---------------- TAB SWITCH ---------------- */
+  tabs.forEach(tab => {
+    tab.addEventListener("click", function () {
+      tabs.forEach(t => t.classList.remove("active"));
+      this.classList.add("active");
+
+      currentPage = 1;
+      filterSlides(this.dataset.id);
+    });
+  });
+
+  /* ---------------- INITIAL LOAD ---------------- */
+  document.querySelector('[data-id="all"]').click();
+});
+</script>
+
+{% schema %}
+{
+    "name": "Blog Tab",
+    "class": "index-section blog_tab",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+          "type": "header",
+          "content": "Block Content"
+        },
+        {
+            "type": "text",
+            "id": "text1",
+            "label": "Heading H1"
+        },
+        {
+          "type": "header",
+          "content": "Title With Image"
+        },
+        {
+            "type": "text",
+            "id": "title2",
+            "label": "Text Before Iamge"
+        },
+         {
+            "type": "image_picker",
+            "id": "h2image",
+            "label": "Center Image"
+        },
+        {
+            "type": "text",
+            "id": "title3",
+            "label": "Text After Iamge"
+        },
+         {
+            "type": "blog",
+            "id": "blog",
+            "label": "Select Blog"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+    ],
+     "blocks": [
+        {
+            "type": "block",
+            "name": "MV block",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "tab",
+                    "label": "Tab Title"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Blog Tab"
+        }
+    ]
+}
+{% endschema %}

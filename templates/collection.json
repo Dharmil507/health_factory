@@ -1,0 +1,142 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-page-header",
+      "blocks": {
+        "559106bb-028d-479c-a2e4-387721818c9f": {
+          "type": "banner",
+          "settings": {
+            "collection": "india-wide-deliveries"
+          }
+        },
+        "c77f58e0-1ebd-40c1-a8ea-292e25fd227e": {
+          "type": "banner",
+          "disabled": true,
+          "settings": {
+            "collection": "frontpage",
+            "image": "shopify://shop_images/Zero-Maida-Zero-Guilt_-1920x600_Bannerst.jpg"
+          }
+        },
+        "b30a822e-371d-45a4-b3e5-4f6d76d99bc5": {
+          "type": "banner",
+          "disabled": true,
+          "settings": {
+            "collection": "protein-cookie",
+            "image": "shopify://shop_images/Full-Pack-Shot-Banner_Web_New-ST_658d83db-b128-4d66-a062-1200edaa8ec2.jpg"
+          }
+        },
+        "338336c2-3d4d-4c65-9fd6-0281e3d029a6": {
+          "type": "banner",
+          "disabled": true,
+          "settings": {
+            "collection": "shop-all",
+            "image": "shopify://shop_images/Zero-Maida-Zero-Guilt_---1920x600_Bannerst.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "559106bb-028d-479c-a2e4-387721818c9f",
+        "c77f58e0-1ebd-40c1-a8ea-292e25fd227e",
+        "b30a822e-371d-45a4-b3e5-4f6d76d99bc5",
+        "338336c2-3d4d-4c65-9fd6-0281e3d029a6"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "w-full",
+        "layout": "without_breadcrumb",
+        "header_height": "adapt",
+        "text_alignment": "center",
+        "vertical_alignment": "center",
+        "text_color": "dark",
+        "bg_color": "#ffffff",
+        "bg_image": "shopify://shop_images/Updated-05_2.jpg",
+        "enable_parallax": false,
+        "upper_title": false,
+        "show_desc": false,
+        "collection_all_desc": ""
+      }
+    },
+    "main": {
+      "type": "main-collection-product-grid",
+      "custom_css": [],
+      "settings": {
+        "container": "container-fluid",
+        "grid_layout": "grid",
+        "grid_columns": "4",
+        "show_columns_switcher": false,
+        "pagination_limit": 15,
+        "paginate_type": "infinite",
+        "show_sorting": false,
+        "show_filter": false,
+        "filters_type": "tags_filter",
+        "sidebar": "leftColumn",
+        "sidebar_title": "Filters",
+        "limit_height_widget": false,
+        "limit_height": 300,
+        "change_product_variant_on_fitlering": true,
+        "show_product_count": true,
+        "collapsed_groups": "",
+        "color_swatches": ""
+      }
+    },
+    "join_club_UhJM6R": {
+      "type": "Join_club",
+      "name": "Join Club Banner",
+      "settings": {
+        "custom_class": "",
+        "text1": "Join The health",
+        "text2": "factory Club",
+        "image": "shopify://shop_images/Vector_9.webp",
+        "join1": "Join The Health Factory and be part of a wholesome, innovative, and thriving brand.",
+        "image1": "shopify://shop_images/Vector_10.webp",
+        "join2": "Dreaming of your own wholesome bread shop?",
+        "image2": "shopify://shop_images/Group_80.webp",
+        "href": "shopify://pages/subscription",
+        "padding_top": 160,
+        "padding_bottom": 160,
+        "laptop_padding_top": 140,
+        "laptop_padding_bottom": 140,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 60,
+        "color_text": "#682a2f",
+        "color_background": "#ffffff"
+      }
+    },
+    "blog_swiper_section_XUPmnq": {
+      "type": "Blog_swiper-section",
+      "name": "Blog Swiper",
+      "settings": {
+        "custom_class": "",
+        "title": "The Healthier Loaf Life",
+        "href": "shopify://blogs/blogs",
+        "label": "Explore All",
+        "blog": "blogs",
+        "products_count": 3,
+        "padding_top": 80,
+        "padding_bottom": 200,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 180,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "color_text": "",
+        "color_background": "#fff9ef",
+        "check": true
+      }
+    }
+  },
+  "order": [
+    "collection-header",
+    "main",
+    "join_club_UhJM6R",
+    "blog_swiper_section_XUPmnq"
+  ]
+}

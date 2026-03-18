@@ -1,0 +1,1245 @@
+<link rel="stylesheet" href="{{ 'blog-template.css' | asset_url }}" media="print" onload="this.media='all';">
+<style>
+.related-section {
+    padding: 80px 0px 120px;
+    background: #FFF;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+        h2{
+            color: #682a2f !important;
+            text-align: left;
+        }
+        .primary-button {
+            position: absolute;
+            top: 90px;
+            right: 80px;
+        }
+}
+.related-swiper-wrapper {
+    display: flex;
+}
+
+.realted-swiper-slide {
+    flex: none;
+    width: 33%;
+    margin-right: 35px;
+}
+.related-swiper {
+    margin-top: 60px;
+}
+.realted-swiper-slide:last-child .new-article-card {
+    border: none;
+}
+@media only screen and (max-width: 768px) {
+ .related-section{
+    .common-pagination{
+        display:none;
+        margin-top:24px;
+    }
+}
+@media only screen and (max-width: 767px) {
+    .realted-swiper-slide{
+        width:100%;
+    }
+    .related-section {
+        padding: 40px 0px 60px;
+    }
+    .related-swiper {
+        margin-top: 32px;
+    }
+    .related-section{
+              h2{
+            text-align: center;
+        }
+        .center-flex {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+          .primary-button {
+              position: relative;
+              bottom: 0;
+              top: 0;
+              right: 0;
+              margin-top: 20px;
+          }
+        .common-pagination{
+            display:flex;
+                span.swiper-pagination-bullet {
+                    background: #682A2F !important;
+                    &::after{
+                        background: #682A2F !important;
+                    }
+                }  
+                span.swiper-pagination-bullet.swiper-pagination-bullet-active{
+                    background: hsl(355deg 42% 29% / 20%) !important;
+                }
+        }
+        h2 {
+        font-size: 32px !important;
+        }
+    }
+    .realted-swiper-slide .new-article-card {
+        gap: 12px;
+    }
+}
+</style>
+<noscript>
+    {{ 'blog-template.css' | asset_url | stylesheet_tag }}
+</noscript>
+
+{% liquid
+  assign show_sidebar = false
+  if section.settings.sidebar_show and section.blocks != blank
+      assign show_sidebar = true
+  endif
+
+  assign article_classes = 'flex flex-col md:flex-row gap-8'
+  assign article_wrapper_classes = 'flex-1'
+  if section.settings.design == 'layout2'
+      assign article_classes = article_classes | append: ' md:px-24 relative md:-mt-20 pt-4 md:pt-0'
+      assign article_wrapper_classes = article_wrapper_classes | append: ' bg-white sm:p-6'
+  endif
+%}
+
+<section data-section-type="article-template" data-section-id="{{ section.id }}" class="sf__page-blog-single-post pb-10 lg:pb-12 xl:pb-24">
+    <div class="{{ section.settings.container }}">
+        <div class="flex flex-wrap{% if show_sidebar %} -mx-4{% if section.settings.sidebar_position == 'left_column' %} flex-row-reverse{% endif %}{% endif %}">
+            <div class="w-full{% if show_sidebar %} lg:w-9/12 px-4{% endif %}">
+                {% if section.settings.blog_show_breadcrumb %}
+                    <div class="sf__page-header section__header">
+                    {% render 'breadcrumb', justify: 'center' %}
+                    </div>
+                {% endif %}
+                <div class="article-container">
+               
+                {%- if section.settings.design == 'layout2' and article.image -%}
+              
+                    {% render 'responsive-image', image: article.image, image_class: 'w-full' %}
+                 
+                {%- endif -%}
+      
+                <div role="article" class="article-custom {{ article_classes }}">
+                    <article class="{{ article_wrapper_classes }}">
+                        <div class="text-left">
+                            <a href="/pages/healthy-bread-recipes" class="text-xs text-black uppercase mb-2">{{ blog.title }}</a>
+                            <h1 class="text-2xl xl:text-4xl xl:leading-relaxed mb-1">{{ article.title }}</h1>
+                            {% if section.settings.blog_show_author or section.settings.blog_show_date %}
+                                <p class="text-gray-500 mb-7 xl:mb-10">
+                                    {% if section.settings.blog_show_author %}
+                                        {{ 'blogs.article.by_author' | t }} <span class="text-black">{{ article.author }}</span>
+                                    {% endif %}
+                                    {% if section.settings.blog_show_date %}
+                                        {% if section.settings.blog_show_author %}
+                                            <span>{{ 'blogs.article.posted_in' | t }}</span>
+                                        {% endif %}
+                                        <span class="text-black">{{ article.published_at | date: "%b %d, %Y" }}</span>
+                                    {% endif %}
+                                </p>
+                            {% endif %}
+                        </div>
+
+                        {%- if section.settings.design == 'layout1' and article.image -%}
+                            <div class="mb-4">{% render 'responsive-image', image: article.image, image_class: 'w-full' %}</div>
+                        {%- endif -%}
+
+                        <div class="mb-10 prose max-w-none">
+                            {{ article.content }}
+                        </div>
+
+                        {%- if section.settings.blog_show_social or section.settings.blog_show_tags -%}
+                            <div class="flex flex-col {% if section.settings.blog_show_social and section.settings.blog_show_tags %}justify-between{% else %}justify-start{% endif %} mb-10 gap-2 md:flex-row">
+                                {% if article.tags.size > 0 and section.settings.blog_show_tags %}
+                                    <div class="text-base">
+                                        <span class="text-black">{{ 'blogs.article.tags' | t }}</span>
+                                        <ul class="inline-block">
+                                            {% for tag in article.tags %}
+                                            <li class="inline-block text-gray-500">
+                                                <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>{% unless forloop.last %},
+                                                {% endunless %}
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endif %}
+                                {% if section.settings.blog_show_social %}
+                                {% assign url = shop.url | append: article.url %}
+                                {% render 'social-sharing', url: url, class: 'flex items-center' %}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                        {% if show_sidebar %}
+                          <div class="mobile-blog-sidebar">
+                            {% render 'blog-sidebar' %}
+                            {% render 'blog-sidebar-market-place.liquid' %}
+                          </div>
+                        {% endif %}
+                        
+                        {%- comment -%}Navigation{%- endcomment -%}
+                        {% comment %} <div class="border-t pt-7 flex {% if blog.previous_article != nil and blog.next_article != nil %}justify-between{% elsif blog.previous_article != nil %}justify-start{% else %}justify-end{% endif %}" style="border-color: var(--border-color-1);">
+                            {% if blog.previous_article != nil %}
+                            <a href="{{ blog.previous_article.url }}" class="flex flex-1 items-center py-2.5 {% if blog.previous_article != nil and blog.next_article != nil %}border-r{% endif %}" style="border-color: var(--border-color-1);">
+                              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path></svg>
+                                <div class="ml-5">
+                                    <div class="uppercase text-gray-400 font-medium text-xs lg:mb-1" style="color: var(--text-gray-9b);">{{ 'blogs.article.previous_post' | t }}</div>
+                                    <div class="text-black hidden md:block">{{ blog.previous_article.title }}</div>
+                                </div>
+                            </a>
+                            {% endif %}
+                            {% if blog.next_article != nil %}
+                                <a href="{{ blog.next_article.url }}" class="flex flex-1 justify-end items-center py-2.5">
+                                    <div class="mr-5 text-right">
+                                      <div class="uppercase text-gray-400 text-xs font-medium lg:mb-1" style="color: var(--text-gray-9b);">{{ 'blogs.article.next_post' | t }}</div>
+                                      <div class="text-black hidden md:block">{{ blog.next_article.title }}</div>
+                                    </div>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                                </a>
+                            {% endif %}
+                        </div>{% endcomment %}
+                        
+                        {%- comment -%}Related Posts{%- endcomment -%}
+                        {% if section.settings.show_related_articles %}
+                            <div class="mt-28" data-the-health-factory>
+                                <div class="text-black text-3xl mb-16 text-center">{% if section.settings.related_title != blank %}{{ section.settings.related_title }}{% else %}{{ 'blogs.article.related_title' | t }}{% endif %}</div>
+                                <div class="sf__ms">
+                                    <div class="sf__ms-wrapper md:grid md:grid-cols-2 lg:grid-cols-3 gap-7 md-gap-8">
+                                    {% liquid
+                                      assign currentID = article.id
+                                      assign counter = 0
+
+                                      for article in blog.articles limit: 7
+                                        if counter > 6
+                                          break
+                                        endif
+
+                                        if article.id == currentID
+                                          continue
+                                        endif
+
+                                        render 'article-card', article: article, view: 'grid', content_align: section.settings.article_align_content, article_show_date: section.settings.article_show_date, article_show_tags: section.settings.article_show_tags, article_show_excerpt: section.settings.article_show_excerpt, article_show_button: section.settings.article_show_button
+                                        
+                                        assign counter = counter | plus: 1
+                                      endfor
+                                    %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+
+
+
+                        {% if section.settings.show_product_card %}
+<div class="blog-product-card">
+
+  {% if section.settings.pc_title %}
+    <h3 class="pc-top-title">{{ section.settings.pc_title }}</h3>
+  {% endif %}
+
+  <a href="{{ section.settings.pc_url }}" class="pc-card-link">
+    <div class="pc-card-wrapper">
+
+      <div class="pc-image">
+        <img 
+          src="{{ section.settings.pc_image | image_url: width: 600 }}" 
+          alt="{{ section.settings.pc_product_title }}"
+        >
+      </div>
+
+      <div class="pc-content">
+        <h3 class="pc-product-title">{{ section.settings.pc_product_title }}</h3>
+        <p class="pc-description">{{ section.settings.pc_description }}</p>
+
+        <button class="pc-btn">
+        <span class="btn-text">  {{ section.settings.pc_button_text }}</span> 
+        |<span class="price"> {{ section.settings.pc_price }}</span>
+        </button>
+      </div>
+
+    </div>
+  </a>
+
+</div>
+{% endif %}
+
+
+
+                        {%- comment -%}Comment{%- endcomment -%}
+                        {%- if blog.comments_enabled? and section.settings.blog_show_comment -%}
+                            {% liquid
+                                assign new_comment = false
+                                if comment and comment.created_at
+                                    assign new_comment = true
+                                    assign new_comment_id = comment.id
+                                endif
+
+                                if new_comment
+                                    assign duplicate_comment = false
+                                    for comment in article.comments
+                                        if comment.id == new_comment_id
+                                            assign duplicate_comment = true
+                                            break
+                                        endif
+                                    endfor
+
+                                    if duplicate_comment
+                                        assign number_of_comments = article.comments_count
+                                    else
+                                        assign number_of_comments = article.comments_count | plus: 1
+                                    endif
+                                else
+                                    assign number_of_comments = article.comments_count
+                                endif
+                            %}
+
+                       
+
+
+
+                            <div class="mt-28">
+                                {% if number_of_comments > 0 %}
+                                    <h3 class="text-black text-3xl mb-6 text-center">
+                                        {{ 'blogs.comments.comments_with_count' | t: count: number_of_comments }}
+                                    </h3>
+                                {% endif %}
+
+                                {% paginate article.comments by 5 %}
+                                    <div id="comments">
+                                        {% if comment and comment.status and comment.id != blank and paginate.current_page == 1 %}
+                                        <p class="form-success text-center text-gray-700">
+                                            {% if blog.moderated? and comment.status != 'published' %}
+                                            {{ 'blogs.comments.success_moderated' | t }}
+                                            {% else %}
+                                            {{ 'blogs.comments.success' | t }}
+                                            {% endif %}
+                                        </p>
+                                        {% endif %}
+
+                                        {% if article.comments_count > 0 %}
+                                        <ul>
+                                            {% if comment and comment.status != 'published' and comment.id != blank %}
+                                            <li id="{{ comment.id }}" class="py-10 border-b border-gray-100">
+                                                <div class="font-semibold leading-6 mb-3">
+                                                    {{ comment.author }}
+                                                </div>
+                                                <div class="leading-7 text-gray-500">
+                                                    {{ comment.content }}
+                                                </div>
+                                            </li>
+                                            {% endif %}
+
+                                            {% for comment in article.comments %}
+                                            <li id="{{ comment.id }}" class="py-10">
+                                                <div class="flex mb-3 items-baseline">
+                                                    <div class="font-semibold">{{ comment.author }}</div>
+                                                    <div class="ml-4 italic text-xs">
+                                                        {{ comment.created_at | date: "%b %d, %Y" }} {{ 'blogs.comments.at_time' | t }} {{ comment.created_at | date: "%H:%M" }}
+                                                    </div>
+                                                </div>
+                                                <div class="leading-7 text-gray-500 mb-2">
+                                                    {{ comment.content }}
+                                                </div>
+                                                <a href="#leave-comment" class="underline">{{ 'blogs.comments.reply' | t }}</a>
+                                            </li>
+                                            {% unless forloop.last %}
+                                            <hr />{% endunless %}
+                                            {% endfor %}
+                                        </ul>
+
+                                        {% if paginate.pages > 1 %}
+                                        {% render 'pagination' %}
+                                        {% endif %}
+                                        {% endif %}
+                                    </div>
+                                {% endpaginate %}
+                            </div>
+                            <div class="pt-20 pb-28" id="leave-comment">
+                                {% form 'new_comment', article %}
+                                <div class="mb-16">
+                                    <h3 class="text-black text-3xl mb-2 text-center">{{ 'blogs.comments.title' | t }}</h3>
+                                    <p class="leading-7 text-gray-500 text-center">{{ 'blogs.comments.sub_title' | t }}</p>
+                                </div>
+
+                                {{ form.errors | default_errors }}
+
+                                <div class="mb-7">
+                                    <label for="CommentBody" class="hidden">{{ 'blogs.comments.message' | t }}</label>
+                                    <textarea name="comment[body]" id="CommentBody"
+                                        class="border border-gray-400 rounded w-full py-3 px-5 {% if form.errors contains 'author' %}border-red-400{% endif %}"
+                                        placeholder="{{ 'blogs.comments.message' | t }}" rows="6">
+                                {{- form.body -}}
+                                </textarea>
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-7 mb-7">
+                                    <div>
+                                        <label for="CommentAuthor" class="hidden">
+                                            {{ 'blogs.comments.name' | t }}
+                                        </label>
+                                        <input type="text" name="comment[author]" id="CommentAuthor"
+                                            class="border border-gray-400 rounded w-full py-3 px-5 {% if form.errors contains 'author' %}border-red-400{% endif %}"
+                                            placeholder="{{ 'blogs.comments.name' | t }}" value="{{ form.author }}" autocapitalize="words">
+                                    </div>
+                                    <div>
+                                        <label for="CommentEmail" class="hidden">
+                                            {{ 'blogs.comments.email' | t }}
+                                        </label>
+                                        <input type="email" name="comment[email]" id="CommentEmail"
+                                            class="border border-gray-400 rounded w-full py-3 px-5 {% if form.errors contains 'email' %}border-red-400{% endif %}"
+                                            placeholder="{{ 'blogs.comments.email' | t }}" value="{{ form.email }}" spellcheck="false"
+                                            autocomplete="off" autocapitalize="off">
+                                    </div>
+                                </div>
+                                <div class="flex justify-center mt-16">
+                                    <input type="submit" class="bg-black text-white button cursor-pointer"
+                                        value="{{ 'blogs.comments.post' | t }}">
+                                </div>
+                                {% endform %}
+                            </div>
+                        {%- endif -%}
+                    </article>
+                </div>
+              </div>
+            </div>
+            
+            {% if show_sidebar %}
+                <div class="w-full lg:w-3/12 px-4 desktop-blog-sidebar">
+                    {% render 'blog-sidebar' %}
+                    {% render 'blog-sidebar-market-place.liquid' %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <div class="related-section">
+    <div class="global-container">
+        <div class="title-with-btn">
+            <h2>More Like This</h2>
+        </div>
+    {% assign related_articles = blog.articles | reject: "id", article.id %}
+    {% assign related_articles = related_articles | slice: 0, 3 %}
+
+    {% if related_articles.size > 0 %}
+    <div fade-in-anim class="related-swiper realted-{{ section.id }}">
+        <div class="related-swiper-wrapper">
+        {% for related in related_articles %}
+            <div class="realted-swiper-slide">
+                {% render 'recipe-card', article: related %}
+            </div>
+        {% endfor %}
+        </div>
+        <div class="common-pagination pagination-{{ section.id }}"></div>
+    </div>
+    {% endif %}
+      <div class="center-flex">
+        <a fade-in-anim class="primary-button" href="/pages/healthy-bread-recipes"><span>Explore All</span></a>
+    </div>
+    </div>
+</div>
+  </section>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "articleBody": {{ article.content | strip_html | json }},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ shop.url | append: page.url | json }}
+  },
+  "headline": {{ article.title | json }},
+  {% if article.excerpt != blank %}
+    "description": {{ article.excerpt | strip_html | json }},
+  {% endif %}
+  {% if article.image %}
+{% assign image_size = article.image.width %}
+    "image": [
+      {{ article | image_url: width: image_size | prepend: "https:" | json }}
+    ],
+  {% endif %}
+  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+  "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+  "author": {
+    "@type": "Person",
+    "name": {{ article.author | json }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    {% if page_image %}
+{% assign image_size = page_image.width %}
+      "logo": {
+        "@type": "ImageObject",
+        "height": {{ page_image.height | json }},
+        "url": {{ page_image | image_url: width: image_size | prepend: "https:" | json }},
+        "width": {{ page_image.width | json }}
+      },
+    {% endif %}
+    "name": {{ shop.name | json }}
+  }
+}
+</script>
+<script>
+    $(document).ready(function () {
+        var title = $('.article-page-content').data('blog-title');
+        var path = window.location.href;
+        var imageUrl = $('.w-richtext figure img').attr('src');
+        $("a#instagram-box").attr("href", "https://www.instagram.com//share?text=" + title + "&url=" + path + "&image=" + imageUrl);
+        $("a#facebook-box").attr("href", "https://www.facebook.com/sharer/sharer.php?u=" + path)
+        $("a#linkedin-box").attr("href", "https://www.linkedin.com/shareArticle?mini=true&url=" + path)
+    })
+    document.addEventListener('DOMContentLoaded', function () {
+        const swiperrelatedblog = new Swiper('.realted-{{ section.id }}', {
+            slidesPerView: 3,
+            spaceBetween: 35,
+            wrapperClass: 'related-swiper-wrapper',
+            slideClass: 'realted-swiper-slide',
+            pagination: {
+                el: '.pagination-{{ section.id }}',
+                clickable:true,
+            },
+            breakpoints: {
+                0: { slidesPerView: 1, spaceBetween: 8 },
+                768: { slidesPerView: 2, spaceBetween: 8 },
+                991: { slidesPerView: 2, spaceBetween: 8 },
+                1024: { slidesPerView: 3, spaceBetween: 35 },
+            },
+        });
+    });
+</script>
+{% schema %}
+{
+  "name": "Blog post",
+  "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container type",
+      "default": "container-fluid",
+      "options": [
+        {
+          "value": "container-fluid",
+          "label": "Default"
+        },
+        {
+          "value": "w-full",
+          "label": "Full width"
+        },
+        {
+          "value": "container",
+          "label": "Use container box"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Sidebar settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "sidebar_show",
+      "label": "Show sidebar",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "sidebar_position",
+      "label": "Position",
+      "default": "right_column",
+      "options": [
+        {
+          "value": "left_column",
+          "label": "Left column"
+        },
+        {
+          "value": "right_column",
+          "label": "Right column"
+        }
+      ]
+    },
+{
+  "type": "header",
+  "content": "Product Card"
+},
+{
+  "type": "checkbox",
+  "id": "show_product_card",
+  "label": "Show Product Card",
+  "default": true
+},
+{
+  "type": "text",
+  "id": "pc_title",
+  "label": "Top Heading",
+  "default": "MAKE YOURS"
+},
+{
+  "type": "image_picker",
+  "id": "pc_image",
+  "label": "Product Image"
+},
+{
+  "type": "text",
+  "id": "pc_product_title",
+  "label": "Product Title",
+  "default": "ZERO MAIDA MULTIGRAIN LOW GI BREAD"
+},
+{
+  "type": "textarea",
+  "id": "pc_description",
+  "label": "Product Description",
+  "default": "Baked with clean, real ingredients. No tricks."
+},
+{
+  "type": "text",
+  "id": "pc_button_text",
+  "label": "Button Text",
+  "default": "ADD TO CART"
+},
+{
+  "type": "text",
+  "id": "pc_price",
+  "label": "Price Text",
+  "default": "RS. 75.00"
+},
+{
+  "type": "url",
+  "id": "pc_url",
+  "label": "Card Link (wrap whole card)"
+},
+
+
+
+
+
+
+    {
+      "type": "header",
+      "content": "Article settings"
+    },
+    {
+      "type": "select",
+      "id": "design",
+      "label": "Design",
+      "options": [
+        {
+          "label": "Layout 1",
+          "value": "layout1"
+        },
+        {
+          "label": "Layout 2",
+          "value": "layout2"
+        }
+      ],
+      "default": "layout1"
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_tags",
+      "label": "Show tags",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_social",
+      "label": "Show social",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_comment",
+      "label": "Show comments",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Related articles"
+    },
+    {
+      "type": "text",
+      "id": "related_title",
+      "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_articles",
+      "label": "Show related articles",
+      "default": true
+    },
+       {
+      "type": "select",
+      "id": "article_align_content",
+      "label": "Content alignment",
+      "default": "text-left",
+      "options": [
+        {
+          "label": "Left",
+          "value": "text-left"
+        },
+        {
+          "label": "Center",
+          "value": "text-center"
+        },
+        {
+          "label": "Right",
+          "value": "text-right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_tags",
+      "label": "Show tags",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_date",
+      "label": "Show publised date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_button",
+      "label": "Show read more link",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Widget video",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "html",
+          "id": "video",
+          "label": "video",
+          "default": "Video"
+        }
+      ]
+    },
+    {
+      "type": "categories",
+      "name": "Widget categories",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Categories"
+        },
+        {
+          "type": "link_list",
+          "id": "list_blog",
+          "label": "Select categories menu"
+        }
+      ]
+    },
+    {
+      "type": "instagram",
+      "name": "Widget Instagram",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Instagram"
+        },
+        {
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "id": "images_count",
+          "label": "Images to show",
+          "default": 4
+        }
+      ]
+    },
+    {
+      "type": "tags",
+      "name": "Widget tags",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Tags"
+        }
+      ]
+    },
+    {
+      "type": "recent_post",
+      "name": "Widget recent posts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Recent Post"
+        },
+        {
+          "type": "blog",
+          "id": "sidebar_recent_blog_name",
+          "label": "Blog Name"
+        },
+        {
+          "type": "text",
+          "id": "sidebar_recent_blog_count",
+          "label": "Post Count",
+          "info": "Integer",
+          "default": "3"
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_tags",
+          "label": "Show tags",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_author",
+          "label": "Show author",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_date",
+          "label": "Show date",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_excerpt",
+          "label": "Show excerpt",
+          "default": false
+        },
+        {
+          "type": "paragraph",
+          "content": "Work only for the field \"Content\". Field \"Excerpt\" will show full."
+        },
+        {
+          "type": "checkbox",
+          "id": "truncate_excerpt",
+          "label": "Truncate Excerpt",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "truncate",
+          "label": "Show Words",
+          "default": "15",
+          "info": "Integer"
+        },
+        {
+          "type": "text",
+          "id": "truncate_last_symbols",
+          "label": "Last Symbols",
+          "default": "..."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
+{% style %}
+.template-article.article-recipe-details {background: #F2EDE0;}
+.template-article.article-recipe-details .article-container { display: flex; gap:100px; padding: 0 80px; }
+.template-article.article-recipe-details .article-custom{padding:0; margin:0;}
+.template-article.article-recipe-details .article-custom article{background:unset;}
+.template-article.article-recipe-details .article-custom article .text-left h1{
+  font-family: 'obviouslynarrow_bold';
+font-weight: 470;
+font-size: 32px;    
+text-align: left;
+line-height: 130%;
+letter-spacing: 0;
+text-transform: uppercase;
+max-width:470px;
+margin: 12px 0px 16px;
+color:#682A2F !important;
+}
+
+.template-article.article-recipe-details .article-custom article .text-left a{
+ font-family: 'quicksandbold';
+font-weight: 600;
+font-size: 16px;
+line-height: 150%;
+letter-spacing: 0%;
+text-transform: uppercase;
+color:#682A2F;
+}
+
+.recipe-information {
+    display: flex;
+    justify-content: flex-start;
+     border-top: 1px solid #523325;
+    border-bottom: 1px solid #523325;
+    padding-top: 16px; 
+    padding-bottom: 16px;
+    gap:unset;
+        width: 500px;
+    }
+
+.recipe-information-card:nth-child(3) {padding:0px 48px 0px;}
+.recipe-information-card:nth-child(2) {
+  border-left:1px solid #682A2F33;
+  border-right:1px solid #682A2F33;
+  padding: 0px 48px 0px;
+}
+
+.template-article.article-recipe-details .ingredients-wrappper{ margin-top:16px;
+padding:unset;
+background:unset;
+border:unset;
+}
+.recipe-information-title {
+  font-family: 'obviouslynarrow_bold';
+    font-weight: 470;
+    font-size: 14px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+    color:#682A2F !important;
+}
+
+.recipe-information-card .recipe-information-value{
+ font-family: 'quicksandbold';
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+letter-spacing: 0%;
+    margin: 8px 0px 0px 0px;
+    color:#682A2F;
+
+}
+
+
+.ingredients-wrappper  h4{
+font-family: 'obviouslynarrow_bold' !important;
+font-weight: 470;
+font-style: Narrow Bold;
+font-size: 14px;
+line-height: 120%;
+letter-spacing: 0%;
+text-transform: uppercase;
+color:#682A2 !important;
+margin: 0px 0px 16px 0px;
+
+}
+
+.ingredients-wrappper .ingredients-wrap{
+  column-count:unset;
+  background: #FFFFFFCC;
+
+  padding: 8px 24px 20px;
+      border-radius: 12px;
+    max-width: 600px;
+     
+}
+
+.ingredients-wrap p {
+  position: relative;
+  padding-left: 28px;   /* space for icon */
+}
+
+.ingredients-wrap p {
+ font-family: 'quicksandbold';
+font-weight: 600;
+font-size: 16px;
+line-height: 140%;
+letter-spacing: 0%;
+color:#682A2F;
+margin-top:12px !important;
+ margin-bottom: unset !important;
+}
+.ingredients-wrap p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0px;
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml;utf8,<svg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'><g filter='url(%23filter0_n_594_6207)'><path d='M3.66177 12.4537C4.44094 12.8112 9.47008 12.2035 9.47008 12.2035C9.47008 12.2035 8.79717 14.2945 9.11592 14.9203C10.0367 15.5999 17.0846 11.7748 17.0846 9.41512C17.0846 7.69949 9.00199 4.41676 8.58467 5.08957C8.26592 5.98362 9.11592 7.91372 9.11592 7.91372C9.11592 7.91372 4.29927 6.98424 3.69723 7.4132C3.00158 7.90887 2.92095 8.81888 2.91802 9.8441C2.915 10.8971 3.05339 12.1746 3.66177 12.4537Z' fill='%23682A2F'/></g><defs><filter id='filter0_n_594_6207' x='2.91797' y='5' width='14.168' height='10' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'><feFlood flood-opacity='0' result='BackgroundImageFix'/><feBlend mode='normal' in='SourceGraphic' in2='BackgroundImageFix' result='shape'/></filter></defs></svg>");
+}
+.instruction-wrapper .instruction-card-wrap{
+   background:unset; 
+  margin-bottom:unset;
+   padding:unset; 
+  border-radius:unset; 
+display: flex; 
+margin: 20px 0px 0px 0px;
+    gap: 16px;
+}
+.instruction-wrapper .instruction-card-wrap .title {
+ font-family: 'quicksandbold' !important;
+font-weight: 700;
+font-size: 16px;
+line-height: 140%;
+letter-spacing: 0%;
+color:#682A2F !important;
+margin:0;
+
+}
+
+.instruction-description{
+ font-family: 'quicksandbold' !important;
+ font-weight: 600;
+ font-size: 16px;
+ line-height: 150%;
+ letter-spacing: 0%;
+ color:#682A2FBF;
+ margin: 2px 0px 0px 0px;
+}
+.instruction-wrapper .instruction-card-wrap .number{
+ font-family: 'quicksandbold' !important;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+letter-spacing: 0%;
+text-align: center;
+    padding: 7px 4px 10px;
+
+}
+.instruction-wrapper .instruction-card-wrap .number {
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml;utf8,<svg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M14.1889 0.857903C15.1253 -0.285967 16.8747 -0.285968 17.8111 0.857903L18.4382 1.62387C19.0748 2.40133 20.1365 2.68582 21.0765 2.33078L22.0026 1.98099C23.3855 1.45862 24.9004 2.33325 25.1396 3.79213L25.2996 4.76904C25.4622 5.76062 26.2394 6.53785 27.231 6.70036L28.2079 6.86045C29.6667 7.09955 30.5414 8.61449 30.019 9.99744L29.6692 10.9235C29.3142 11.8635 29.5987 12.9252 30.3761 13.5618L31.1421 14.1889C32.286 15.1253 32.286 16.8747 31.1421 17.8111L30.3761 18.4382C29.5987 19.0748 29.3142 20.1365 29.6692 21.0765L30.019 22.0026C30.5414 23.3855 29.6667 24.9004 28.2079 25.1396L27.231 25.2996C26.2394 25.4622 25.4622 26.2394 25.2996 27.231L25.1396 28.2079C24.9004 29.6667 23.3855 30.5414 22.0026 30.019L21.0765 29.6692C20.1365 29.3142 19.0748 29.5987 18.4382 30.3761L17.8111 31.1421C16.8747 32.286 15.1253 32.286 14.1889 31.1421L13.5618 30.3761C12.9252 29.5987 11.8635 29.3142 10.9235 29.6692L9.99744 30.019C8.61449 30.5414 7.09955 29.6667 6.86045 28.2079L6.70036 27.231C6.53785 26.2394 5.76062 25.4622 4.76904 25.2996L3.79213 25.1396C2.33325 24.9004 1.45862 23.3855 1.98099 22.0026L2.33077 21.0765C2.68582 20.1365 2.40133 19.0748 1.62387 18.4382L0.857903 17.8111C-0.285967 16.8747 -0.285968 15.1253 0.857903 14.1889L1.62387 13.5618C2.40133 12.9252 2.68582 11.8635 2.33078 10.9235L1.98099 9.99744C1.45862 8.61449 2.33325 7.09955 3.79213 6.86045L4.76904 6.70036C5.76062 6.53785 6.53785 5.76062 6.70036 4.76904L6.86045 3.79213C7.09955 2.33325 8.61449 1.45862 9.99744 1.98099L10.9235 2.33077C11.8635 2.68582 12.9252 2.40133 13.5618 1.62387L14.1889 0.857903Z' fill='%23FFD57B'/></svg>");
+}
+
+.instruction-wrapper .instruction-card-wrap .number {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --------- */
+.instruction-wrapper {
+  position: relative;
+ background: #FFFFFFCC;
+     padding: 24px 24px;
+    border-radius: 12px;
+    margin: 24px 0px 0px 0px;
+    max-width: 600px;
+
+}
+
+.instruction-card-wrap {
+  position: relative;
+}
+
+.instruction-card-wrap .number {
+  position: relative;
+  z-index: 2; /* number stays above */
+}
+
+/* Add SVG dashed line BELOW each number except last */
+/*
+.instruction-card-wrap:not(:last-child) .number::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: 4px;
+  z-index: 1;
+  background-repeat: repeat-y;
+  background-image: url("data:image/svg+xml;utf8,\<svg width='1' height='520' viewBox='0 0 1 520' xmlns='http://www.w3.org/2000/svg'>\<path d='M0.5 0V520' stroke='%23682A2F' stroke-opacity='0.2' stroke-dasharray='8 8'/>\</svg>");
+}
+
+
+ .instruction-card-wrap:first-of-type .number::after {
+  height: 350px; 
+   width: 4px;
+}
+.instruction-card-wrap:nth-of-type(4) .number::after { height: 140px; } */
+.article-custom article {
+    max-width: 600px;
+    padding:unset;
+}
+
+.instruction-wrapper:after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 130px;
+    left: 6%;
+    width: 1px;
+    height: 62%;
+    z-index: 1;
+    background-repeat: repeat-y;
+    background-image: url("data:image/svg+xml;utf8,\<svg width='1' height='520' viewBox='0 0 1 520' xmlns='http://www.w3.org/2000/svg'>\<path d='M0.5 0V520' stroke='%23682A2F' stroke-opacity='0.2' stroke-dasharray='8 8'/>\</svg>");
+}
+.article-container responsive-image {
+    max-width: 960px;
+    height: 960px;
+    position: sticky;
+        top: 0;
+}
+
+.img-part{
+  position: sticky;
+  top: 100px;
+}
+.pc-card-wrapper {  display:grid;align-items: center; justify-content: center;background: #56BB70; padding:0px 10px; border-radius: 10px; grid-template-columns: 1fr 1.5fr;}
+h3.pc-product-title {
+   font-family: 'obviouslynarrow_bold';
+    font-weight: 470;
+      font-size: 24px;
+     line-height: 120%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+}
+
+.pc-image { width: 240px;  height: 240px;}
+p.pc-description {
+   font-family: 'quicksandbold' !important;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 150%;
+    letter-spacing: 0%;
+    color:#682A2F;
+    margin: 12px 0px 16px;
+        width: 200px;
+}
+
+h3.pc-top-title {
+  font-family: 'obviouslynarrow_bold';
+    font-weight: 470;
+      font-size: 14px;
+       line-height: 120%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+    margin: 0px 0px 24px;
+}
+
+.pc-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.pc-content {
+    width: 240px;
+    margin: 0px 0px 0px 40px;
+}
+button.pc-btn {
+    text-transform: uppercase;
+    background: #682A2F;
+    padding:10px 32px 12px;
+    color:#FFFFFF;
+    border-radius:50px;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+.btn-text{
+      font-family: 'obviouslynarrow_bold';
+    font-weight: 470;
+    font-size: 14px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    text-align: center;
+}
+.price{      font-family: 'obviouslynarrow_bold';
+    font-weight: 470;
+    font-size: 14px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    text-align: center;}
+ .template-article.article-recipe-details .article-custom article hr {  display: none;}
+.recipe-information {
+      border-top: 1px solid #682A2F33;
+    border-bottom:  1px solid #682A2F33;
+}
+
+@media(max-width:1536px){
+  .template-article.article-recipe-details .article-container{padding:0px 0px;gap:40px;}
+  .article-container responsive-image { max-width: 700px; height: 700px;}
+
+}
+@media(max-width:1280px){
+  .article-container responsive-image { max-width: 600px; height: 600px;}
+
+}
+
+@media(max-width:768px){
+      .template-article.article-recipe-details .article-container {flex-direction:column;gap: 32px;}
+      .article-container responsive-image { position:relative; max-width: 100%;   height: auto;    }
+      .template-article.article-recipe-details .article-custom article .text-left a {font-size:14px;}
+      .template-article.article-recipe-details .article-custom article .text-left h1{font-size:24px !important; margin: 8px 0px 18px 0px;}
+      .recipe-information-card:nth-child(2) { padding: 0px 34px;}
+      .recipe-information-card:nth-child(3) {padding:0px 0px 0px 34px;}
+      .recipe-information-card:nth-child(1) {padding:0px 34px 0px 0px;}
+      .recipe-information { display: flex;  flex-wrap: unset; width: unset; flex-direction: row;}
+      .recipe-information-card {min-width:unset;}
+          .ingredients-wrappper .ingredients-wrap p {font-size:16px;margin: 8px 0px 0px 0px;}
+      .ingredients-wrappper .ingredients-wrap {   padding: 12px 16px 16px;}
+      .ingredients-wrappper h4{font-size:18px;}
+      .instruction-wrapper {padding: 20px 0px 20px 16px;}
+      .instruction-wrapper h4{margin:unset;}
+      .instruction-wrapper .instruction-card-wrap .number {font-size:14px;padding:10px;}
+      .instruction-description p{font-size:16px;}
+      .instruction-wrapper .instruction-card-wrap {margin: 18px 0px 0px 0px;gap: 12px;align-items: baseline;}
+      /* .instruction-card-wrap:first-of-type .number {  width: 68px; height: 41px;} */
+     .instruction-card-wrap .number {  width: 68px; height: 41px; padding: 10px;}
+     .instruction-card-wrap:nth-of-type(4) .number::after {height: 180px;}
+     .instruction-card-wrap:nth-of-type(2) .number::after {height: 124px;}
+     h3.pc-product-title {font-size:16px; width: 168px;}
+     p.pc-description{font-size:12px;margin: 8px 0px 12px;   width: 160px;}
+     .btn-text{font-size:10px;}
+        .pc-image {   width: unset;height: 100%;}
+     .pc-content {width:unset; margin:unset;margin: 7px 0px 6px 14px;}
+     button.pc-btn{ padding: 6px 13px 6px;}
+     .price{font-size:10px;}
+     .pc-card-wrapper{padding: 6px; }
+     .pc-image img {  width: 100%; height: 100%;  object-fit: cover;   border-radius: 8px;}
+     .pc-top-title{margin:0px 0px 16px;}
+     .template-article.article-recipe-details .article-custom article hr {  display: none;}
+     .template-article.article-recipe-details .article-container responsive-image.sf-image { width: 92%; margin: auto; margin-top: 10px;}
+}
+{% endstyle %}

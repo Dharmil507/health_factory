@@ -1,0 +1,357 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+    {% if section.settings.check != false %}
+        margin-top:-90px;
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+    .common-pagination{
+        display:none;
+        span.swiper-pagination-bullet {
+            background: #682A2F !important;
+            &::after{
+                 background: #682A2F !important;
+            }
+        }  
+        span.swiper-pagination-bullet.swiper-pagination-bullet-active{
+            background: hsl(355deg 42% 29% / 20%) !important;
+        }
+    }
+
+}
+.simple-wrapper {
+    display: flex;
+}
+
+.simple-swiper {
+    margin-top: 40px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1300px;
+}
+
+.simple-block-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 32px 36px 42px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    text-align: center;
+    height: 100%;
+}
+
+.simple-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.simple-title {
+    font-family: Obviously;
+    font-weight: 470;
+    font-size: 24px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';margin-bottom: 16px;
+}
+
+img.simple-image {
+    height: 320px;
+    width: 320px;
+    object-fit: contain;
+}
+
+.simple_tag {
+    font-weight: 470;
+    font-size: 18px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    background: #FFD57B;
+    font-family: 'obviouslynarrow_bold';
+    padding: 0px 4px 2px;
+    border: 1px solid #FFF9EF;
+    border-radius: 2px;
+}
+
+.simple_content {
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0;
+    text-align: center;
+    font-family: 'quicksandsemibold';
+    max-width: 280px;
+}
+
+.simple-swiper-slide {
+    flex: none;
+    width: 33%;
+    margin-right: 16px;
+}
+
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            margin-top:-20px;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+        {% endif %}
+        .common-pagination {
+            margin-top: 24px;
+            display:flex;
+        }
+    }  
+}
+@media only screen and (max-width: 767px) {
+    .simple_swiper_block h2 {
+        max-width: 340px;
+    }
+
+    .simple-block-content {
+        padding: 30px 16px;
+        border-radius: 16px;
+    }
+    .simple-swiper-slide{
+        width:100%;
+    }
+    .simple-title {
+        font-size: 20px;margin-bottom: 12px;
+    }
+
+    img.simple-image {
+        width: 216px;
+        height: 216px;
+    }
+
+    .simple_tag {
+        font-size: 16px;
+    }
+
+    .simple_content {
+        margin-top: 12px;
+        max-width: 270px;
+    }
+
+    .simple-swiper {
+        margin-top: 30px;
+    }
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div class="title-wrap">
+            {% if section.settings.title != blank %}
+                <h2>{{ section.settings.title }}</h2>
+            {% endif %}
+            {% if section.settings.text1 != blank %}
+                <div fade-in-anim class="tagline-text">{{ section.settings.text1 }}</div>
+            {% endif %}
+        </div>
+        <div fade-in-anim class="simple-swiper simple-{{ section.id }}">
+            <div class="simple-wrapper">
+                {% for block in section.blocks %}
+                    <div class="simple-swiper-slide">
+                        <div class="simple-block-content">
+                            {% if block.settings.image != blank %}
+                                <img class="simple-image" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                            {% endif %}
+                            <div class="simple-content">
+                                {% if block.settings.text != blank %}
+                                <div class="simple-title">{{ block.settings.text }}</div>
+                                {% endif %}
+                                <div class="simple_tag">{{ block.settings.text1 }}</div>
+                                <div class="simple_content">{{ block.settings.text2 }}</div>
+                            </div>
+                            {% if block.settings.url != blank %}
+                                <a href="{{ block.settings.url }}"></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div fade-in-anim class="common-pagination pagination-{{ section.id }}"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const swipershopblock = new Swiper('.simple-{{ section.id }}', {
+        slidesPerView: 3,
+        spaceBetween: 16,
+        wrapperClass: 'simple-wrapper',
+        slideClass: 'simple-swiper-slide',
+        pagination: {
+            el: '.pagination-{{ section.id }}',
+            clickable:true,
+        },
+        breakpoints: {
+            0: { slidesPerView: 1.125, spaceBetween: 8 },
+            320: { slidesPerView: 1.125, spaceBetween: 8 },
+            500: { slidesPerView: 2, spaceBetween: 8 },
+            1024: { slidesPerView: 3, spaceBetween: 16 },
+        },
+    });
+});
+</script>
+
+{% schema %}
+{
+    "name": "Simple Swiper Block",
+    "class": "index-section simple_swiper_block",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "text1",
+            "label": "Tag Line"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Element Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+                {
+                    "type": "text",
+                    "id": "text",
+                    "label": "Title"
+                },
+                {
+                    "type": "text",
+                    "id": "text1",
+                    "label": "Tag Line"
+                },
+                {
+                    "type": "richtext",
+                    "id": "text2",
+                    "label": "Description"
+                },
+                {
+                    "type": "url",
+                    "id": "url",
+                    "label": "Block Link"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Simple Swiper Block"
+        }
+    ]
+}
+{% endschema %}

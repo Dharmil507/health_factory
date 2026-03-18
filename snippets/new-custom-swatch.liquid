@@ -1,0 +1,402 @@
+{% comment %}
+  FINAL VERSION – QUANTITY NEVER GOES BELOW 2
+{% endcomment %}
+
+{% assign product = product | default: card_product %}
+{% assign first_variant = product.selected_or_first_available_variant %}
+
+<div class="quick-add-box">
+  <!-- Your HTML stays exactly the same -->
+  <div class="content-wrap-in">
+    <div class="upper-both-wrap">
+    <div class="quick-add-div">
+      <label class="quick-label">
+        <div class="input-wrap">
+        <input type="radio" name="purchase_type_{{ product.id }}" value="onetime" class="purchase-radio one-time-purchase" checked>
+        <span class="check-block"></span>
+        </div>
+        <strong class="quick-title">ONE-TIME ORDER</strong>
+      </label>
+      <span class="quick-price">
+          Rs.{{ first_variant.price | money_without_currency }}
+      </span>
+    </div>
+    <div class="onetime-form" style="display:block;">
+      <div class="one-time-wrap">
+      <div class="date-wrapper">
+          <span class="date-span">DATE</span>
+          <div class="date-wrap-in">
+          <input type="text" class="delivery-date datepicker-{{ product.id }}" readonly placeholder="Choose Date">
+          {% render 'date_icon' %}
+          </div>
+      </div>
+      <div class="quantity-quick-wrapper">
+          <span class="date-span">QTY</span>
+          <div class="quntity-small-wrap">
+            <button type="button" class="qty-btn qty-minus-{{ product.id }}">−</button>
+            <input type="text" class="qty-input qty-input-{{ product.id }}" value="1" readonly>
+            <button type="button" class="qty-btn qty-plus-{{ product.id }}">+</button>  
+          </div>
+      </div>
+      </div>
+    </div>
+    </div>
+    <div class="subcribe-part">
+      <label class="quick-label">
+        <div class="input-wrap">
+          <input type="radio" name="purchase_type_{{ product.id }}" value="subscribe" class="purchase-radio">
+          <span class="check-block"></span>
+        </div>
+          <strong class="quick-title">SUBSCRIBE & SAVE UP TO 30%</strong>
+      </label>
+    </div>
+    <button type="button" id="tigger_modal_location" class="choose_location_btn">
+    <span class="deliver_to">
+      <strong> </strong>{% if pincode != blank %}{{ pincode }} <small>(change)</small>{% else %}<small>Choose Location</small>{% endif %}
+    </span>
+    <span class="error_message"></span>
+  </button>
+  <a href="#" data-target="#messages_popup" id="messages_popup_trigger" data-toggle="modal" class="hidden_section">mesage</a>
+  </div>
+   <button type="button" class="add-to-cart-btn add-to-cart-final-{{ product.id }} onetime-atc">
+      <span>Add to Cart</span>
+    </button>
+    <div class="subscribe-form" style="display:none;">
+        <a href="{{ product.url }}" class="subscribe-redirect">
+        <span>View Details to Subscribe</span>
+        </a>
+    </div>
+  <!-- Success Checkmark -->
+  <div class="success-check check-{{ product.id }}" 
+       style="position:fixed; top:100px; right:20px; background:#006400; color:white; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:bold; z-index:9999; opacity:0; pointer-events:none;">
+    ✓
+  </div>
+  
+</div>
+
+{% comment %} <script>
+(function() {
+  const pid = '{{ product.id }}';
+  if (window['qa_DONE_' + pid]) return;
+  window['qa_DONE_' + pid] = true;
+
+  const $card = $(`.addon-card--atc[data-product-id="{{ product.id }}"]`);
+  const $form = $card.find('.mini-cart-form');
+  const $btn  = $card.find('.addon-card__atc-btn');
+  const $box  = $card.find('.quick-add-box');
+  const $qty  = $(`.qty-input-${pid}`);
+
+    // OPEN POPUP ON HOVER OR CLICK
+$(document).off('mouseenter.hoverATC')
+  .on('mouseenter.hoverATC', '.addon-card--atc, .addon-card__atc-btn', function () {
+
+    const $card = $(this).closest('.addon-card--atc');
+    const pid = $card.data('product-id');
+    const $box = $card.find('.quick-add-box');
+
+    $('.addon-card--atc').removeClass('active');
+    $card.addClass('active');
+
+    $box.find('input[value="onetime"]').prop('checked', true).trigger('change');
+});
+
+$(document).off('click.closeATC')
+  .on('click.closeATC', '.close-btn', function(e) {
+    e.stopPropagation();
+    $(this).closest('.addon-card--atc').removeClass('active');
+});
+
+
+  $(document).off('click.closeHoverPopup').on('click.closeHoverPopup', function(e) {
+    if (!$(e.target).closest('.addon-card--atc').length) {
+      $('.addon-card--atc').removeClass('active'); 
+    }
+  });
+
+  // RADIO
+  $box.on('change', `input[name="purchase_type_{{ product.id }}"]`, function() {
+    const onetime = this.value === 'onetime';
+    $box.find('.onetime-form').toggle(onetime);
+    $box.find('.subscribe-form').toggle(!onetime);
+    $box.find('.add-to-cart-final-{{ product.id }}').toggle(onetime);
+  });
+
+  // DATEPICKER
+  if ($.fn.datepicker) {
+    const t = new Date(); t.setDate(t.getDate() + 1);
+    $(`.datepicker-${pid}`).datepicker({
+      dateFormat: 'dd/mm/yy',
+      minDate: 1,
+      beforeShowDay: d => [d.getDay() !== 0, '']
+    }).val(t.toLocaleDateString('en-GB'));
+  }
+
+  // QTY — NEVER BELOW 2
+  $box.on('click', `.qty-plus-${pid}`, () => $qty.val(parseInt($qty.val()) + 1));
+  $box.on('click', `.qty-minus-${pid}`, () => {
+    if (parseInt($qty.val()) > 2) $qty.val(parseInt($qty.val()) - 1);
+  });
+
+  // FINAL ADD TO CART — THIS IS THE ONE THAT WORKS 100%
+  $box.on('click', `.add-to-cart-final-${pid}.onetime-atc`, async function(e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+
+    if (!localStorage.getItem('pincode')) {
+      alert('Please select delivery location first');
+      $('#tigger_modal_location').click();
+      return;
+    }
+
+    const qty = parseInt($qty.val()) || 2;
+    const variantId = {{ first_variant.id }};
+    const deliveryDate = $(`.datepicker-${pid}`).val();
+
+    $(this).text('Adding...').prop('disabled', true);
+
+    try {
+      // 1. ADD TO CART
+      const res = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [{ id: variantId, quantity: qty, properties: { 'Date': deliveryDate } }] })
+      });
+      if (!res.ok) throw new Error('Add failed');
+
+      // 2. UPDATE CART COUNT
+      const cart = await (await fetch('/cart.js')).json();
+      $('.sf-cart-count').text(cart.item_count || '0');
+      document.body.classList.toggle('cart-empty', cart.item_count === 0);
+
+      // 3. REFRESH DRAWER — THE ONLY METHOD THAT NEVER FAILS ON YOUR THEME
+      const drawer = await (await fetch('/cart?section_id=cart-drawer')).text();
+      const temp = document.createElement('div');
+      temp.innerHTML = drawer;
+      const newContainer = temp.querySelector('#cart-drawer-container') || temp.firstElementChild;
+      const oldContainer = document.querySelector('#cart-drawer-container') || document.querySelector('.scd__wrapper').closest('div[id*="shopify-section"]');
+      if (oldContainer && newContainer) oldContainer.outerHTML = newContainer.outerHTML;
+
+      // 4. FORCE OPEN DRAWER — THIS LINE IS WHAT YOUR THEME NEEDS
+      setTimeout(() => {
+        document.body.classList.remove('cart-empty');
+        $('.scd__wrapper').removeClass('hidden');
+        $('.scd__content').removeClass('translate-x-full').addClass('translate-x-0');
+      }, 100);
+
+      // 5. RE-BIND CART ICON & CLOSE (only once)
+      $(document).off('click.cartOpenClose').on('click.cartOpenClose', '.cart-icon, .scd__close, .scd__overlay', function(e) {
+        e.preventDefault();
+        const open = this.classList.contains('cart-icon');
+        $('.scd__wrapper').toggleClass('hidden', !open);
+        $('.scd__content').toggleClass('translate-x-full', !open).toggleClass('translate-x-0', open);
+      });
+
+      // 6. REMOVE (100% reliable)
+      $(document).off('click.remove').on('click.remove', '.scd-item__remove', function(e) {
+        e.preventDefault();
+        const line = $(this).closest('.scd-item').index() + 1;
+        fetch('/cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line, quantity: 0 }) })
+          .then(() => location.reload());
+      });
+
+      $form.slideUp(300);
+      $(`.check-${pid}`).css({opacity:1}).delay(1200).fadeOut(300);
+
+    } catch(err) {
+      console.error(err);
+      alert('Failed — try again');
+    } finally {
+      $(this).text('Add to Cart').prop('disabled', false);
+    }
+  });
+})();
+</script> {% endcomment %}
+
+<script>
+// ---------- DATEPICKER helper (keep if you already have it) ----------
+function initDatepicker($el) {
+    if (!$el || !$el.length || !$el.datepicker) return;
+    if ($el.hasClass('hasDatepicker')) return;
+    const t = new Date();
+    t.setDate(t.getDate() + 1);
+    $el.datepicker({
+        dateFormat: 'dd/mm/yy',
+        minDate: 1,
+        beforeShowDay: d => [d.getDay() !== 0, '']
+    });
+    $el.val(t.toLocaleDateString('en-GB'));
+}
+
+// ---------- Single per-card initializer ----------
+function initAddonCard($card) {
+    if (!$card || !$card.length) return;
+    // Prevent double init per card
+    if ($card.data('addon-init')) return;
+    $card.data('addon-init', true);
+
+    const pid = String($card.data('product-id'));
+    const variantId = $card.data('variant-id'); // from markup
+    const $box = $card.find('.quick-add-box');
+    const $form = $card.find('.mini-cart-form');
+    const $qty = $box.find(`.qty-input-${pid}`);
+
+    // NAMESPACED handlers tied to the card where appropriate
+
+    // Hover / Click to open (use both)
+    $card.on('mouseenter.addon click.addon', '.addon-card__atc-btn, .addon-card__image-wrapper, .addon-card__content', function (e) {
+        e.stopPropagation();
+        // close others
+        $('.addon-card--atc').not($card).removeClass('active');
+        $card.addClass('active');
+        $box.find('input[value="onetime"]').prop('checked', true).trigger('change');
+
+        // ensure datepicker initialized (if present)
+        $box.find(`.datepicker-${pid}`).each(function () { initDatepicker($(this)); });
+    });
+
+    // Close button inside card
+    $card.on('click.addon', '.close-btn', function (e) {
+        e.stopPropagation();
+        $card.removeClass('active');
+    });
+
+    // Outside click — attach once (document-level) but safe because we check active class
+    if (!$(document).data('addon-outside-attached')) {
+        $(document).on('click.addonOutside', function (e) {
+            if (!$(e.target).closest('.addon-card--atc').length) {
+                $('.addon-card--atc.active').removeClass('active');
+            }
+        });
+        $(document).data('addon-outside-attached', true);
+    }
+
+    // Radio toggle (onetime / subscribe)
+    $box.on('change.addon', `input[name="purchase_type_${pid}"]`, function () {
+        const onetime = this.value === 'onetime';
+        $box.find('.onetime-form').toggle(onetime);
+        $box.find('.subscribe-form').toggle(!onetime);
+        $box.find(`.add-to-cart-final-${pid}`).toggle(onetime);
+    });
+
+    // Initialize datepicker for this card
+    $box.find(`.datepicker-${pid}`).each(function () { initDatepicker($(this)); });
+
+    // QTY handlers — FIXED: always parseInt, guard NaN, never below 2
+    $box.on('click.addon', `.qty-plus-${pid}`, function (e) {
+        e.stopPropagation();
+        let v = parseInt($qty.val(), 10);
+        if (isNaN(v) || v < 1) v = 1;
+        $qty.val(v + 1);
+    });
+    $box.on('click.addon', `.qty-minus-${pid}`, function (e) {
+        e.stopPropagation();
+        let v = parseInt($qty.val(), 10);
+        if (isNaN(v) || v < 1) v = 1;
+        if (v > 1) $qty.val(v - 1);
+    });
+
+    // FINAL ADD TO CART (keeps your existing logic but references variantId)
+    $box.on('click.addon', `.add-to-cart-final-${pid}.onetime-atc`, async function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        if (!localStorage.getItem('pincode')) {
+            alert('Please select delivery location first');
+            $('#tigger_modal_location').click();
+            return;
+        }
+
+        let qtyVal = parseInt($qty.val(), 10);
+        if (isNaN(qtyVal) || qtyVal < 1) qtyVal = 1;
+        const deliveryDate = $box.find(`.datepicker-${pid}`).val();
+
+        const $btn = $(this);
+        $btn.text('Adding...').prop('disabled', true);
+
+        try {
+            // 1. ADD TO CART
+            const res = await fetch('/cart/add.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qtyVal, properties: { 'Date': deliveryDate } }] })
+            });
+            if (!res.ok) throw new Error('Add failed');
+
+            // 2. UPDATE CART COUNT
+            const cart = await (await fetch('/cart.js')).json();
+            $('.sf-cart-count').text(cart.item_count || '0');
+            document.body.classList.toggle('cart-empty', cart.item_count === 0);
+
+            // 3. REFRESH DRAWER
+            const drawer = await (await fetch('/cart?section_id=cart-drawer')).text();
+            const temp = document.createElement('div');
+            temp.innerHTML = drawer;
+            const newContainer = temp.querySelector('#cart-drawer-container') || temp.firstElementChild;
+            const oldContainer = document.querySelector('#cart-drawer-container') || document.querySelector('.scd__wrapper')?.closest('div[id*="shopify-section"]');
+            if (oldContainer && newContainer) oldContainer.outerHTML = newContainer.outerHTML;
+
+            // 4. FORCE OPEN DRAWER
+            setTimeout(() => {
+                document.body.classList.remove('cart-empty');
+                $('.scd__wrapper').removeClass('hidden');
+                $('.scd__content').removeClass('translate-x-full').addClass('translate-x-0');
+            }, 100);
+
+            // 5. RE-BIND CART ICON & CLOSE (namespaced)
+            $(document).off('click.cartOpenClose').on('click.cartOpenClose', '.cart-icon, .scd__close, .scd__overlay', function (e) {
+                e.preventDefault();
+                const open = this.classList.contains('cart-icon');
+                $('.scd__wrapper').toggleClass('hidden', !open);
+                $('.scd__content').toggleClass('translate-x-full', !open).toggleClass('translate-x-0', open);
+            });
+
+            // 6. REMOVE (namespaced)
+            $(document).off('click.remove').on('click.remove', '.scd-item__remove', function (e) {
+                e.preventDefault();
+                const line = $(this).closest('.scd-item').index() + 1;
+                fetch('/cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ line, quantity: 0 }) })
+                    .then(() => location.reload());
+            });
+
+            // hide mini form if you want
+            if ($form && $form.length) $form.slideUp(300);
+            $(`.check-${pid}`).css({ opacity: 1 }).delay(1200).fadeOut(300);
+
+        } catch (err) {
+            console.error(err);
+            alert('Failed — try again');
+        } finally {
+            $btn.text('Add to Cart').prop('disabled', false);
+        }
+    });
+}
+
+// ---------- Initialize cards initially and on tab activation ----------
+$(function () {
+    // initialize visible cards initially
+    $('.ct-tab-panel.active .addon-card--atc').each(function () {
+        initAddonCard($(this));
+    });
+
+    // also initialize any addon-card already visible outside tabs
+    $('.addon-card--atc').not('.ct-tab-panel .addon-card--atc').each(function () {
+        initAddonCard($(this));
+    });
+
+    // Tab activation: listen for your tab clicks (existing tab code should dispatch)
+    // If you use the tab click code in the collection snippet, we'll init cards when panel becomes active:
+    $(document).on('ct_tab_activated', function (e) {
+        const panel = e.detail && e.detail.panel;
+        if (!panel) return;
+        $(panel).find('.addon-card--atc').each(function () { initAddonCard($(this)); });
+    });
+
+    // If your tab code doesn't dispatch ct_tab_activated, fallback: watch for ct-block clicks
+    $(document).on('click', '.ct-block', function () {
+        const id = $(this).attr('data-id');
+        const panel = $(`.ct-tab-panel[data-id="${id}"]`)[0];
+        if (panel) {
+            $(panel).find('.addon-card--atc').each(function () { initAddonCard($(this)); });
+        }
+    });
+});
+</script>

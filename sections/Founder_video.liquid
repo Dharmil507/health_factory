@@ -1,0 +1,336 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+}
+.founder-text-part{
+    background-color: {{ section.settings.color_background }};
+    padding: 80px 0px;
+    z-index: 1;
+    position: relative;
+}
+.founder-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+img.another-icon {
+    width: 100px;
+    height: 100px;
+}
+
+.another-div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid #FFFFFF33;
+    padding-right: 32px;
+    max-width: 200px;
+}
+.another-div:last-child {
+    border: none;
+}
+.another-title {
+    font-weight: 470;
+    font-size: 20px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+}
+
+.another-logo-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;    
+    gap: 32px;
+}
+.founder-grid h2.founder-text {
+    text-align: left !important;
+    color: inherit !important;
+    max-width: 560px;
+}
+.fouder-descrip-block {
+    display: flex;
+    gap: 80px;
+}
+.descriptio-block.is-1 {
+    max-width: 420px;
+}
+.descriptio-block {
+    max-width: 470px;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0;
+    font-family: 'quicksandsemibold';
+}
+
+iframe#my_video {
+    width: 100%;
+    aspect-ratio:2/1;
+    border-radius: 100px 100px 0px 0px;
+}
+@media only screen and (max-width: 1660px) {
+    .fouder-descrip-block {
+        gap: 40px;
+    }
+    .descriptio-block {
+        font-size: 16px;
+    }
+    .founder-grid h2.founder-text{
+            max-width: 440px;
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+
+@media only screen and (max-width: 1400px) {
+
+}
+@media only screen and (max-width: 991px) {
+
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+    .another-div:nth-child(2n) {
+    border-right: 0;
+    padding: 0;
+}
+    iframe#my_video {
+    aspect-ratio: 1/1;
+    border-radius: 25px 25px 0px 0px;
+}
+.another-logo-wrap {
+    margin-top: 14px;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+}
+.another-title{
+    font-size:18px;
+}
+img.another-icon {
+    width: 90px;
+    height: 90px;
+}
+
+.founder-text-part {
+    padding: 40px 0px;
+}
+
+.founder-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.founder-grid h2.founder-text {
+    text-align: center !important;
+    max-width: 320px;
+}
+
+.fouder-descrip-block {
+    gap: 16px;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 16px;
+}
+iframe#my_video {
+    min-height: 370px;
+}
+.descriptio-block {
+    max-width: 350px;
+}
+
+.descriptio-block.is-1 {
+    max-width: 360px;
+}
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    {% if section.settings.url %}
+        <iframe fade-in-anim id="my_video"         
+            src="{{ section.settings.url }}&rel=0" 
+            title="{{ shop.name}}" class="iframe_class"
+            frameborder="0" 
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+            referrerpolicy="strict-origin-when-cross-origin" 
+            allowfullscreen>
+        </iframe>
+    {% endif %}
+    <div fade-in-anim class="founder-text-part">
+        <div class="global-container">
+            <div class="founder-grid">
+                {% if section.settings.title != blank %}
+                    <h2 class="founder-text">{{ section.settings.title }}</h2>
+                {% endif %}
+                <div class="fouder-descrip-block">
+                    {% if section.settings.text1 != blank %}
+                    <div fade-in-anim class="descriptio-block is-1">
+                        {{ section.settings.text1 }}
+                    </div>
+                    {% endif %}
+                    {% if section.settings.text2 != blank %}
+                    <div fade-in-anim class="descriptio-block is-2">
+                        {{ section.settings.text2 }}
+                    </div>
+                    {% endif %}
+                    <div class="another-logo-wrap">
+                        {% for block in section.blocks %}
+                            <div class="another-div">
+                                {% if block.settings.image != blank %}
+                                    <img class="another-icon" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                                {% endif %}
+                                <div class="another-title">{{ block.settings.title }} </div>  
+                            </div> 
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% schema %}
+{
+    "name": "Founder Video",
+    "class": "index-section founder_video",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },   
+         {
+            "type": "url",
+            "id": "url",
+            "label": "Video Url"
+        }, 
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        
+           {
+            "type": "richtext",
+            "id": "text1",
+            "label": "Description 1"
+        },
+           {
+            "type": "richtext",
+            "id": "text2",
+            "label": "Description 2"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Upload/Select Image"
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Title"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Founder Video"
+        }
+    ]
+}
+{% endschema %}

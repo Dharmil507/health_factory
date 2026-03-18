@@ -1,0 +1,452 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    height: 300vh;
+    .section-relative {
+        height: 100%;
+    }
+    position: relative;
+    {% if section.settings.check != false %}
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+        margin-top:-100px;
+    {% endif %}
+}
+.sticky-block-vw {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+.bottom-wrap {
+    margin-top: -180px;
+}
+.stck-wrap-vw {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+        margin-top: 50px;
+}
+
+.stck-wrap-vw h2 {
+    color: inherit !important;
+    max-width: 522px;
+}
+
+.description-bread {
+    font-weight: 470;
+    font-size: 24px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+    margin-top: 20px;
+}
+
+.block-combined {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px;
+    border: 1px solid #FFFFFF33;
+    border-left: none;
+}
+
+.block-slide-combined {
+    font-weight: 470;
+    font-size: 16px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+}
+
+img.block-images-combined {
+    width: 80px;
+    height: 80px;
+}
+
+.bread-counter-con {
+    display: flex;
+    margin-top: 32px;
+}
+
+.block-combined:last-child {
+    border-right: 0;
+    padding-right: 0;
+}
+
+.block-combined:first-child {
+    padding-left: 0;
+}
+
+.block-bottom-combine {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 150%;
+    letter-spacing: 0;
+    font-family: 'quicksandbold' !important;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+img.block-images-center {
+    margin-top: -80px;
+}
+.block-bottom-combine p {
+    font-family: inherit;
+}
+.lottie-container {
+    max-width: 700px;    
+    mix-blend-mode: color-dodge;
+}
+.block-bottom-combine p strong {
+    font-family: 'obviouslynarrow_bold';
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 470;
+    display: block;
+    padding: 3px 8px 6px;
+    background: #FFD57B;
+    color: #682A2F;
+    border-radius: 4px;
+    border: 2px solid #FFF9EF;
+    margin-top: 12px;
+}
+
+.block-bottom-combine p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+@media only screen and (max-width: 1770px) {
+
+}
+@media only screen and (max-width: 1660px) {
+    .lottie-container{
+        max-width: 650px;
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+    .lottie-container{
+        max-width: 550px;
+    }
+}
+@media only screen and (max-width: 1400px) {
+
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+         {% if section.settings.check != false %}
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            margin-top:-40px;
+        {% endif %}
+    }
+    .stck-wrap-vw h2{
+        max-width: 300px;
+    }
+    .bread-counter-con {
+        flex-wrap: wrap;
+                justify-content: center;
+    }
+    .block-combined {
+        width: 33%;
+    }
+    .block-combined:nth-last-child(2) {
+        border-top: none;
+    }
+    .block-combined:last-child {
+        border-top: none;
+    }
+    .block-combined:nth-child(3) {
+        border-right: navajowhite;
+    }
+    .block-slide-combined {
+        margin-top: 8px;
+    }
+}
+@media only screen and (max-width: 600px) {
+.block-combined {
+    padding: 14px;
+}
+
+img.block-images-combined {
+    width: 48px;
+    height: 48px;
+}
+.bread-counter-con {
+    margin-top: 16px;
+}
+.block-slide-combined {
+    font-size: 14px;
+    width: 120%;
+}
+
+.description-bread {
+    font-size: 18px;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bottom-wrap {
+    margin-top: -150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.block-bottom-combine {
+    margin-top: 12px;
+    font-size: 16px;
+    max-width: 280px;
+}
+
+.bottom-wrap {}
+
+.block-bottom-combine p strong {
+    padding: 4px;
+    width: 110%;
+    padding-top: 2px;
+    font-size: 16px;
+}
+
+.lottie-container {
+    margin-top: 40px;
+}
+
+.stck-wrap-vw {
+    padding: 0px 10px;
+}
+}
+{% endstyle %}
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="sticky-block-vw">
+        <div class="stck-wrap-vw">
+            <h2>{{ section.settings.text }}</h2>
+            <div class="lottie-container"></div>
+            <div class="bottom-wrap">
+            <div class="description-bread">{{ section.settings.desc }}</div>
+            <div class="bread-counter-con">
+                {% for block in section.blocks %}
+                    <div class="block-combined">
+                        {% if block.settings.image != blank %}
+                            <img class="block-images-combined" width="" height="" src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}">
+                        {% endif %}
+                        {% if block.settings.text != blank %}
+                                <div class="block-slide-combined">{{ block.settings.text }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="block-bottom-combine">
+                {{ section.settings.text1 }}
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+<script>
+    let playlottie = { frame: 0 };
+
+    const lottieanimation = lottie.loadAnimation({
+        container: document.querySelector(".lottie-container"),
+        renderer: "svg",
+        loop: false,
+        autoplay: false,
+        path: "https://raw.githubusercontent.com/janakmark91-alt/Assets/refs/heads/main/THF/thf.lottie.json"
+    });
+
+    lottieanimation.addEventListener("DOMLoaded", function () {
+        let tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".whats_in_bread",
+                start: "top 80%",
+                end: "bottom bottom",
+                scrub: 1,
+            }
+        });
+        tl.from(".whats_in_bread h2", {
+            opacity: 0,
+            y: 200,
+            duration: 1,
+            ease: "power1.out"
+        })
+        .from(".lottie-container", {
+            opacity: 0,
+            y: 100,
+            duration: 1,
+            ease: "power1.out"
+        }, "-=0.5")
+        .to(playlottie, {
+            frame: lottieanimation.totalFrames - 1,
+            duration: 6,
+            ease: "none",
+            onUpdate: () => lottieanimation.goToAndStop(playlottie.frame, true)
+        })
+        .from(".bottom-wrap", {
+            opacity: 0,
+            y: 80,
+            duration: 0.75,
+            ease: "power1.out"
+        }, "bottomStart")   
+        .to(".lottie-container", {
+            y: -100,
+            duration: 0.75,
+            ease: "power1.out"
+        }, "bottomStart");
+    });
+</script>
+
+{% schema %}
+{
+    "name": "Whats in Bread",
+    "class": "index-section whats_in_bread",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+          "type": "header",
+          "content": "Block Content"
+        },
+        {
+            "type": "text",
+            "id": "text",
+            "label": "Heading"
+        },
+        {
+            "type": "text",
+            "id": "desc",
+            "label": "Tag Line Text"
+        },
+        {
+            "type": "richtext",
+            "id": "text1",
+            "label": "Description Text"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "card",
+            "name": "Card",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Logo"
+                },
+                {
+                    "type": "text",
+                    "id": "text",
+                    "label": "text"
+                },
+                
+            ]
+        },
+    ],
+    "presets": [
+        {
+            "name": "Whats in Bread"
+        }
+    ]
+}
+{% endschema %}

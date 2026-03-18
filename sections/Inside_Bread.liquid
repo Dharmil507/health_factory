@@ -1,0 +1,426 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+    {% if section.settings.check != false %}
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+}
+img.table-nutriation.is-mobile {
+    display: none;
+}
+
+.table-grid-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.table-grid-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.table-label {
+    font-weight: 470;
+    font-size: 16px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+    color: #682A2F;
+    width: 163px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    height: 62px;
+    position:relative;
+}
+
+.ingredients-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    border-right: 1px solid #682A2F33;
+    min-height: 178px;
+}
+
+.ingredients-title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0;
+    text-align: center;
+    font-family: 'quicksandsemibold';
+    margin-top: 18px;
+}
+
+.ingredients-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    width: 100%;
+    height: 100%;
+    background: #FFD57B;
+    padding: 24px;
+    border-radius: 16px;
+        max-height: 582px;
+            overflow: auto;
+}
+
+.ingredients-block:nth-child(3n) {
+    border: none;
+}
+.inside-container {
+    padding: 0px 204px;
+}
+.mask-clip {
+    mask-image: url(https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Vector_17.png?v=1762856232);
+    position:absolute;
+    width:100%;
+    height:100%;    
+    background: #FFD57B;
+    z-index: -1;    
+    mask-repeat: no-repeat;
+    mask-size: cover;
+}
+img.ingredients-icon{
+    height: 70px;max-width: 70px;
+    display: flex;
+}
+.ingredients-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.span-hover {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;    
+    cursor: pointer;
+}
+/* Custom tooltip theme */
+.tippy-tooltip.ingredient-tip-theme {
+  background: #ffffff;
+  color: #682A2F;
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 130%;
+  max-width: 200px;
+  text-align:left;
+}
+.tippy-tooltip.ingredient-tip-theme .tippy-arrow {
+  border-top-color: #ffffff !important;
+}
+
+@media only screen and (max-width: 1660px) {
+    .inside-container {
+    padding: 0px 80px;
+}
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 991px) {
+.table-grid-wrap {
+    gap: 34px;
+    grid-template-columns: 1fr;
+}
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+    .inside-container{
+                padding: 0px 16px;
+    }
+}
+@media only screen and (max-width: 767px) {
+    img.table-nutriation.is-desktop {
+    display: none;
+}
+
+img.table-nutriation.is-mobile {
+    display: block;
+}
+
+.ingredients-wrap {
+    grid-template-columns: 1fr 1fr;
+}
+
+.ingredients-block:nth-child(2n) {
+    border-right: none !important;
+}
+
+.ingredients-block:nth-child(3n) {
+            border-right: 1px solid #682A2F33;
+}
+
+.table-label {
+    font-size: 12px;
+    height: 42px;
+    width: 112px;
+}
+
+.table-grid-wrap {
+    margin-top: 28px;
+}
+img.ingredients-icon {
+    height: max-content;
+    width: 96px;
+    object-fit: scale-down;
+}
+.inside_bread h2 {
+    max-width: 250px;
+}
+.ingredients-wrap {
+    padding: 16px 12px;
+}
+.ingredients-block {
+    padding-top: 36px;
+}
+.ingredients-block:first-child, .ingredients-block:nth-child(2) {
+    padding-top: 12px;
+}
+.ingredients-block:last-child, .ingredients-block:nth-last-child(2) {
+    padding-bottom: 8px;
+}
+.center-title-wrap {
+    display: flex;
+    justify-content: center;
+}
+}
+{% endstyle %}
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+   <div class="inside-container">
+      <div class="center-title-wrap">
+            <h2>
+                {% if product.metafields.custom.nutrition_fact != blank %}
+                    {{ product.metafields.custom.nutrition_fact }}
+                {% else %}
+                    {{ section.settings.title }}
+                {% endif %}
+            </h2>
+      </div>
+      <div class="table-grid-wrap">
+        <div fade-in-anim class="table-grid-right">
+            <div class="table-label"><span class="mask-clip"></span>{{ section.settings.title1 }}</div>
+            <div class="table-wrap">
+                {% if product.metafields.custom.nutrition_image_desk != blank %}
+                    <img class="table-nutriation is-desktop" src="{{ product.metafields.custom.nutrition_image_desk | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% elsif section.settings.image != blank %}
+                    <img class="table-nutriation is-desktop" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+                 {% if product.metafields.custom.nutrition_image_mobile != blank %}
+                    <img class="table-nutriation is-mobile" src="{{ product.metafields.custom.nutrition_image_mobile | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% elsif section.settings.image1 != blank %}
+                    <img class="table-nutriation is-mobile" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+                {% endif %}
+            </div>
+        </div>
+        <div fade-in-anim class="table-grid-right">
+            <div class="table-label"><span class="mask-clip"></span>{{ section.settings.title2 }}</div>
+            <div class="ingredients-wrap" data-lenis-prevent>
+                {% if product.metafields.custom.inside_bread.value != blank %}
+                    {% for benefits in product.metafields.custom.inside_bread.value %}
+                        <div class="ingredients-block">
+                            {% if benefits.image != blank %}
+                                    <img class="ingredients-icon" src="{{ benefits.image | img_url: 'master' }}" width="" height="" alt="{{ benefits.image.alt }}">
+                            {% endif %}
+                            <div class="ingredients-title">
+                                {{ benefits.title }} 
+                                {% if benefits.details != blank %} 
+                                <div class="span-hover"> <span class="gothrough-icon" title="{{ benefits.details }}" >{% render 'gothrough_icon' %}</span></div> 
+                                {% endif %} 
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    {% for block in section.blocks %}
+                            <div class="ingredients-block">
+                                {% if block.settings.image != blank %}
+                                        <img class="ingredients-icon" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                                {% endif %}
+                                <div class="ingredients-title">
+                                    {{ block.settings.title }} 
+                                    {% if block.settings.desc != blank %} 
+                                    <div class="span-hover"> <span class="gothrough-icon" title="{{ block.settings.desc }}" >{% render 'gothrough_icon' %}</span></div> 
+                                    {% endif %} 
+                                </div>
+                            </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+      </div>
+   </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tippy.js/2.5.3/tippy.all.min.js"></script>
+<script>
+tippy('.gothrough-icon', { 
+    arrow: true,
+    theme: 'ingredient-tip',
+    animation: 'fade',
+    duration: 200
+  });
+</script>
+{% schema %}
+{
+    "name": "Inside Bread",
+    "class": "index-section inside_bread",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+            "type": "text",
+            "id": "title1",
+            "label": "Nutrition Facts"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Table Desktop Image"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Table Mobile Image"
+        },
+        {
+            "type": "text",
+            "id": "title2",
+            "label": "Ingredients"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        }, 
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Upload/Select Image"
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Title"
+                },
+                {
+                    "type": "richtext",
+                    "id": "desc",
+                    "label": "Description"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Inside_Bread"
+        }
+    ]
+}
+{% endschema %}

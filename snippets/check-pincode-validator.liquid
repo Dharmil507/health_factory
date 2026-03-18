@@ -1,0 +1,15 @@
+<div class="location_popup quick-shop" role="dialog" aria-hidden="true" tabindex="-1" data-width="800" data-backdrop="false">
+  <h3 class="heading">Select your location</h3>
+  <div class="input-delivery-wrap">       
+    <input type="text" placeholder="Enter your Pincode" name="city" id="city" class="delivery-pincode" autocomplete="off" style="display: block;">
+    <input type="hidden" name="location" value="{{ pincode }}" id="location">
+    <span id="pinMessage" style="margin-bottom: 25px;"></span>
+    <button type="button" class="open-check-location sf__btn sf__btn-primary js-deliver-here" data-backdrop="false">DELIVER HERE</button>
+  </div>
+  <span class="orspan" style="display: block; margin-bottom: 10px;">or</span> 
+  <button type="button" id="get_location" class="sf__btn sf__btn-primary js-track-location"> {% render 'GPS_icon' %} Enter Pincode <span class="small-text">Using GPS</span></button> 
+  <span id="is-clear" class="location-clear">Clear</span>
+  <div class="text-center">
+    <img class="img-fluid" src="https://cdn.shopify.com/s/files/1/0555/4300/5393/t/14/assets/powered_by_google_on_white.png">
+  </div>
+</div>

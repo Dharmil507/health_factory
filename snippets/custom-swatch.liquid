@@ -1,0 +1,168 @@
+{%- comment -%} Get logged-in customer pincode {%- endcomment -%}
+{%- if customer -%}
+  {%- for address in customer.addresses -%}
+    {%- assign pincode = address.zip -%}
+    {%- break -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<div class="custom_purchase_wrapper">
+
+  {%- comment -%} Bread Type Selector (if multiple breads of same type) {%- endcomment -%}
+  {% assign drop_products = '' %}
+  {%- for pro in collections['all'].products -%}
+    {%- if pro.type == product.type -%}
+      {%- if drop_products == '' or drop_products == blank -%}
+        {%- assign drop_products = pro.handle -%}
+      {%- else -%}
+        {%- assign drop_products = drop_products | append: ',' | append: pro.handle -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {% if drop_products != '' and drop_products != blank %}
+    <div class="selector-wrapper mb-6">
+      <label class="block text-lg font-medium mb-2">Type</label>
+      <select name="custom_bread" class="custom-single-option-selector w-full p-4 border rounded-lg text-base">
+        {% assign drop_products = drop_products | split:',' %}
+        {% for hand in drop_products %}
+          {% assign extra = all_products[hand] %}
+          <option {% if product.handle == hand %}selected{% endif %} value="{{ extra.url }}">{{ extra.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  {% endif %}
+
+  {%- comment -%} ONE TIME PURCHASE ONLY {%- endcomment -%}
+  <div class="custom_purchase_radios option_one_time">
+    <input name="custom_purchase" id="one_time_purchase" value="One time purchase" type="radio" class="fancy_radio_1" checked />
+    <label class="fancy_radio_label_1 purchase_option_parent block text-xl font-bold mb-6" for="one_time_purchase">
+      One time purchase
+    </label>
+
+    {%- comment -%} Delivery Date Picker (Smart Auto-Set + No Sundays) {%- endcomment -%}
+    <div class="purchase_subscription_options option_datepicker active mb-8">
+      <span class="custom_heading block text-lg font-medium mb-3">Choose a delivery date</span>
+      <span class="error_message text-red-600 text-sm block min-h-6"></span>
+
+      <div class="custom_radio_flex">
+        <div class="custom_radio_grid">
+
+          {% comment %} CORRECTED & WORKING DATE LOGIC - NO SYNTAX ERRORS {% endcomment %}
+          {% assign current_time = 'now' | date: '%H%M' | plus: 0 %}
+          {% assign current_weekday = 'now' | date: '%a' %}
+
+          {% if current_time >= 1930 %}
+            {% if current_weekday == 'Fri' or current_weekday == 'Sat' %}
+              {% assign delivery_days = 3 %}
+            {% else %}
+              {% assign delivery_days = 2 %}
+            {% endif %}
+          {% else %}
+            {% if current_weekday == 'Sat' %}
+              {% assign delivery_days = 2 %}
+            {% else %}
+              {% assign delivery_days = 1 %}
+            {% endif %}
+          {% endif %}
+
+          {% assign seconds_per_day = 86400 %}
+          {% assign seconds_to_add = delivery_days | times: seconds_per_day %}
+          {% assign delivery_timestamp = 'now' | date: '%s' | plus: seconds_to_add %}
+          {% assign delivery_date = delivery_timestamp | date: '%d/%m/%Y' %}
+
+          <input type="text"
+                 id="datepicker"
+                 name="properties[Date]"
+                 placeholder="DD/MM/YYYY"
+                 class="form-control datepicker w-full p-4 border rounded-lg bg-gray-50 text-lg"
+                 value="{{ delivery_date }}"
+                 readonly />
+        </div>
+      </div>
+
+      <div class="mt-4 text-sm text-red-600 font-medium">
+        {% if current_weekday == 'Fri' or current_weekday == 'Sat' or current_weekday == 'Sun' %}
+          <p>Orders placed after 7:30 PM will be delivered on Monday</p>
+        {% else %}
+          <p>Orders placed after 7:30 PM will be delivered the day after tomorrow (no Sunday delivery)</p>
+        {% endif %}
+      </div>
+    </div>
+
+    {%- comment -%} Quantity + Add to Cart {%- endcomment -%}
+    <div class="custom_payment_block_wrapper">
+      <div class="purchase-section">
+        <div class="purchase">
+
+          <!-- Quantity Selector -->
+          <div class="quantity-wrapper flex items-center border rounded-lg w-max mb-6">
+            <button type="button" name="minus" class="w-14 h-14 flex items-center justify-center border-r">
+              <svg class="w-5 h-5" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                <path d="M376 232H8c-4.42 0-8 3.58-8 8v32c0 4.42 3.58 8 8 8h368c4.42 0 8-3.58 8-8v-32c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </button>
+            <input id="quantity"
+                   type="text"
+                   value="2"
+                   maxlength="2"
+                   class="w-20 text-center text-xl font-bold border-0"
+                   data-step="1">
+            <button type="button" name="plus" class="w-14 h-14 flex items-center justify-center border-l">
+              <svg class="w-5 h-5" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                <path d="M376 232H216V72c0-4.42-3.58-8-8-8h-32c-4.42 0-8 3.58-8 8v160H8c-4.42 0-8 3.58-8 8v32c0 4.42 3.58 8 8 8h160v160c0 4.42 3.58 8 8 8h32c4.42 0 8-3.58 8-8V280h160c4.42 0 8-3.58 8-8v-32c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Add to Cart Button -->
+          {% unless product.available %}
+            <p class="text-red-600 font-bold text-lg">{{ 'products.product.sold_out_html' | t }}</p>
+          {% else %}
+            <button id="custom-add-to-cart"
+                    onclick="validate_fields();"
+                    class="sf__btn sf__btn-primary custom-add-to-cart w-full py-5 text-xl font-bold rounded-lg transition"
+                    type="button">
+              <span>{{ 'products.product.add_to_cart' | t }}</span>
+            </button>
+            <div id="cart-animation" style="display:none">1</div>
+          {% endunless %}
+
+          <span class="one_error_message text-red-600 font-medium block mt-4 min-h-6"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Pincode / Location Button {%- endcomment -%}
+  <button type="button" id="tigger_modal_location" class="choose_location_btn w-full py-4 mt-6 border-2 border-dashed rounded-xl text-center font-medium text-lg">
+    <span class="deliver_to">
+      Delivery to: 
+      {% if pincode %}
+        <strong>{{ pincode }}</strong> <small class="text-gray-500">(change)</small>
+      {% else %}
+        <small class="text-gray-500">Choose Location</small>
+      {% endif %}
+    </span>
+  </button>
+</div>
+
+{%- comment -%} Delivery Info Modal {%- endcomment -%}
+<div id="messages_popup" class="hidden modal messages_popup" role="dialog" tabindex="-1">
+  <div class="p-8 max-w-2xl mx-auto bg-white rounded-xl">
+    <div class="city-deliery-msg mb-8">
+      <h4 class="text-2xl font-bold mb-4 text-green-700">Mumbai & Pune</h4>
+      <ul class="list-disc pl-6 space-y-2 text-gray-700">
+        <li>Orders before 6 PM → Free next-day delivery</li>
+        <li>After 6 PM → Delivery day after tomorrow</li>
+      </ul>
+    </div>
+    <div class="city-deliery-msg">
+      <h4 class="text-2xl font-bold mb-4 text-orange-700">Outside Mumbai & Pune</h4>
+      <ul class="list-disc pl-6 space-y-2 text-gray-700">
+        <li>Delivery in 2–3 days</li>
+        <li>Minimum order: 3 packs</li>
+        <li>COD: ₹50 extra charge</li>
+      </ul>
+    </div>
+  </div>
+</div>

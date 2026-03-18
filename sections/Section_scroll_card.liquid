@@ -1,0 +1,487 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    .section-relative{
+        height:300vh
+    }
+    .top-img-wrap {
+        display: none;
+    }
+    {% if section.settings.check != false %}
+        .top-img-wrap {
+            display: grid;
+            position: absolute;
+            top: -95px;
+            justify-content: space-between;
+            grid-template-columns: repeat(6, 1fr);
+            left: 0;
+            width: 100%;
+            height: 100px;
+            .top-wrap-img {
+                width: 100%;
+                height: 100%;
+                background-color: #FFF;                
+                mask-image: url(https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Vector_37.png?v=1763715729);
+                mask-repeat: no-repeat;
+                mask-size: cover;
+            }
+        }
+    {% endif %}
+}
+.scroll_card h2 {
+    font-size: 108px !important;
+    line-height: 120%;
+    max-width: 730px;
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    bottom: auto;
+    transform: translate(0%, -50%);
+}
+
+.sticky-block {
+    position: sticky;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    top: 0;
+    justify-content: center;
+    overflow:hidden;
+}
+
+img.dhan-icon {
+    position: absolute;
+}
+
+.height-block {
+    position: relative;
+    height: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.wheel {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300vw;
+    height: 300vw;
+    max-width: 2000px;
+    max-height: 2000px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.wheel__card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1.25;
+}
+
+.wheel {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.wheel__card {
+    transform-style: preserve-3d;
+}
+
+img.wheel__card-body-image {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+img.wheel__card-body-image {
+     width: 100%;
+    pointer-events: none;
+    z-index: 999;
+    cursor: pointer;
+    position: absolute;
+    will-change: transform;
+}
+img.dhan-icon.is-1 {
+    top: 12%;
+    left: 43%;
+}
+img.dhan-icon.is-2 {
+    top: 30%;
+    right: 30%;
+}
+img.dhan-icon.is-3 {
+    top: 20%;
+    left: 20%;
+}
+img.dhan-icon.is-4 {
+    top: 80%;
+}
+.is-mobile-only{
+    display:none
+}
+@media only screen and (max-width: 1660px) {
+img.dhan-icon.is-1 {
+    top: 15%;
+    left: 49%;
+}
+img.dhan-icon.is-2 {
+    top: 30%;
+    right: 21%;
+}
+img.dhan-icon.is-3 {
+    top: 38%;
+    left: 12%;
+}
+img.dhan-icon.is-4 {
+    top: 75%;
+}
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        .section-relative{height:auto;}
+        {% if section.settings.check != false %}
+            .top-img-wrap {
+                top: -28px;
+                height: 31px;
+            }
+        {% endif %}
+    }
+    .is-dektop-only{
+        display:none
+    }
+    .is-mobile-only{
+        display:block;
+    }
+    .wheel {
+    width: auto;
+    height: auto;
+    position: relative;
+    transform: translateX(0%);
+    left: 0%;
+    justify-content: flex-start;
+}
+
+.wheel__card {
+    position: relative;
+    max-width: 100%;
+    flex: none;
+    aspect-ratio: auto;
+    height: 100%;
+    width: 100%;
+}
+.scroll_card h2 {
+    font-size: 48px !important;
+    max-width: 330px;
+    margin-bottom: 66px;
+}
+
+.sticky-block {
+    padding: 0px 16px;
+}
+.height-block {
+    height: auto;
+    justify-content: flex-start;
+}
+
+.scroll_card h2 {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    transform: translate(0%,0%);
+}
+
+.sticky-block {
+    position: relative;
+    top: 0;
+    height: auto;
+}
+.sticky-block {
+    padding-top: 60px;
+    padding-bottom: 40px;
+}
+img.dhan-icon.is-1 {
+    top: 2%;
+    width: 16px;
+}
+
+img.dhan-icon.is-2 {
+    top: 14%;
+    width: 24px;
+    right: 20%;
+}
+
+img.dhan-icon.is-3 {
+    top: 10%;
+    width: 40px;
+}
+
+img.dhan-icon.is-4 {
+    top: 20%;
+    width: 40px;
+}
+img.wheel__card-body-image {
+    position: relative;
+}
+}
+@media only screen and (max-width: 767px) {
+    img.dhan-icon.is-4 {
+        top: 30%;
+        width: 30px;
+    }
+    img.dhan-icon.is-3 {
+        width: 26px;
+        top: 8%;
+        left: 8%;
+    }
+    img.dhan-icon.is-2 {
+        top: 25%;
+        right: 5%;
+    }
+}
+{% endstyle %}
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div fade-in-anim class="top-img-wrap">
+        {% for i  in (1..6) %}
+            <div class="top-wrap-img"></div>
+        {% endfor %}
+    </div>
+    <div class="sticky-block">
+        <h2>{{ section.settings.title }}</h2>
+         {% if section.settings.image != blank %}
+            <img scale-down-scrub class="dhan-icon is-1" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+        {% endif %}
+        {% if section.settings.image1 != blank %}
+            <img scale-down-scrub class="dhan-icon is-2" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+        {% endif %}
+        {% if section.settings.image2 != blank %}
+            <img scale-down-scrub class="dhan-icon is-3" src="{{ section.settings.image2 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image2.alt }}">
+        {% endif %}
+        {% if section.settings.image3 != blank %}
+            <img scale-down-scrub class="dhan-icon is-4" src="{{ section.settings.image3 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image3.alt }}">
+        {% endif %}
+        <div class="height-block height-{{ section.id }}">
+            <div class="wheel">
+            {% if section.settings.rotate1 != blank %}
+                <div class="wheel__card">
+                    <img class="wheel__card-body-image is-dektop-only" src="{{ section.settings.rotate1 | img_url: 'master' }}" width="" height="" alt="">
+                    {% if section.settings.rotatem1 %}
+                    <img class="wheel__card-body-image is-mobile-only" src="{{ section.settings.rotatem1 | img_url: 'master' }}" width="" height="" alt="">
+                    {% else %}
+                        <img class="wheel__card-body-image is-mobile-only" src="{{ section.settings.rotate1 | img_url: 'master' }}" width="" height="" alt="">
+                    {% endif %}
+                </div>   
+            {% endif %}          
+            {% if section.settings.rotate2 != blank %}           
+                <div class="wheel__card">
+                    <img class="wheel__card-body-image is-dektop-only" src="{{ section.settings.rotate2 | img_url: 'master' }}" width="" height="" alt="">
+                   {% if section.settings.rotatem2 %}
+                    <img class="wheel__card-body-image is-mobile-only" src="{{ section.settings.rotatem2 | img_url: 'master' }}" width="" height="" alt="">
+                    {% else %}
+                        <img class="wheel__card-body-image is-mobile-only" src="{{ section.settings.rotate2 | img_url: 'master' }}" width="" height="" alt="">
+                    {% endif %}
+                </div>
+            {% endif %}
+            {% if section.settings.rotate3 != blank %}
+                <div class="wheel__card">
+                    <img class="wheel__card-body-image is-dektop-only" src="{{ section.settings.rotate3 | img_url: 'master' }}" width="" height="" alt="">
+                    {% if section.settings.rotatem3 %}
+                    <img class="wheel__card-body-image is-mobile-only" src="{{ section.settings.rotatem3 | img_url: 'master' }}" width="" height="" alt="">
+                    {% else %}
+                        <img class="wheel__card-body-image is-mobile-only" src="{{ section.settings.rotatem3 | img_url: 'master' }}" width="" height="" alt="">
+                    {% endif %}
+                </div>
+            {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    if ($(window).width() > 768) {
+        gsap.registerPlugin(ScrollTrigger, Flip);
+
+        let wheel = document.querySelector(".wheel"),
+            images = gsap.utils.toArray(".wheel__card");
+
+        function getSliceValue() {
+            let screenWidth = window.innerWidth;
+            if (screenWidth < 768) return 150 / images.length;
+            return 150 / images.length;
+        }
+
+        function getRotationValue() {
+            let screenWidth = window.innerWidth;
+            if (screenWidth < 767) return -100;
+            return -140;
+        }
+
+        function setup() {
+            let radius = wheel.offsetWidth / 2,
+                center = radius,
+                slice = getSliceValue(),
+                DEG2RAD = Math.PI / 180;
+
+            gsap.set(images, {
+                x: i => center + radius * Math.sin(i * slice * DEG2RAD),
+                y: i => center - radius * Math.cos(i * slice * DEG2RAD),
+                rotation: i => i * slice,
+                xPercent: -50,
+                yPercent: -50
+            });
+        }
+
+        // ✅ Set your initial rotation ONCE
+        gsap.set(wheel, { rotation: 70 });
+
+        setup();
+        window.addEventListener("resize", setup);
+
+        let wheelTween = gsap.to(wheel, {
+            rotation: () => getRotationValue(),
+            ease: "none",
+            scrollTrigger: {
+                trigger: wheel,
+                scrub: 1,
+                start: "top+300 top",
+                end: "bottom 100%",
+                invalidateOnRefresh: true
+            }
+        });
+
+        ScrollTrigger.addEventListener("refreshInit", () => {
+            gsap.set(wheel, { rotation: 70 });
+        });
+    }
+
+    if ($(window).width() < 769) {
+        const swipermobilecard = new Swiper('.height-{{ section.id }}', {
+            slidesPerView: 1,
+            spaceBetween: 8,
+            wrapperClass: 'wheel',
+            slideClass: 'wheel__card',
+            pagination: {
+                el: '.pagination-{{ section.id }}',
+                clickable: true,
+            },
+        });
+    }
+
+    let lastHeight = document.body.scrollHeight;
+        setInterval(() => {
+          const newHeight = document.body.scrollHeight;
+          if (newHeight !== lastHeight) {
+            lastHeight = newHeight;
+            ScrollTrigger.refresh();
+          }
+        }, 300);
+});
+</script>
+
+{% schema %}
+{
+    "name": "Scroll Card",
+    "class": "index-section scroll_card",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+        },
+        {   
+            "type": "header",
+            "content": "ICon Block"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image Icon1"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Image Icon2"
+        },
+        {
+            "type": "image_picker",
+            "id": "image2",
+            "label": "Image Icon3"
+        },
+        {
+            "type": "image_picker",
+            "id": "image3",
+            "label": "Image Icon4"
+        },
+        {   
+            "type": "header",
+            "content": "Rotate Block"
+        },
+        {
+            "type": "image_picker",
+            "id": "rotate1",
+            "label": "Desktop Image 1"
+        },
+        {
+            "type": "image_picker",
+            "id": "rotatem1",
+            "label": "Mobile Image 1"
+        },
+        {
+            "type": "image_picker",
+            "id": "rotate2",
+            "label": "Desktop Image 2"
+        },
+        {
+            "type": "image_picker",
+            "id": "rotatem2",
+            "label": "Mobile Image 2"
+        },
+        {
+            "type": "image_picker",
+            "id": "rotate3",
+            "label": "Desktop Image 3"
+        },
+        {
+            "type": "image_picker",
+            "id": "rotatem3",
+            "label": "Mobile Image 3"
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        }, 
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "presets": [
+        {
+            "name": "Scroll Card"
+        }
+    ]
+}
+{% endschema %}

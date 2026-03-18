@@ -1,0 +1,423 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    .top-img-wrap {
+        display: none;
+    }
+    {% if section.settings.check != false %}
+        .top-img-wrap {
+            display: grid;
+            position: absolute;
+            top: -85px;
+            justify-content: space-between;
+            grid-template-columns: repeat(6, 1fr);
+            left: 0;
+            width: 100%;
+            height: 100px;
+            .top-wrap-img {
+                width: 100%;
+                height: 100%;
+                background-color: {{ section.settings.color_background }};
+                mask-image: url(https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Vector_37.png?v=1763715729);
+                mask-repeat: no-repeat;
+                mask-size: cover;
+            }
+        }
+    {% endif %}
+}
+.video-grid-block {
+    display: grid;
+    grid-template-columns: 1.07fr 1fr;
+    align-items: center;
+}
+.video_left_block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    position: relative;
+    margin-left: 120px;
+    max-width: 500px;
+}
+.video_left_block h2 {
+    text-align: inherit;
+}
+.video-right-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    height: 600px;
+}
+video.video_right_banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    overflow: hidden;
+}
+img.video-emoji.is-1 {
+    position: absolute;
+    right: -7%;
+    bottom: 5%;
+}
+{% if section.settings.video != blank %}
+img.video-banner-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+}
+{% endif %}
+
+img.video-banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    
+    border-radius: 12px;
+}
+.video-grid-block {
+    .play-pause {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 100%;
+        background: #FFFFFF4D;
+        border: 1px solid #FFFFFF33;
+        backdrop-filter: blur(5px);    
+        cursor: pointer;
+    }
+    .pause-wrap, .play-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        position: absolute;
+        transition: opacity 0.3s ease;
+    }
+}
+.play-wrap.active, .pause-wrap.active {
+    opacity: 1;
+}
+img.video-emoji.is-2 {
+    position: absolute;
+    right: -8%;
+    top: 26%;
+}
+.video_content {
+    margin-top: 40px;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    font-family: 'quicksandsemibold';
+    letter-spacing: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 90%;
+}
+.video_content strong {
+    font-family: 'quicksandbold';
+    font-weight: 700;
+    font-size: 20px;
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+        {% if section.settings.check != false %}
+
+        {% endif %}
+    }
+}
+@media only screen and (max-width: 991px) {
+    .video-grid-block {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .video-right-block {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 2/1;
+    }
+
+    img.video-banner-image {
+        object-fit: cover;
+    }
+
+    .video_left_block {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .video_content {
+        margin-top: 16px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+            {% if section.settings.check != false %}
+                .top-img-wrap {
+                    top: -35px;
+                    height: 35px;
+                }
+            {% endif %}
+    }
+}
+@media only screen and (max-width: 767px) {
+     #shopify-section-{{ section.id }} {
+        {% if section.settings.check != false %}
+            .top-img-wrap {
+                top: -25px;
+                height: 25px;
+            }
+        {% endif %}
+    }
+    .video_left_block h2 {
+        max-width: 280px;
+    }
+    img.video-emoji.is-2 {
+        right: 0;
+    }
+    img.video-emoji.is-1 {
+        right: 5%;
+        bottom: -7%;
+        width: 60px;
+        height: 60px;
+    }
+
+    img.video-emoji.is-2 {
+        width: 44px;
+        height: 44px;
+        right: 6%;
+    }
+    .video-grid-block {
+        gap: 32px;
+    }
+    .video_content {
+        font-size: 16px;
+    }
+    .video_content strong {
+        font-size: 18px;
+    }
+    .video-right-block{
+        aspect-ratio: 1.5 / 1;
+    }
+}
+@media only screen and (max-width: 700px) {
+    img.video-emoji.is-2 {
+        top: 60%;
+    }
+    .video_content{
+        width: 96%;
+    }
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+<div class="top-img-wrap">
+{% for i  in (1..6) %}
+      <div fade-in-anim class="top-wrap-img"></div>
+{% endfor %}
+</div>
+    <div class="global-container">
+        <div class="video-grid-block">
+            <div fade-in-anim class="video-right-block">
+                 {% if section.settings.video != blank %}
+                <video class="video_right_banner" gsap-fade-in controls loop playsinline preload="metadata">
+                    {% for source in section.settings.video.sources %}
+                        <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                    {% endfor %}
+                </video>
+                {% endif %}
+                {% if section.settings.image2 != blank %}
+                    <img class="video-banner-image" src="{{ section.settings.image2 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image2.alt }}">
+                {% endif %}
+                {% if section.settings.video != blank %}
+                <div class="play-pause">
+                    <div class="play-wrap active">{% render 'play_icon' %}</div>
+                </div>
+                {% endif %}
+                {% if section.settings.image != blank %}
+                        <img scale-down-scrub class="video-emoji is-1" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+            </div>
+            <div fade-in-anim class="video_left_block">
+                <h2>{{ section.settings.title }}</h2>
+                <div fade-in-anim class="video_content">{{ section.settings.text }}</div>
+                {% if section.settings.image1 != blank %}
+                    <img scale-down-scrub class="video-emoji is-2" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const videoWrapper = document.querySelector('.video-right-block');
+  const video = videoWrapper.querySelector('.video_right_banner');
+  const playButton = videoWrapper.querySelector('.play-pause');
+  const image = videoWrapper.querySelector('.video-banner-image');
+
+  // When play button is clicked
+  playButton.addEventListener('click', () => {
+    // Hide banner image and play button
+    if (image) image.style.display = 'none';
+    playButton.style.display = 'none';
+
+    // Show and play the video with native controls
+    video.style.display = 'block';
+    video.play();
+  });
+});
+</script>
+
+{% schema %}
+{
+    "name": "Video With Text",
+    "class": "index-section video_with_text",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "video",
+            "id": "video",
+            "label": "Upload or select video"
+        },
+        {
+            "type": "image_picker",
+            "id": "image2",
+            "label": "Video Banner"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Video Emoji1"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "text",
+            "label": "Description Text"
+        },
+        {
+            "type": "text",
+            "id": "label",
+            "label": "Button Label"
+        },
+        {
+            "type": "url",
+            "id": "href",
+            "label": "Button url"
+        },
+
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Video Emoji2"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "presets": [
+        {
+            "name": "Video With Text"
+        }
+    ]
+}
+{% endschema %}

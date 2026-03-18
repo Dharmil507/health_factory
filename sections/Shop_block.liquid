@@ -1,0 +1,420 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+    .top-img-wrap {
+            display: none;
+    }
+    {% if section.settings.check != false %}
+        .top-img-wrap {
+            display: grid;
+            position: absolute;
+            top: -85px;
+            justify-content: space-between;
+            grid-template-columns: repeat(6, 1fr);
+            left: 0;
+            img.top-wrap-img {
+                width: 100%;
+            }
+        }
+    {% endif %}
+}
+.shop_block-swiper {
+    margin-top: 48px;
+}
+.shop_block-swiper .common-pagination {
+    display: none;
+}
+.shop-block-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+}
+.sb-content {
+    position: absolute;
+    bottom: -1px;
+    padding: 40px 40px 30px;
+    width: 100%;
+    background: hsl(0deg 0% 100% / 90%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 0.4s;
+    transform: translateY(100%);
+    mask-image: url(https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Vector_7.png?v=1762755736);
+    mask-repeat: no-repeat;
+    mask-size: cover;
+}
+img.shop_block-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.shop_block-swiper-slide {
+    flex: none;
+    width:25%;    
+    margin-right: 24px;
+}
+.shop_block-wrapper {
+    display: flex;
+}
+.sb-content { 
+    .primary-button {
+        margin-top: 14px;
+        margin-bottom: 22px;
+        background: #FFD57B;
+        color: #682A2F;        
+        &:hover {
+            color:#682a2f;
+        }
+    }
+}
+h3.sb-title {
+    font-weight: 470;
+    font-size: 32px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+}
+.shop_block-swiper-slide {
+    background: #F99E3D;
+    border-radius: 16px;
+    padding: 0;
+    transition: 0.4s;
+}
+.shop_block-swiper-slide:hover {
+    padding: 20px;
+    border-radius: 0;
+}
+.shop_block-swiper-slide:hover .shop-block-content {
+    border-radius: 50px 50px 0px 0px;
+}
+.shop_block-swiper-slide:hover .sb-content {
+    transition: 0.4s;
+    transform: translateY(0%);
+}
+@media only screen and (max-width: 1770px) {
+    .sb-content {
+        padding: 30px 20px 20px;
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 991px) {
+    .shop_block-swiper .common-pagination {
+        display: flex;
+        margin-top: 10px;
+    }
+    .shop_block-swiper .common-pagination span.swiper-pagination-bullet {
+        background: #682A2F !important;
+    }
+    .shop_block-swiper .common-pagination span.swiper-pagination-bullet.swiper-pagination-bullet-active {
+        background:rgba(104, 42, 47, 0.2) !important;
+    }
+    .shop_block-swiper .common-pagination span.swiper-pagination-bullet:after {
+        background: #682A2F !important;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            .top-img-wrap {
+                display: grid;
+                position: absolute;
+                top: -25px;
+                justify-content: space-between;
+                grid-template-columns: repeat(6, 1fr);
+                left: 0;
+                width:100%;
+                img.top-wrap-img {
+                    width: 100%;
+                    height:60px;
+                }
+            }
+        {% endif %}
+    }  
+}
+@media only screen and (max-width: 767px) {
+    .shop_block-swiper {
+        margin-top: 28px;
+    }
+    .shop_block_banner h2 {
+        max-width: 320px;
+    }
+    .shop_block-swiper .common-pagination {
+        margin-top: 24px;
+    }
+    .shop_block-swiper-slide.swiper-slide-active{
+        padding: 16px;
+        border-radius: 0;
+    }
+    .shop_block-swiper-slide.swiper-slide-active .shop-block-content {
+        border-radius: 50px 50px 0px 0px;
+    }
+    .shop_block-swiper-slide.swiper-slide-active .sb-content {
+        transition: 0.4s;
+        transform: translateY(0%);
+    }
+    .sb-content {
+        padding: 26px;
+    }
+    h3.sb-title {
+        font-size: 24px;
+    }
+    .sb-content .primary-button {
+        height: 36px;
+        padding: 8px 26px 9px;
+        margin-top: 12px;
+        margin-bottom: 16px;
+    }
+    img.shop_block-svg {
+        max-width: 156px;
+    }
+}
+{% endstyle %}
+<div class="top-img-wrap">
+{% for i  in (1..6) %}
+    <img fade-in-anim class="top-wrap-img" src="https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Vector_8.png?v=1762756558" width="" height="" alt="">
+{% endfor %}
+</div>
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div fade-in-anim class="title-wrap">
+            {% if section.settings.title != blank %}
+                    <h2>{{ section.settings.title }}</h2>
+            {% endif %}
+        </div>
+        <div fade-in-anim class="shop_block-swiper block-{{ section.id }}">
+            <div class="shop_block-wrapper">
+                {% for block in section.blocks %}
+                    <div class="shop_block-swiper-slide">
+                        <div data-id="{{ block.settings.text }}" class="shop-block-content">
+                            {% if block.settings.image != blank %}
+                                <img class="shop_block-image" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                            {% endif %}
+                            <div class="sb-content">
+                                <h3 class="sb-title">{{ block.settings.text }}</h3>
+                                {% if block.settings.href != blank %}
+                                    <a class="primary-button" href="{{ block.settings.href }}"><span>{{ block.settings.label }}</span></a>
+                                {% endif %}
+                                {% if block.settings.image1 != blank %}
+                                    <img class="shop_block-svg" src="{{ block.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image1.alt }}">
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div fade-in-anim class="common-pagination pagination-{{ section.id }}"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const swipershopblock = new Swiper('.block-{{ section.id }}', {
+        slidesPerView: 4,
+        spaceBetween: 24,
+        wrapperClass: 'shop_block-wrapper',
+        slideClass: 'shop_block-swiper-slide',
+        pagination: {
+        el: '.pagination-{{ section.id }}',
+        clickable: true,
+        },
+        breakpoints: {
+            0: { slidesPerView: 1.125, spaceBetween: 8 },
+            320: { slidesPerView: 1.125, spaceBetween: 8 },
+            500: { slidesPerView: 3, spaceBetween: 8 },
+            1024: { slidesPerView: 4, spaceBetween: 24 },
+        },
+    });
+});
+
+// Convert any string to Shopify-style handle
+function toHandle(str) {
+    return str
+        .toLowerCase()
+        .replace(/&/g, "and")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+}
+
+// --- CLICK SB-CONTENT TO PASS data-id IN URL ---
+document.querySelectorAll(".shop-block-content .sb-content").forEach(content => {
+    content.addEventListener("click", function (e) {
+
+        const parent = this.closest(".shop-block-content");
+        const rawId = parent?.dataset.id?.trim();
+        const dataId = toHandle(rawId); // ✔ fixes pav bhaji → pav-bhaji
+
+        const link = this.querySelector("a.primary-button");
+
+        if (link && dataId) {
+            e.preventDefault();
+
+            let url = link.href;
+
+            if (url.includes("?"))
+                url = url + "&" + dataId;
+            else
+                url = url + "?" + dataId;
+
+            window.location.href = url;
+        }
+    });
+});
+
+
+</script>
+
+{% schema %}
+{
+    "name": "Shop Block Banner",
+    "class": "index-section shop_block_banner",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "tag_line",
+            "label": "Description Text"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Element Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+                {
+                    "type": "text",
+                    "id": "text",
+                    "label": "Title"
+                },
+                {
+                    "type": "text",
+                    "id": "label",
+                    "label": "Button Label"
+                },
+                {
+                    "type": "url",
+                    "id": "href",
+                    "label": "Button Link"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image1",
+                    "label": "SVG Icons"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Shop Block Banner"
+        }
+    ]
+}
+{% endschema %}

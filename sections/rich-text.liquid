@@ -1,0 +1,39 @@
+<section class="sf-custom-liquid {{ section.settings.custom_class }}">
+  <div class="container-fluid">
+    <div class="w-full" style="padding: 1.25rem;padding-top: 0;padding-bottom: 0;">
+      <h3 style="margin-top: 15px;margin-bottom: 15px;">{{ section.settings.heading }}</h3>
+      <div class="content">
+        {{ section.settings.content }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rich-text",
+  "class": "custom-liquid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom classes"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich-text"
+    }
+  ]
+}
+{% endschema %}

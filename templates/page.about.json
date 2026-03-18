@@ -1,0 +1,379 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page-about-us",
+      "disabled": true,
+      "settings": {}
+    },
+    "heading_section_hYgqee": {
+      "type": "Heading-section",
+      "name": "Heading Section",
+      "settings": {
+        "custom_class": "",
+        "text1": "Bread for",
+        "text2": "",
+        "title2": "Every",
+        "h2image": "shopify://shop_images/Group_162_1.png",
+        "title3": "Body",
+        "desc": "<p>Bread reimagined for every age, every diet, every lifestyle.</p>",
+        "label1": "That’s where our story begins.",
+        "label": "",
+        "href": "",
+        "padding_top": 128,
+        "padding_bottom": 140,
+        "laptop_padding_top": 120,
+        "laptop_padding_bottom": 140,
+        "mobile_padding_top": 80,
+        "mobile_padding_bottom": 68,
+        "color_text": "#682a2f",
+        "color_background": "#f2ede0"
+      }
+    },
+    "video_with_text_URGzwW": {
+      "type": "Video_with_text",
+      "name": "Video With Text",
+      "settings": {
+        "custom_class": "",
+        "image2": "shopify://shop_images/Rectangle_21_1_e9314ba9-ee15-42fa-8fff-a6d937cfb562.webp",
+        "image": "shopify://shop_images/Group_196_1.png",
+        "title": "Meet the Makers of Just Good Bread",
+        "text": "<p>What if your daily bread could actually fuel your day? That’s the question Vinay Maheshwari asked in his Mumbai kitchen back in 2018. What he created was more than a loaf, it was a movement.</p><p><strong>Today, The Health Factory is reimagining how India eats, one clean, protein-rich slice at a time. No fads. No fluff. Just good bread.</strong></p>",
+        "label": "",
+        "href": "",
+        "image1": "shopify://shop_images/Group_396.png",
+        "padding_top": 80,
+        "padding_bottom": 120,
+        "laptop_padding_top": 60,
+        "laptop_padding_bottom": 120,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 40,
+        "color_text": "#682a2f",
+        "color_background": "#ffffff",
+        "check": true
+      }
+    },
+    "bread_team_nRMt4Q": {
+      "type": "Bread_team",
+      "blocks": {
+        "block_ttmJFY": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group.webp",
+            "text": "Mohit Sankhala",
+            "text1": "(Co - Founder & COO)"
+          }
+        },
+        "block_hJrNGz": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_76_776f7f2b-8cd2-48fd-aba8-eb23deb563a5.webp",
+            "text": "Vinay Maheshwari",
+            "text1": "(Founder & CEO)"
+          }
+        },
+        "block_AfEjdY": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_76_1.webp",
+            "text": "jos vast",
+            "text1": "(Head of Product & Innovation)"
+          }
+        }
+      },
+      "block_order": [
+        "block_ttmJFY",
+        "block_hJrNGz",
+        "block_AfEjdY"
+      ],
+      "name": "Bread Team",
+      "settings": {
+        "custom_class": "",
+        "title": "The Makers of India’s Cleanest Bread",
+        "text1": "",
+        "padding_top": 80,
+        "padding_bottom": 180,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 180,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 60,
+        "color_text": "#682a2f",
+        "color_background": "#fff9ef",
+        "check": false
+      }
+    },
+    "mission_vision_mz3Ydx": {
+      "type": "Mission_Vision",
+      "blocks": {
+        "block_PhfjPP": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Frame_23.png",
+            "text": "MISSION",
+            "text1": "We put health, innovation, and honesty at the heart of every bake."
+          }
+        },
+        "block_QwcVmR": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Frame_24.png",
+            "text": "VISION",
+            "text1": "To inspire healthier choices by innovating the foods we eat most."
+          }
+        }
+      },
+      "block_order": [
+        "block_PhfjPP",
+        "block_QwcVmR"
+      ],
+      "name": "Mission Vision",
+      "settings": {
+        "custom_class": "",
+        "title": "What We Believe,",
+        "title1": "Every Day",
+        "text1": "Our Mission & Vision",
+        "image": "shopify://shop_images/Rectangle_14_2_4fd66202-bbf1-4afc-a6d5-05a3dd70b50d.webp",
+        "padding_top": 80,
+        "padding_bottom": 100,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 100,
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 40,
+        "color_text": "#682a2f",
+        "color_background": "#ffd57b",
+        "check": true
+      }
+    },
+    "value_section_jzzm6Y": {
+      "type": "Value_section",
+      "blocks": {
+        "block_p3TgPU": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_501_1.webp",
+            "text": "<p>Clean-Label <br/>Always</p>",
+            "text1": "<p>No maida, no chemicals,</p><p> no compromises.</p>"
+          }
+        },
+        "block_atxQm7": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_502_1.webp",
+            "text": "<p>Backed by Science,<br/>Baked with Heart</p>",
+            "text1": "<p>Every loaf is tested for nutrition, but </p><p>made for real life.</p>"
+          }
+        },
+        "block_waBpgE": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_503_2.webp",
+            "text": "<p>Culture-<br/>Conscious</p>",
+            "text1": "<p>We honour Indian food habits, not fight them.</p>"
+          }
+        },
+        "block_DQ3cqG": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Group_503_3.webp",
+            "text": "<p>INNOVATION,<br/>BAKED IN</p>",
+            "text1": "<p>From Zero Maida to Low GI, every loaf begins with a better idea.</p>"
+          }
+        },
+        "image_jmxhHy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_1_36277f41-47ba-48f1-9060-437cac5093b1.png"
+          }
+        },
+        "image_zEWG67": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_2.png"
+          }
+        },
+        "image_j3F4br": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_3.png"
+          }
+        },
+        "image_BKNxQc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_588.png"
+          }
+        },
+        "image_hKwFc8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_6.png"
+          }
+        },
+        "image_hR9TKm": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_5.png"
+          }
+        },
+        "image_9NtHDA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_4.png"
+          }
+        }
+      },
+      "block_order": [
+        "block_p3TgPU",
+        "block_atxQm7",
+        "block_waBpgE",
+        "block_DQ3cqG",
+        "image_jmxhHy",
+        "image_zEWG67",
+        "image_j3F4br",
+        "image_BKNxQc",
+        "image_hKwFc8",
+        "image_hR9TKm",
+        "image_9NtHDA"
+      ],
+      "name": "Value Section",
+      "settings": {
+        "custom_class": "",
+        "title": "Our Values",
+        "text1": "",
+        "padding_top": 120,
+        "padding_bottom": 240,
+        "laptop_padding_top": 100,
+        "laptop_padding_bottom": 240,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 60,
+        "color_text": "#682a2f",
+        "color_background": "#fff9ef",
+        "check": false
+      }
+    },
+    "simple_block_swiper_dNk9r7": {
+      "type": "Simple_block_swiper",
+      "blocks": {
+        "block_nDXQpf": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/250g_Whole_Wheat_1.webp",
+            "text": "",
+            "text1": "Zero Maida Bread",
+            "text2": "<p>100% Chakki Fresh Atta. Only clean ingredients. Nothing artificial.</p>",
+            "url": ""
+          }
+        },
+        "block_nrrxXL": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/MPB_1_1.webp",
+            "text": "",
+            "text1": "Multi Protein Bread",
+            "text2": "<p>Adding protein shouldn’t be difficult. We added it to</p><p> your daily bread.</p>",
+            "url": ""
+          }
+        },
+        "block_DyTGwk": {
+          "type": "block",
+          "settings": {
+            "image": "shopify://shop_images/Copy_of_MULTIGRAIN_LOW_GI_BREAD_1.webp",
+            "text": "",
+            "text1": "Low GI Bread",
+            "text2": "<p>Crafted to keep you fuller for longer, it’s proof that smart nutrition can still taste like comfort.</p>",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_nDXQpf",
+        "block_nrrxXL",
+        "block_DyTGwk"
+      ],
+      "name": "Simple Swiper Block",
+      "settings": {
+        "custom_class": "",
+        "title": "India’s First Zero Maida & Protein Bread",
+        "text1": "",
+        "padding_top": 80,
+        "padding_bottom": 180,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 180,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 60,
+        "color_text": "#682a2f",
+        "color_background": "#f99e3d",
+        "check": true
+      }
+    },
+    "shark_tank_GVqkXm": {
+      "type": "Shark_tank",
+      "name": "Shark Tank Banner",
+      "settings": {
+        "custom_class": "",
+        "title": "Where Our Mission",
+        "title1": "Met the Sharks",
+        "text1": "At Shark Tank",
+        "image2": "shopify://shop_images/Rectangle_30_1.webp",
+        "image": "shopify://shop_images/Group_196_2.png",
+        "text": "<p>We started The Health Factory with one clear goal to fix the bread India has been eating for decades.<br/>Too much maida. Too much sugar. And far too many misleading claims on labels.</p><p>When we stepped onto Shark Tank India, we didn’t just pitch products.<br/>We shared a belief that everyday food can be made better without changing everyday habits.</p><p>That moment reached millions and helped start a movement.</p><p><strong>Bread Badlo. Aadat Nahi.</strong></p>",
+        "url": "https://youtu.be/fwl725AiO9U?si=MPgxCR6nQuoT83NI",
+        "label": "Watch The Shark Tank Episode",
+        "padding_top": 100,
+        "padding_bottom": 80,
+        "laptop_padding_top": 100,
+        "laptop_padding_bottom": 80,
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 40,
+        "color_text": "#682a2f",
+        "color_background": "#50b9e5",
+        "check": true
+      }
+    },
+    "banner_section_4xCxRg": {
+      "type": "Banner_section",
+      "disabled": true,
+      "name": "Banner Section",
+      "settings": {
+        "custom_class": "",
+        "text1": "",
+        "text2": "Meet The Health Factory Team",
+        "title2": "",
+        "title3": "",
+        "desc": "",
+        "label1": "",
+        "label": "",
+        "href": "",
+        "image": "shopify://shop_images/Rectangle_30_2.webp",
+        "padding_top": 68,
+        "padding_bottom": 40,
+        "laptop_padding_top": 68,
+        "laptop_padding_bottom": 40,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 72,
+        "color_text": "#682a2f",
+        "color_background": "",
+        "check": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "heading_section_hYgqee",
+    "video_with_text_URGzwW",
+    "bread_team_nRMt4Q",
+    "mission_vision_mz3Ydx",
+    "value_section_jzzm6Y",
+    "simple_block_swiper_dNk9r7",
+    "shark_tank_GVqkXm",
+    "banner_section_4xCxRg"
+  ]
+}

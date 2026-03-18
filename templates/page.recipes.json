@@ -1,0 +1,947 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "disabled": true,
+      "settings": {}
+    },
+    "recipes_page_tab_gCkrJm": {
+      "type": "Recipes_page_tab",
+      "blocks": {
+        "block_b6XYcL": {
+          "type": "block",
+          "settings": {
+            "blog_image": "shopify://shop_images/Vector_47.webp",
+            "tab": "Sandwiches",
+            "tab_id": "sandwich"
+          }
+        },
+        "block_xwn7k8": {
+          "type": "block",
+          "settings": {
+            "blog_image": "shopify://shop_images/Vector_50.webp",
+            "tab": "Burgers",
+            "tab_id": "Burger"
+          }
+        },
+        "block_xrChaD": {
+          "type": "block",
+          "settings": {
+            "blog_image": "shopify://shop_images/Vector_51.webp",
+            "tab": "Pizzas",
+            "tab_id": "Pizza"
+          }
+        },
+        "block_N6egfJ": {
+          "type": "block",
+          "settings": {
+            "blog_image": "shopify://shop_images/Vector_43_84ddc79d-7d83-40d0-acf6-beaff79d17ed.webp",
+            "tab": "Desserts",
+            "tab_id": "Dessert"
+          }
+        },
+        "block_9ixRyj": {
+          "type": "block",
+          "settings": {
+            "blog_image": "shopify://shop_images/Vector_44.webp",
+            "tab": "Pure Protein",
+            "tab_id": "Pure Protein"
+          }
+        },
+        "block_eyQ4gU": {
+          "type": "block",
+          "settings": {
+            "blog_image": "shopify://shop_images/Vector_45.webp",
+            "tab": "Snacks",
+            "tab_id": "snacks"
+          }
+        },
+        "block_pd66cN": {
+          "type": "block",
+          "settings": {
+            "blog_image": "shopify://shop_images/Vector_46.webp",
+            "tab": "Gourmet",
+            "tab_id": "Gourmet"
+          }
+        }
+      },
+      "block_order": [
+        "block_b6XYcL",
+        "block_xwn7k8",
+        "block_xrChaD",
+        "block_N6egfJ",
+        "block_9ixRyj",
+        "block_eyQ4gU",
+        "block_pd66cN"
+      ],
+      "name": "Recipe Tab",
+      "settings": {
+        "custom_class": "",
+        "text1": "Flavour-First, Healthy Recipes",
+        "title2": "",
+        "title3": "",
+        "blog": "healthy-recipes-with-zero-maida-breads",
+        "blog_image": "shopify://shop_images/Vector_48.webp",
+        "padding_top": 156,
+        "padding_bottom": 0,
+        "laptop_padding_top": 128,
+        "laptop_padding_bottom": 0,
+        "mobile_padding_top": 80,
+        "mobile_padding_bottom": 0,
+        "color_text": "#682a2f",
+        "color_background": "#682a2f"
+      }
+    },
+    "whareto_buy_LnUxcj": {
+      "type": "Whareto_buy",
+      "blocks": {
+        "card_gTkCMn": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_33.png",
+            "href": "https://www.swiggy.com/stores/instamart/campaign-collection/mxn?layoutId=18375&customerPage=BRAND&share=true&custom_back=true"
+          }
+        },
+        "card_CfcKzW": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_34.png",
+            "href": "https://blinkit.com/dc?collection_uuid=OTg3NjU0MzIxMjM0NDgwODU=&utm_source=thfblinkit"
+          }
+        },
+        "card_UVytTY": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_35.png",
+            "href": "https://www.zepto.com/pip/zepto-grocery-delivered-in-10-mins/33044"
+          }
+        },
+        "card_Dh7JjQ": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/bigbasket-seeklogo_1_1.png",
+            "href": "https://www.bigbasket.com/sp/2503200cm-thehealthfacto/?&utm_source=bb-ana-comm&utm_medium=push&utm_campaign=2503200cm-thehealthfacto"
+          }
+        },
+        "card_gQKYyE": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_36.png",
+            "href": "https://www.amazon.in/stores/TheHealthFactory/page/3FA0C345-EF28-49A3-AA79-3D9714FE9A9B?ref_=cm_sw_r_ud_ast_store_XHDJR8R7VRC29E1T9H5D"
+          }
+        },
+        "card_aYhNpw": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_37.png",
+            "href": "https://dl.flipkart.com/dl/health-factory-zero-maida-bread-simply-whole-wheat/p/itm1290b421d655e?pid=BABHYPYK7TGYXEFB&marketplace=HYPERLOCAL&cmpid=product.share.pp&_refId=PP.1c1152a1-39b9-4f42-9e61-aaa2048eeefb.BABHYPYK7TGYXEFB&_appId=CL"
+          }
+        },
+        "card_LPxrkn": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_38.png",
+            "href": "https://link.app.milkbasket.com/hCzP"
+          }
+        },
+        "card_7PgRNE": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/jiomart-beta-seeklogo_1_1.png",
+            "href": "https://www.jiomart.com/groceries/b/the-health-factory/3122"
+          }
+        },
+        "card_AkVtDh": {
+          "type": "card",
+          "settings": {
+            "h3image": "shopify://shop_images/Frame_39.png",
+            "href": "https://www.dmart.in/search?brand=The%20Health%20Factory"
+          }
+        }
+      },
+      "block_order": [
+        "card_gTkCMn",
+        "card_CfcKzW",
+        "card_UVytTY",
+        "card_Dh7JjQ",
+        "card_gQKYyE",
+        "card_aYhNpw",
+        "card_LPxrkn",
+        "card_7PgRNE",
+        "card_AkVtDh"
+      ],
+      "custom_css": [],
+      "name": "WhereToBuy Banner",
+      "settings": {
+        "custom_class": "",
+        "text2": "",
+        "title2": "Where to",
+        "h2image": "shopify://shop_images/Group_396_2.png",
+        "title3": "Buy",
+        "desc": "",
+        "label1": "CLICK FOR INSTANT DELIVERY",
+        "label": "Shop From",
+        "href": "shopify://collections/shop-all",
+        "image": "shopify://shop_images/Frame_31.png",
+        "padding_top": 100,
+        "padding_bottom": 200,
+        "laptop_padding_top": 100,
+        "laptop_padding_bottom": 200,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 160,
+        "color_text": "#682a2f",
+        "color_background": "#f2ede0",
+        "check": false
+      }
+    },
+    "image_with_text_2_E6YPwp": {
+      "type": "image-with-text-2",
+      "disabled": true,
+      "custom_css": [
+        ".bg-cover {margin-top: 0 !important;}"
+      ],
+      "settings": {
+        "container": "w-full",
+        "hero_size": "adapt",
+        "show_overlay": false,
+        "image": "shopify://shop_images/RB.webp",
+        "bg_position": "center",
+        "image_link": "",
+        "parallax": false,
+        "content_in_container": false,
+        "content_position": "center middle",
+        "text_alignment": "center",
+        "text_size": "medium",
+        "text_color": "white",
+        "title": "",
+        "subtitle": "",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "sf__btn-primary",
+        "button_size": "",
+        "mb_image": "shopify://shop_images/RB.webp",
+        "use_content_above": true,
+        "custom_class": ""
+      }
+    },
+    "recipes_6xEBgQ": {
+      "type": "recipes",
+      "blocks": {
+        "recipe_zdqUGb": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Spicy_Chickpea_Toast.webp",
+            "receipe_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "prep_time": "Prep Time: 20 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/spicy-chickpea-toast-with-zero-maida-protein-bread",
+            "tab_category": "Protein Rich Meals"
+          }
+        },
+        "recipe_44dWQY": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Aloo_Jalapeno_Tikki_Burger_with_Zero_Maida_Burger_Buns_01.webp",
+            "receipe_title": "Aloo Jalapeno Tikki Burger with Zero Maida Burger Bun",
+            "prep_time": "Prep Time: 25 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/aloo-jalapeno-tikki-burger-with-zero-maida-burger-buns",
+            "tab_category": "Burger Recipes"
+          }
+        },
+        "recipe_WpLjnj": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Chocolate_Bread_Bomb_with_Zero_Maida_Milk_Bread_-_Copy.png",
+            "receipe_title": "Chocolate Bread Bomb with Zero Maida Milk Bread",
+            "prep_time": "Prep Time: 20 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/chocolate-bread-bomb-with-zero-maida-milk-bread",
+            "tab_category": "Dessert Recipes"
+          }
+        },
+        "recipe_NCAbQD": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Chicken-Smash-Burger-with-Zero-Maida-Burger-Buns.jpg",
+            "receipe_title": "Chicken Cheesy Burger with Zero Maida Burger Bun",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/chicken-smash-burger-with-zero-maida-burger-buns",
+            "tab_category": "Burger Recipes"
+          }
+        },
+        "recipe_3VQQPE": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Sun-Dried_Tomato_Avocado_Toast.webp",
+            "receipe_title": "Sun-Dried Tomato & Avocado Toast with Zero Maida Rye Sourdough",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/sun-dried-tomato-avocado-toast-with-the-health-factorys-zero-maida-rye-sourdough",
+            "tab_category": "Gourmet Delights"
+          }
+        },
+        "recipe_EHK4EU": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Cheese_Chili_Toast_Sandwich_with_Zero_Maida_Whole_Wheat_Bread_9e6b9acc-58e8-4282-931c-4b24d6a60bf9.webp",
+            "receipe_title": "Cheese Chili Toast Sandwich with Zero Maida Whole Wheat Bread",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/cheese-chili-toast-sandwich-with-zero-maida-whole-wheat-bread",
+            "tab_category": "Sandwich Recipes"
+          }
+        },
+        "recipe_pEcaKT": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Grilled_Cheese_Tomato_Soup_with_Zero_Maida_Whole_Wheat_Bread_457930d7-2941-4091-abb4-360eb757e748.webp",
+            "receipe_title": "Grilled Cheese & Tomato Soup with Zero Maida Whole Wheat Bread",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/grilled-cheese-tomato-soup-with-zero-maida-whole-wheat-bread",
+            "tab_category": "Sandwich Recipes"
+          }
+        },
+        "recipe_jUJmXn": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Pumpkin_Spiced_French_Toast_with_Zero_Maida_Protein_Bread_01.webp",
+            "receipe_title": "Pumpkin Spiced French Toast with Zero Maida Protein Bread",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/pumpkin-spiced-french-toast-with-zero-maida-protein-bread",
+            "tab_category": "Protein Rich Meals"
+          }
+        },
+        "recipe_P8Taqz": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Pepperoni_Pizza_with_Zero_Maida_Pizza_Base_216262f8-876e-4953-9fdc-4a337a772a26.webp",
+            "receipe_title": "Pepperoni Pizza with Zero Maida Pizza Base",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/pepperoni-pizza-with-zero-maida-pizza-base",
+            "tab_category": "Pizza Recipes"
+          }
+        },
+        "recipe_7QaVMg": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Paneer_Tikka.webp",
+            "receipe_title": "Paneer Tikka Pizza with Zero Maida Pizza Base",
+            "prep_time": "Prep Time: 20 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/paneer-tikka-pizza-with-zero-maida-pizza-base",
+            "tab_category": "Pizza Recipes"
+          }
+        },
+        "recipe_qAQVaq": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Shahi_Tukda.webp",
+            "receipe_title": "Shahi Tukda with Zero Maida Milk Bread",
+            "prep_time": "Prep Time: 20 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/shahi-tukda-with-zero-maida-milk-bread",
+            "tab_category": "Dessert Recipes"
+          }
+        },
+        "recipe_hfkycF": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Healthy_Bread_Pakoda_with_Zero_Maida_Whole_Wheat_Bread.jpg",
+            "receipe_title": "Healthy Bread Pakoda with Zero Maida Whole Wheat Bread",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/healthy-bread-pakoda-with-zero-maida-whole-wheat-bread",
+            "tab_category": "Quick Snacks"
+          }
+        },
+        "recipe_cN4nyq": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Garlic_Bread_Platter_with_Zero_Maida_Garlic_Bread.jpg",
+            "receipe_title": "Garlic Bread Platter with Zero Maida Garlic Bread",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/garlic-bread-platter-with-zero-maida-garlic-bread",
+            "tab_category": "Quick Snacks"
+          }
+        },
+        "recipe_xWTqXw": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Bread_Chivda_with_Zero_Maida_Whole_Wheat_Bread.jpg",
+            "receipe_title": "Bread Chivda with Zero Maida Whole Wheat Bread",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/bread-chivda-with-zero-maida-whole-wheat-bread",
+            "tab_category": "Quick Snacks"
+          }
+        },
+        "recipe_QBFhir": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Peanut_Butter_Banana_Toast_with_Zero_Maida_Milk_Bread.jpg",
+            "receipe_title": "Peanut Butter & Banana Toast with Zero Maida Milk Bread",
+            "prep_time": "Prep Time: 5 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/peanut-butter-banana-toast-with-zero-maida-milk-bread",
+            "tab_category": "Quick Snacks"
+          }
+        },
+        "recipe_FCY3tY": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Double_Egg_Burger_with_Zero_Maida_Burger_Bun_copy.webp",
+            "receipe_title": "Double Egg Burger with Zero Maida Burger Bun",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/double-egg-burger-with-zero-maida-burger-bun",
+            "tab_category": "Burger Recipes"
+          }
+        },
+        "recipe_bGdcyH": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Paneer_Corn_and_Spinach_Sandwich_with_Zero_Maida_Protein_Bread.jpg",
+            "receipe_title": "Paneer, Corn, and Spinach Sandwich with Zero Maida Protein Bread",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/paneer-corn-and-spinach-sandwich-with-zero-maida-whole-wheat-bread",
+            "tab_category": "Protein Rich Meals"
+          }
+        },
+        "recipe_7VEJkt": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Avocado_Egg_Sandwich.webp",
+            "receipe_title": "Avocado Egg Sandwich with Zero Maida Protein Bread",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/avocado-egg-sandwich-with-zero-maida-protein-bread",
+            "tab_category": "Protein Rich Meals"
+          }
+        },
+        "recipe_EibTrn": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Grilled_Tandoori_Paneer_Burger_with_Zero_Maida_Burger_Buns.jpg",
+            "receipe_title": "Grilled Tandoori Paneer Burger with Zero Maida Burger Bun",
+            "prep_time": "Prep Time: 30 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/grilled-tandoori-paneer-burger-with-zero-maida-burger-buns",
+            "tab_category": "Burger Recipes"
+          }
+        },
+        "recipe_RFUHcb": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Classic_Veggie_Pizza_with_Zero_Maida_Pizza_Base_01.webp",
+            "receipe_title": "Classic Veggie Pizza with Zero Maida Pizza Base",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/classic-veggie-pizza-with-zero-maida-pizza-base",
+            "tab_category": "Pizza Recipes"
+          }
+        },
+        "recipe_i9HEff": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Mushroom_Spinach_Pizza_with_Zero_Maida_Pizza_Base_02.webp",
+            "receipe_title": "Mushroom Spinach Pizza with Zero Maida Pizza Base",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/mushroom-spinach-pizza-with-zero-maida-pizza-base",
+            "tab_category": "Pizza Recipes"
+          }
+        },
+        "recipe_XpKfhC": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Masala_Pav_with_Zero_Maida_Bombay_Pav.webp",
+            "receipe_title": "Mumbai Street Style Masala Pav with Zero Maida Bombay Pav",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/mumbai-street-style-masala-pav-with-zero-maida-bombay-pav",
+            "tab_category": "Quick Snacks"
+          }
+        },
+        "recipe_J8xeif": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Creamy_Basil_Aioli_Feta_Focaccia_with_Zero_Maida_Focaccia_Sourdough.jpg",
+            "receipe_title": "Creamy Basil Aioli & Feta Focaccia with Zero Maida Focaccia Sourdough",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/creamy-basil-aioli-feta-focaccia-with-zero-maida-focaccia-sourdough",
+            "tab_category": "Gourmet Delights"
+          }
+        },
+        "recipe_aTUAVQ": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Veggie_Pesto_Focaccia_Sub_with_Zero_Maida_Focaccia_Sourdough.webp",
+            "receipe_title": "Veggie Pesto Focaccia Sub with Zero Maida Focaccia Sourdough",
+            "prep_time": "Prep Time: 15 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/veggie-pesto-focaccia-sub-with-zero-maida-focaccia-sourdough",
+            "tab_category": "Gourmet Delights"
+          }
+        },
+        "recipe_RAraHG": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Chili_Butter_Scrambled_Eggs_with_Zero_Maida_Classic_Sourdough_a6abd436-fe9f-4a55-b487-00f6aba50078.webp",
+            "receipe_title": "Chili Butter Scrambled Eggs with Zero Maida Classic Sourdough",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/chili-butter-scrambled-eggs-with-zero-maida-classic-sourdough",
+            "tab_category": "Gourmet Delights"
+          }
+        },
+        "recipe_pfWNR9": {
+          "type": "recipe",
+          "settings": {
+            "image": "shopify://shop_images/Avocado_Toast_with_Zero_Maida_Classic_Sourdough_a2a0bc2d-b2aa-464a-89c9-c5f756cc70aa.webp",
+            "receipe_title": "Healthy Avocado Toast with Zero Maida Classic Sourdough",
+            "prep_time": "Prep Time: 10 min",
+            "recipes_link": "shopify://blogs/healthy-recipes-with-zero-maida-breads/healthy-avocado-toast-with-zero-maida-classic-sourdough",
+            "tab_category": "Gourmet Delights"
+          }
+        }
+      },
+      "block_order": [
+        "recipe_zdqUGb",
+        "recipe_44dWQY",
+        "recipe_WpLjnj",
+        "recipe_NCAbQD",
+        "recipe_3VQQPE",
+        "recipe_EHK4EU",
+        "recipe_pEcaKT",
+        "recipe_jUJmXn",
+        "recipe_P8Taqz",
+        "recipe_7QaVMg",
+        "recipe_qAQVaq",
+        "recipe_hfkycF",
+        "recipe_cN4nyq",
+        "recipe_xWTqXw",
+        "recipe_QBFhir",
+        "recipe_FCY3tY",
+        "recipe_bGdcyH",
+        "recipe_7VEJkt",
+        "recipe_EibTrn",
+        "recipe_RFUHcb",
+        "recipe_i9HEff",
+        "recipe_XpKfhC",
+        "recipe_J8xeif",
+        "recipe_aTUAVQ",
+        "recipe_RAraHG",
+        "recipe_pfWNR9"
+      ],
+      "disabled": true,
+      "settings": {
+        "tabbed_button": "Sandwich Recipes, Burger Recipes, Pizza Recipes, Dessert Recipes, Protein Rich Meals, Quick Snacks, Gourmet Delights"
+      }
+    },
+    "my_recipeis_U7dMLm": {
+      "type": "my-recipeis",
+      "blocks": {
+        "tab_9wbM7m": {
+          "type": "tab",
+          "settings": {
+            "tab_name": "Sandwich",
+            "tab_icon": "shopify://shop_images/Vector_2.webp"
+          }
+        },
+        "card_ngRcHF": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Pizza",
+            "card_image": "shopify://shop_images/Rectangle_30_5.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": "shopify://blogs/healthy-recipes-with-zero-maida-breads/aloo-jalapeno-tikki-burger-with-zero-maida-burger-buns"
+          }
+        },
+        "card_VGqWLT": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_5.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_YPYdnf": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Burger",
+            "card_image": "shopify://shop_images/Rectangle_30_5.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": "shopify://blogs/healthy-recipes-with-zero-maida-breads/avocado-egg-sandwich-with-zero-maida-protein-bread"
+          }
+        },
+        "card_ttgNBq": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_8.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_UJ6KiW": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_4.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_L7RgMf": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Burger",
+            "card_image": "shopify://shop_images/Rectangle_30_4.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_9xway9": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Pizza",
+            "card_image": "shopify://shop_images/Rectangle_30_4.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_hKhiNA": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_3.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_ePnbEq": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Burger",
+            "card_image": "shopify://shop_images/Rectangle_30_3.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_EHm7qY": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Pizza",
+            "card_image": "shopify://shop_images/Rectangle_30_3.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_PAfWdi": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_2_aa0cf211-4bff-432e-88bc-d8491f554f2f.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_xfAQzT": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Burger",
+            "card_image": "shopify://shop_images/Rectangle_30_2_aa0cf211-4bff-432e-88bc-d8491f554f2f.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_dNCXqg": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_1_59b2c047-fe6a-4dcd-ab31-218555956500.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_HCUr8P": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Burger",
+            "card_image": "shopify://shop_images/Rectangle_30_1_59b2c047-fe6a-4dcd-ab31-218555956500.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_qJKKeD": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_90581220-8a35-4843-9ff7-29979bc2f93d.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_eLgriw": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Burger",
+            "card_image": "shopify://shop_images/Rectangle_30_90581220-8a35-4843-9ff7-29979bc2f93d.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_Hbg8DQ": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_7.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_Uxezqy": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Gourmet",
+            "card_image": "shopify://shop_images/Rectangle_30_7.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_Ynj38Y": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Dessert",
+            "card_image": "shopify://shop_images/Rectangle_30_7.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_XDhChr": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Sandwich",
+            "card_image": "shopify://shop_images/Rectangle_30_7.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_8x4wjL": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Pure Protein",
+            "card_image": "shopify://shop_images/Rectangle_30_7.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "card_JdmUWz": {
+          "type": "card",
+          "settings": {
+            "parent_tab": "Pure Protein",
+            "card_image": "shopify://shop_images/Rectangle_30_7.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_time": "Prep Time: 20 min",
+            "card_url": ""
+          }
+        },
+        "tab_rzMrXp": {
+          "type": "tab",
+          "settings": {
+            "tab_name": "Burger",
+            "tab_icon": "shopify://shop_images/Vector_3.webp"
+          }
+        },
+        "tab_aYXPkH": {
+          "type": "tab",
+          "settings": {
+            "tab_name": "Pizza",
+            "tab_icon": "shopify://shop_images/Vector_4.webp"
+          }
+        },
+        "tab_WVYpjc": {
+          "type": "tab",
+          "settings": {
+            "tab_name": "Dessert",
+            "tab_icon": "shopify://shop_images/Vector_5.webp"
+          }
+        },
+        "tab_cbqtrD": {
+          "type": "tab",
+          "settings": {
+            "tab_name": "Pure Protein",
+            "tab_icon": "shopify://shop_images/Vector_6.webp"
+          }
+        },
+        "tab_LbLB8q": {
+          "type": "tab",
+          "settings": {
+            "tab_name": "Snacks",
+            "tab_icon": "shopify://shop_images/Vector_7.webp"
+          }
+        },
+        "tab_T77Tia": {
+          "type": "tab",
+          "settings": {
+            "tab_name": "Gourmet",
+            "tab_icon": "shopify://shop_images/Vector_8.webp"
+          }
+        }
+      },
+      "block_order": [
+        "tab_9wbM7m",
+        "card_ngRcHF",
+        "card_VGqWLT",
+        "card_YPYdnf",
+        "card_ttgNBq",
+        "card_UJ6KiW",
+        "card_L7RgMf",
+        "card_9xway9",
+        "card_hKhiNA",
+        "card_ePnbEq",
+        "card_EHm7qY",
+        "card_PAfWdi",
+        "card_xfAQzT",
+        "card_dNCXqg",
+        "card_HCUr8P",
+        "card_qJKKeD",
+        "card_eLgriw",
+        "card_Hbg8DQ",
+        "card_Uxezqy",
+        "card_Ynj38Y",
+        "card_XDhChr",
+        "card_8x4wjL",
+        "card_JdmUWz",
+        "tab_rzMrXp",
+        "tab_aYXPkH",
+        "tab_WVYpjc",
+        "tab_cbqtrD",
+        "tab_LbLB8q",
+        "tab_T77Tia"
+      ],
+      "disabled": true,
+      "name": "Recipe Gallery Tabs",
+      "settings": {
+        "heading": "Discover Delicious Recipes",
+        "all_icon": "shopify://shop_images/Vector_1.webp",
+        "bg_color": "#ffffff",
+        "text_color": "#000000",
+        "active_color": "#d67d5d",
+        "padding_top": 44,
+        "padding_bottom": 0,
+        "mobile_padding_top": 10,
+        "mobile_padding_bottom": 10
+      }
+    },
+    "where_buy_Rp78fg": {
+      "type": "where-buy",
+      "blocks": {
+        "store_9jkP3m": {
+          "type": "store",
+          "settings": {
+            "logo": "shopify://shop_images/Group_461.png",
+            "href": "#"
+          }
+        },
+        "store_imDebQ": {
+          "type": "store",
+          "settings": {
+            "logo": "shopify://shop_images/Group_466.png",
+            "href": "#"
+          }
+        },
+        "store_Y4eN7J": {
+          "type": "store",
+          "settings": {
+            "logo": "shopify://shop_images/Group_464.png",
+            "href": ""
+          }
+        },
+        "store_QkCQKf": {
+          "type": "store",
+          "settings": {
+            "logo": "shopify://shop_images/Group_463.png",
+            "href": ""
+          }
+        },
+        "store_VgTUKF": {
+          "type": "store",
+          "settings": {
+            "logo": "shopify://shop_images/Group_467.png",
+            "href": ""
+          }
+        },
+        "store_QGYbWH": {
+          "type": "store",
+          "settings": {
+            "logo": "shopify://shop_images/Group_471.png",
+            "href": ""
+          }
+        },
+        "store_qf9Rnb": {
+          "type": "store",
+          "settings": {
+            "logo": "shopify://shop_images/Group_469.png",
+            "href": ""
+          }
+        },
+        "store_tMbFqx": {
+          "type": "store",
+          "settings": {
+            "logo": "shopify://shop_images/Group_465.png",
+            "href": ""
+          }
+        }
+      },
+      "block_order": [
+        "store_9jkP3m",
+        "store_imDebQ",
+        "store_Y4eN7J",
+        "store_QkCQKf",
+        "store_VgTUKF",
+        "store_QGYbWH",
+        "store_qf9Rnb",
+        "store_tMbFqx"
+      ],
+      "disabled": true,
+      "name": "Buy Where Section",
+      "settings": {
+        "title": "Where to",
+        "delivery": "CLICK FOR INSTANT DELIVERY",
+        "title-buy": "Buy",
+        "padding_top": 60,
+        "padding_bottom": 220,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 20,
+        "color_background": "#f2ede0",
+        "color_text": "#000000",
+        "check": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recipes_page_tab_gCkrJm",
+    "whareto_buy_LnUxcj",
+    "image_with_text_2_E6YPwp",
+    "recipes_6xEBgQ",
+    "my_recipeis_U7dMLm",
+    "where_buy_Rp78fg"
+  ]
+}

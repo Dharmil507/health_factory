@@ -1,0 +1,302 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.color_background }};
+  color: {{ section.settings.color_text }};
+  position: relative;
+  overflow: hidden;
+  {% if section.settings.check != false %}
+      margin-top:80px;
+      border-top-left-radius: 100px;
+      border-top-right-radius: 100px;
+  {% endif %}
+}
+
+/* ---------- NEW RENAMED CLASSES ---------- */
+
+.buy-where-container {
+  margin: 0 auto;
+  max-width:920px
+}
+
+.buy-where-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  justify-items: center;
+}
+
+.buy-where-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  /* width: 114px; */
+  height: 114px;
+  overflow: hidden;
+  /* background: #FFF; */
+  position: relative;
+  border-radius: 10px;
+  width: 100%;
+}
+a.buy-where-card img {
+    width: 160px;
+    height: auto;
+    z-index:10;
+}
+
+
+.buy-where-card::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  background-image: url(https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Group_473.webp?v=1763122747);
+  background-size: cover;
+  background-repeat: no-repeat;
+  top: 0;
+  z-index: 2;
+}
+
+/* Hover effect */
+.buy-where-order {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #F99E3D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  font-family: 'quicksandbold';
+  transform: translateY(100%);
+  transition: 0.3s ease;
+  z-index: 13;
+}
+.line {
+    border: 1px solid #682A2F;
+    max-width: 1px;
+    height: 60px;
+    margin: 0 auto;
+}
+.instant-delivery {
+    margin: 20px 0px 0px;
+}
+
+.buy-where-card:hover .buy-where-order {
+  transform: translateY(0%);
+}
+.top-content { display: flex;gap:4px; }
+.top-content img { width: 80px;  height: 80px;}
+.top-content {  display: flex; max-width: 454px;   margin: 0 auto;}
+
+.delivery {
+    font-family: Obviously;
+    font-weight: 470;
+    font-style: Narrow Bold;
+    font-size: 20px;
+    leading-trim: NONE;
+    line-height: 130%;
+    letter-spacing: 0%;
+    text-align: center;
+    text-transform: uppercase;
+    color:#682A2F;
+    font-family: 'obviouslynarrow_bold';
+    margin: 20px 0px 40px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .buy-where-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+        padding: 0px 16px;
+  }
+  .buy-where-card {
+    width: 100%;
+  } 
+  #shopify-section-{{ section.id }} {
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    padding-top: {{ section.settings.mobile_padding_top }}px;
+    padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    background-color: #F99E3D;
+}
+.buy-where-container{padding:unset;}
+a.buy-where-card img {max-width: 110px;}
+
+.top-content {
+    display: flex;
+    max-width: 454px;
+    margin: 0 auto;
+    justify-content: center;
+        align-items: center;
+    align-content: center;
+
+  font-family: 'obviouslynarrow_bold';
+font-weight: 470;
+font-style: Narrow Bold;
+font-size: 38px;
+line-height: 120%;
+letter-spacing: 0%;
+text-align: center;
+text-transform: uppercase;
+
+}
+.delivery{
+      margin: 12px 0px 28px;
+}
+
+.line{
+      height: 32px;
+}
+.top-content img {
+    width: 38px;
+    height: 38px;
+}
+.buy-where-card { height: 66px;:66px;}
+
+}
+{% endstyle %}
+
+
+
+
+
+
+<div class="buy-where-container">
+  <div class="top-content">
+  <h2 class="buy-where-title where-to">{{ section.settings.title }}</h2>
+    <img src="https://cdn.shopify.com/s/files/1/0555/4300/5393/files/Group_472.webp?v=1763121364">
+  <h2 class="buy-where-title buy">{{ section.settings.title-buy }}</h2>
+</div>
+<div class="instant-delivery">
+    <div class=" line"></div>
+    <div class="delivery">{{ section.settings.delivery }}</div>
+
+</div>
+  <div class="buy-where-grid">
+    {% for block in section.blocks %}
+      <a class="buy-where-card" href="{{ block.settings.href }}">
+        {% if block.settings.logo != blank %}
+          <img src="{{ block.settings.logo | img_url: 'master' }}" class="buy-where-logo" alt="store logo">
+        {% endif %}
+        <div class="buy-where-order">Order Now {% render 'right-arrow' %}</div>
+      </a>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Buy Where Section",
+  "class": "buy-where-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Where to"
+    },
+    {
+      "type": "text",
+      "id": "delivery",
+      "label": "Instant delivery",
+      "default": "CLICK FOR INSTANT DELIVERY"
+    },
+    {
+      "type": "text",
+      "id": "title-buy",
+      "label": "Buy",
+      "default": "Buy"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 320,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 320,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Padding Top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Padding Bottom",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background Color",
+      "default": "#F7F3EE"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "check",
+      "label": "Rounded Corners",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Store Logo"
+        },
+        {
+          "type": "url",
+          "id": "href",
+          "label": "Store URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Buy Where Section"
+    }
+  ]
+}
+{% endschema %}

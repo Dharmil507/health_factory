@@ -1,0 +1,520 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    {% if section.settings.check != false %}
+        margin-top:-90px;
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+}
+.video-two-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.video-right-block-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.paly-pause-wrap {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    background: #FFFFFF4D;
+    border: 1px solid #FFFFFF33;
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+}
+
+.buttonplay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+img.shark_tank-emoji {
+    position: absolute;
+    bottom: 10%;
+    right: -8%;
+}
+
+.left-video-text {
+    margin-left: 120px;
+}
+.watch-tab svg.play-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.left-video-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.left_video_content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 150%;
+    letter-spacing: 0;
+    font-family: 'quicksandsemibold';
+}
+
+.left_video_content strong {
+    font-size: 22px;
+    font-family: 'quicksandbold';
+}
+.watch-tab {
+    display: flex;
+    font-weight: 470;
+    font-size: 18px;
+    line-height: 120%;
+    cursor: pointer;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    padding: 17px 36px 21px 26px;
+    background: #FFFFFF;
+    border-radius: 50px;
+}
+.watch-tab svg.play-icon path {
+   fill: currentColor;
+    stroke: currentColor;
+}
+.watch-tab:hover {
+    background: #5b3222;
+    color: #FFF;
+}
+
+.watch-tab {
+    transition: 0.5s;
+}
+.fixed-pop-up {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    z-index: 11;
+    opacity:0;
+    pointer-events:none;
+}
+.poup-flex-block {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0000004d;
+}
+.pop-center-realtive {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #FFF;
+    width: 80%;
+    height: 80%;
+    border-radius: 16px;
+    overflow: hidden;
+}
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+}
+.shark_tank_banner h2 {
+    margin-right: -140px;
+}
+.fixed-pop-up.active {
+    opacity: 1;
+    pointer-events: all;
+    background: #000000b8;
+}
+video.pop-up-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+iframe.pop-up-yt {
+    width: 100%;
+    height: 100%;
+}
+
+.yt-wrap {
+    width: 100%;
+    height: 100%;
+}
+@media only screen and (max-width: 1660px) {
+.shark_tank_banner .little-wrap h2 {
+    margin-right: -20%;
+}
+
+.video-right-block-wrap {
+    height: 600px;
+}
+
+img.shark_tank-banner {
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.left-video-text {
+    margin-left: 70px;
+    width: 95%;
+}
+}
+@media only screen and (max-width: 991px) {
+.shark_tank_banner .little-wrap h2 {
+        margin-right: 0%;
+    }
+.video-two-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.left-video-text {
+    margin: 0;
+    width: 100%;
+}
+
+.video-right-block-wrap {
+    height: auto;
+}
+
+img.shark_tank-emoji {
+    right: 8%;
+    bottom: -8%;
+    width: 80px;
+}
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+    .left_video_content{
+        margin-top: 20px;
+        font-size:18px;
+        strong{
+            font-size:20px;
+        }
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            margin-top:-20px;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+        {% endif %}
+    }  
+}
+@media only screen and (max-width: 767px) {
+    .left_video_content {
+    font-size: 16px;
+    gap: 10px;
+}
+.paly-pause-wrap {
+    width: 40px;
+    height: 40px;
+}
+.left_video_content strong {
+    font-size: 18px;
+}
+
+img.shark_tank-emoji {
+    bottom: -21%;
+}
+
+img.shark_tank-banner {
+    border-radius: 12px;
+}
+
+.video-right-block-wrap {
+    height: 260px;
+}
+
+.watch-tab {
+    padding: 12px 30px 16px 30px;
+    font-size: 16px;
+    gap: 6px;
+    height: 48px;
+    margin-top: 24px;
+}
+.watch-tab svg.play-icon {
+    margin-top: 4px;
+    margin-left: -5px;
+}
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div class="little-wrap">
+            {% if section.settings.text1 != blank %}
+                <div fade-in-anim class="small-heading">{{ section.settings.text1 }}</div>
+            {% endif %}
+            {% if section.settings.title != blank or section.settings.title1 != blank %}
+                <h2>
+                    <span class="first-text">{{ section.settings.title }}</span>
+                    <span class="second-text">{{ section.settings.title1 }}</span>
+                </h2>
+            {% endif %}
+        </div>
+        <div fade-in-anim class="video-two-grid">     
+            <div class="video-right-block-wrap">
+                {% if section.settings.image2 != blank %}
+                    <img class="shark_tank-banner" src="{{ section.settings.image2 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image2.alt }}">
+                {% endif %}
+                <div class="paly-pause-wrap popupbutton">
+                    <div class="buttonplay">{% render 'play_icon' %}</div>
+                </div>
+                {% if section.settings.image != blank %}
+                    <img scale-down-scrub class="shark_tank-emoji" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+            </div>
+            <div class="left-video-text">
+                <div fade-in-anim class="left_video_content">{{ section.settings.text }}</div>
+                <div fade-in-anim class="watch-tab popupbutton">{% render 'play_icon' %} {{ section.settings.label }}</div>
+            </div>
+        </div> 
+    </div>
+</div>
+<div class="fixed-pop-up">
+  <div class="poup-flex-block">
+    <div class="pop-center-realtive">
+
+      {% if section.settings.url contains "youtu" %}
+        {% assign yt_url = section.settings.url %}
+        {% assign yt_id = '' %}
+
+        {%- comment -%}
+        Supported formats:
+        - https://youtu.be/ID
+        - https://www.youtube.com/watch?v=ID
+        - https://www.youtube.com/embed/ID
+        - Any format with extra parameters
+        {%- endcomment -%}
+
+        {% if yt_url contains "youtu.be" %}
+          {% assign yt_id = yt_url | split: "/" | last | split: "?" | first %}
+        {% elsif yt_url contains "watch?v=" %}
+          {% assign yt_id = yt_url | split: "watch?v=" | last | split: "&" | first %}
+        {% elsif yt_url contains "/embed/" %}
+          {% assign yt_id = yt_url | split: "/embed/" | last | split: "?" | first %}
+        {% endif %}
+
+        {% if yt_id != blank %}
+          <div class="yt-wrap">
+            <iframe
+              class="pop-up-yt"
+              src="https://www.youtube.com/embed/{{ yt_id }}?rel=0&playsinline=1"
+              frameborder="0"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        {% endif %}
+      {% endif %}
+
+      <div class="close-popup">
+        {% render 'close_icon' %}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+$(document).ready(function () {
+$(function() {
+  $('.popupbutton').on('click', function () {
+    $('.fixed-pop-up').addClass('active');
+    const vid = $('.pop-up-video')[0];
+    if (vid) {
+      vid.currentTime = 0;
+      vid.play();
+    }
+    const yt = $('.pop-up-yt');
+    if (yt.length) {
+      yt[0].contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+    }
+  });
+  $('.close-popup').on('click', function () {
+    $('.fixed-pop-up').removeClass('active');
+    const vid = $('.pop-up-video')[0];
+    if (vid) {
+      vid.pause();
+    }
+    const yt = $('.pop-up-yt');
+    if (yt.length) {
+      yt[0].contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+    }
+  });
+});
+});
+</script>
+
+{% schema %}
+{
+    "name": "Shark Tank Banner",
+    "class": "index-section shark_tank_banner",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading Span 1"
+        },
+        {
+            "type": "text",
+            "id": "title1",
+            "label": "Heading Span 2"
+        },
+        {
+            "type": "text",
+            "id": "text1",
+            "label": "Tag Line"
+        },
+        {
+            "type": "image_picker",
+            "id": "image2",
+            "label": "Video Thumbnail Image"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Logo Image"
+        },
+        {
+            "type": "richtext",
+            "id": "text",
+            "label": "Video text"
+        },
+        {
+            "type": "url",
+            "id": "url",
+            "label": "Video Url"
+        },
+        {
+            "type": "text",
+            "id": "label",
+            "label": "Button label"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "presets": [
+        {
+            "name": "Shark Tank Banner"
+        }
+    ]
+}
+{% endschema %}

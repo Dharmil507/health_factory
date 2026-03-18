@@ -1,0 +1,415 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+    .collection-grid-wrap{
+        background-color: {{ section.settings.color_background }};
+        {% if section.settings.check != false %}
+                border-top-left-radius: 100px;
+                border-top-right-radius: 100px;
+        {% endif %}
+    }
+}
+.ct-tab-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 24px;
+}
+.collection-grid-wrap {
+    padding: 100px 80px 150px;
+}
+.collection-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+.ct-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    min-height: 277px;
+    cursor:pointer;
+}
+h1.collection-heading {
+    font-size: 80px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 80px;
+}
+.ct_name {
+    font-weight: 470;
+    font-size: 32px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+    color: #682A2F;
+    border: 1px solid transparent;
+    transition:0.3s;
+
+}
+img.ct_image {border-top-left-radius: 50px;border-top-right-radius: 50px;}
+.ct-tab-content {
+    margin-top: 80px;
+}
+.ct-tab-panel {
+    display: none;
+}
+.ct-tab-panel.active {
+    display: block;
+}
+.ct-block.active .ct_name {
+    background: #FFD57B;
+    padding: 0px 2px 2px;
+    border-color: #FFF;
+    transform: translate(0%, -60%) rotate(-10deg);
+}
+@media only screen and (max-width: 1660px) {
+h1.collection-heading{
+        font-size: 64px;
+}
+    .ct-tab-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 1400px) {
+    .ct_name {
+        font-size: 24px;
+    }
+    .ct-tab-content {
+        margin-top: 64px;
+    }
+    h1.collection-heading{
+            font-size: 56px;
+    }
+    .ct-block{
+        min-height: 237px;
+    }
+}
+@media only screen and (max-width: 991px) {
+
+    .ct-tab-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ct_name {
+        font-size: 20px;
+    }
+    .ct-block {
+        min-height: 210px;
+    }
+    .ct-tab-content {
+        margin-top: 40px;
+    }
+    .collection-grid-wrap {
+        padding: 100px 50px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+         .collection-grid-wrap{
+        {% if section.settings.check != false %}
+                border-top-left-radius: 25px;
+                border-top-right-radius: 25px;
+        {% endif %}
+    }
+    }
+    .ct-tab-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .collection-grid-wrap {
+        padding: 100px 50px;
+    }
+    .collection-tab {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        overflow: auto;
+    }
+    .ct-block {
+        flex: none;
+        max-width: 90px;
+        gap: 4px;
+        min-height: 130px;
+    }
+    .ct_name {
+        font-size: 14px;
+    }
+}
+@media only screen and (max-width: 725px) {
+.collection-tab {
+    justify-content: flex-start;
+}
+
+.collection-tab::-webkit-scrollbar {
+    display: none;
+}
+
+h1.collection-heading {
+    margin-bottom: 40px;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+}
+@media only screen and (max-width: 600px) {
+.collection-grid-wrap {
+    padding: 50px 16px;
+}
+.ct-tab-grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+}
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <h1 class="collection-heading">{{ section.settings.title }}</h1>
+    <div class="collection-grid-wrap">
+        <div class="collection-tab">
+        {% for block in section.blocks %}
+            <div data-id="ct-{{ forloop.index }}" class="ct-block">
+                {% if block.settings.collection_image != blank %}
+                    <img class="ct_image" src="{{ block.settings.collection_image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.collection_image.alt }}">
+                {% endif %}
+                <div class="ct_name">{{ block.settings.collection_name }}</div>
+            </div>
+        {% endfor %}
+        </div>
+        <div class="ct-tab-content">
+            {% for block in section.blocks %}
+                <div data-id="ct-{{ forloop.index }}" class="ct-tab-panel">
+                    <div class="ct-tab-grid">
+                        {% for product in collections[block.settings.collection].products %}
+                            {% render 'new-product-card', product: product %}
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<script>
+function initDatepicker($el) {
+    const t = new Date();
+    t.setDate(t.getDate() + 1);
+
+    $el.datepicker({
+        dateFormat: 'dd/mm/yy',
+        minDate: 1,
+        beforeShowDay: d => [d.getDay() !== 0, '']
+    });
+
+    $el.val(t.toLocaleDateString('en-GB'));
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const tabs = document.querySelectorAll(".ct-block");
+    const panels = document.querySelectorAll(".ct-tab-panel");
+
+    // Reset all
+    tabs.forEach(t => t.classList.remove("active"));
+    panels.forEach(p => p.classList.remove("active"));
+
+    const params = new URLSearchParams(window.location.search);
+    const original = params.get("original");
+    let activated = false;
+
+    // URL-based activation
+    if (original) {
+        tabs.forEach(tab => {
+            const name = tab.querySelector(".ct_name")?.innerText?.trim().toLowerCase();
+            if (name === original.toLowerCase()) {
+                const id = tab.getAttribute("data-id");
+                tab.classList.add("active");
+                document.querySelector(`.ct-tab-panel[data-id="${id}"]`)?.classList.add("active");
+                activated = true;
+            }
+        });
+    }
+
+    // Default first tab
+    if (!activated && tabs.length > 0) {
+        tabs[0].classList.add("active");
+        panels[0].classList.add("active");
+    }
+
+    // --- TAB CLICK HANDLER ---
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            const id = tab.getAttribute("data-id");
+
+            tabs.forEach(t => t.classList.remove("active"));
+            panels.forEach(p => p.classList.remove("active"));
+
+            tab.classList.add("active");
+
+            const panel = document.querySelector(`.ct-tab-panel[data-id="${id}"]`);
+            panel.classList.add("active");
+
+            // ⭐ Initialize datepickers in this tab only
+            $(panel).find('input[class*="datepicker"]').each(function () {
+                if (!$(this).hasClass("hasDatepicker")) {
+                    initDatepicker($(this));
+                }
+            });
+        });
+    });
+
+    // --- INITIAL PAGE LOAD DATEPICKER ---
+    setTimeout(() => {
+        const activePanel = document.querySelector(".ct-tab-panel.active");
+        if (activePanel) {
+            $(activePanel).find('input[class*="datepicker"]').each(function () {
+                if (!$(this).hasClass("hasDatepicker")) {
+                    initDatepicker($(this));
+                }
+            });
+        }
+    }, 50);
+
+});
+</script>
+
+
+
+{% schema %}
+{
+    "name": "Collection Grid Tab",
+    "class": "index-section collection_grid_tab",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Element Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "collection_image",
+                    "label": "Collection Image"
+                },
+                {
+                    "type": "text",
+                    "id": "collection_name",
+                    "label": "Collection Name"
+                },
+                {
+                    "type": "collection",
+                    "id": "collection",
+                    "label": "Collection"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Collection Grid Tab"
+        }
+    ]
+}
+{% endschema %}

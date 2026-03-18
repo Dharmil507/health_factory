@@ -1,0 +1,453 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+}
+.join-relative-block,
+.join-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width:100%;
+}
+.circle-behind {
+    width: 650px;
+    height: 650px;
+    border-radius: 100%;
+    background: #B3E6FF;
+}
+.top-right-image {
+    position: absolute;
+    top: -10%;
+    right: 15%;
+    z-index:1;
+}
+.bottom-left-image {
+    position: absolute;   
+    left: 16%;
+    bottom: -14%;
+}
+.tagline-image {
+    position: absolute;
+    bottom: -6%;
+    left: 40%;
+}
+.join-text {
+    font-weight: 470;
+    font-size: 24px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+    border: 2px solid #FFF;
+    border-radius: 2px;
+    padding: 0px 10px 2px 10px;
+}
+.join-vrap.is-top-right{
+    position: absolute;
+    top: 12%;
+    left: 22%;
+    z-index:1;
+    max-width: 457px;
+    rotate: -7deg;
+}
+.join-vrap.is-bottom-left{
+    position: absolute;
+    top: auto;
+    z-index:1;
+    rotate: 14deg;
+    bottom: 4%;
+    right: 30%;
+    max-width: 277px;
+}
+.join-text.is-2 {
+    background: #F2757E;
+}
+.join-text.is-1 {
+    background: #FFD57B;
+}
+h2.h2text {
+    font-size: 128px !important;    
+    line-height: 1;
+}
+.heading-wrape-grid {
+    position: absolute;
+    top: auto;
+    bottom: auto;
+    display: grid;
+}
+.heading-wrap {
+    grid-area: 1 / 1 / 2 / 2;
+    clip-path: inset(100% 0% 0% 0%);
+}
+h2.h2text {
+    color: inherit !important;
+    -webkit-text-stroke: 0.5px #682A2F;
+}
+.heading-wrap.is-1 {clip-path: inset(0% 0% 0% 0%) !important;color: transparent;}
+.heading-wrap.is-2 {
+    color: #F99E3D;
+}
+.heading-wrap.is-3 {
+    color: #F2757E;
+}
+.heading-wrap.is-4 {
+    color: #B3E6FF;
+}
+.heading-wrap.is-5 {
+    color: #682A2F;
+}
+.join-text,
+.top-right-image,
+.circle-behind,
+.bottom-left-image,
+.tagline-image
+{
+    scale:1;
+}
+a.coverup {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+@media only screen and (max-width: 1660px) {
+
+h2.h2text {
+    font-size: 120px !important;
+}
+.bottom-left-image, .top-right-image {
+    width: 200px;
+    height: 200px;
+}
+  .top-right-image {  
+        top: -12%;
+        right: 18%;
+    }
+    .bottom-left-image{
+        left: 20%;
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+    .join-vrap.is-top-right{    
+        top: 10%;
+        left: 15%;
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+
+        {% endif %}
+    }  
+    .top-right-image {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    right: -17%;
+    margin-bottom: -10px;
+}
+
+.join-vrap.is-top-right {max-width: 220px;top: 17%;}
+
+.join-text {
+    font-size: 14px;
+    padding: 3px 8px 4px;
+}
+
+.circle-behind {
+    width: 310px;
+    height: 310px;
+}
+
+h2.h2text {
+    font-size: 54px !important;
+}
+
+.bottom-left-image {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    left: -19%;
+    margin-top: 0px;
+}
+.join-vrap.is-bottom-left {
+    max-width: 174px;
+    rotate: 6deg;
+    bottom: 18%;
+    right: 23%;
+}
+
+.tagline-image {
+    width: 65px;
+    bottom: 22%;
+    left: 35%;
+}
+}
+@media only screen and (max-width: 767px) {
+    .join-vrap.is-top-right {
+        left: 2%;
+        rotate: -10deg;
+    }
+    .top-right-image {
+        right: -30%;
+    }
+    .bottom-left-image {
+        left: -30%;
+        margin-top: 20px;
+    }
+    h2.h2text {
+        font-size: 54px !important;
+    }
+    .tagline-image {
+        left: 22%;
+    }
+    .join-vrap.is-bottom-left {
+        right: 9%;
+    }
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="join-block">
+        <div class="join-relative-block">
+            <div class="join-vrap is-top-right"><div class="join-text is-1">{{ section.settings.join1 }}</div></div>
+            {% if section.settings.image != blank %}
+                <div class="top-right-image">
+                    <img class="follow-image" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                </div>
+            {% endif %}
+            <div class="circle-behind"></div>
+            {% if section.settings.image2 != blank %}
+                <div class="tagline-image">
+                    <img class="follow-image" src="{{ section.settings.image2 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image2.alt }}">
+                </div>
+            {% endif %}
+            <div class="heading-wrape-grid">
+                <div class="heading-wrap is-1">
+                    <h2 class="h2text text1">{{ section.settings.text1 }}</h2>
+                    <h2 class="h2text text2">{{ section.settings.text2 }}</h2>
+                </div>
+                <div class="heading-wrap is-2">
+                    <h2 class="h2text text1">{{ section.settings.text1 }}</h2>
+                    <h2 class="h2text text2">{{ section.settings.text2 }}</h2>
+                </div>
+                <div class="heading-wrap is-3">
+                    <h2 class="h2text text1">{{ section.settings.text1 }}</h2>
+                    <h2 class="h2text text2">{{ section.settings.text2 }}</h2>
+                </div>
+                  <div class="heading-wrap is-4">
+                    <h2 class="h2text text1">{{ section.settings.text1 }}</h2>
+                    <h2 class="h2text text2">{{ section.settings.text2 }}</h2>
+                </div>
+                 <div class="heading-wrap is-5">
+                    <h2 class="h2text text1">{{ section.settings.text1 }}</h2>
+                    <h2 class="h2text text2">{{ section.settings.text2 }}</h2>
+                </div>
+                {% if section.settings.href != blank %}
+                <a class="coverup" href="{{ section.settings.href }}"></a>
+                {% endif %}
+            </div>
+            <div class="join-vrap is-bottom-left"><div class="join-text is-2">{{ section.settings.join2 }}</div></div>
+            {% if section.settings.image1 != blank %}
+                <div class="bottom-left-image">
+                    <img class="follow-image" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  gsap.registerPlugin(ScrollTrigger);
+  const parent = document.querySelector(".join-relative-block");
+  const blocks = gsap.utils.toArray(".heading-wrap");
+  const scaleEls = gsap.utils.toArray([
+    ".join-text",
+    ".top-right-image",
+    ".circle-behind",
+    ".bottom-left-image",
+    ".tagline-image"
+  ]);
+  gsap.set(scaleEls, { scale: 0, transformOrigin: "50% 50%" });
+  gsap.set(blocks, { clipPath: "inset(100% 0% 0% 0%)" }); // hidden from right
+  const tl = gsap.timeline({
+    paused: true,
+    defaults: { ease: "power2.out" }
+  });
+  tl.to(scaleEls, { scale: 1, duration: 0.6 }, 0);
+  tl.to(
+    blocks,
+    {
+      clipPath: "inset(0% 0% 0% 0%)",
+      duration: 0.5,
+      stagger: 0.1,
+      ease: "power2.out"
+    },
+    0 
+  );
+
+    if ($(window).width() < 769) {
+            ScrollTrigger.create({ trigger: ".join-relative-block",
+                start: "top top",
+                end: "bottom bottom",
+                onEnter: () => tl.play()
+            });
+    }
+    else{
+        parent.addEventListener("mouseenter", () => {
+            tl.play(0);
+        });
+        parent.addEventListener("mouseleave", () => {
+            tl.reverse();
+        });
+    }
+}); 
+</script>
+
+{% schema %}
+{
+    "name": "Join Club Banner",
+    "class": "index-section join_club",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "text1",
+            "label": "Text 1"
+        },
+        {
+            "type": "text",
+            "id": "text2",
+            "label": "Text 2"
+        }, 
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Top right Image"
+        },
+        {
+            "type": "text",
+            "id": "join1",
+            "label": "Block Text 1"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Bottom Left Image"
+        },
+        {
+            "type": "text",
+            "id": "join2",
+            "label": "Block Text 2"
+        },
+        {
+            "type": "image_picker",
+            "id": "image2",
+            "label": "Center Circle Image"
+        },
+        {
+            "type": "url",
+            "id": "href",
+            "label": "Link"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+    ],
+    "presets": [
+        {
+            "name": "Join Club Banner"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,233 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "article",
+      "blocks": {
+        "50469c40-b191-4cca-ac7c-6a6cd0c7b8b4": {
+          "type": "categories",
+          "disabled": true,
+          "settings": {
+            "title": "Categories",
+            "list_blog": ""
+          }
+        },
+        "bb3e6ad7-c917-47d9-9bce-5edf5ff286f6": {
+          "type": "recent_post",
+          "disabled": true,
+          "settings": {
+            "title": "Recent Post",
+            "sidebar_recent_blog_name": "mix-and-match",
+            "sidebar_recent_blog_count": "3",
+            "blog_show_tags": true,
+            "blog_show_author": false,
+            "blog_show_date": false,
+            "show_excerpt": false,
+            "truncate_excerpt": false,
+            "truncate": "15",
+            "truncate_last_symbols": "..."
+          }
+        },
+        "36be080e-5b28-4b62-b5a9-478c96b656e7": {
+          "type": "tags",
+          "disabled": true,
+          "settings": {
+            "title": "Tags"
+          }
+        },
+        "dcb13e8f-be87-42ed-b4b9-65da316b09a1": {
+          "type": "instagram",
+          "settings": {
+            "title": "Instagram",
+            "images_count": 6
+          }
+        },
+        "video_HdymeQ": {
+          "type": "video",
+          "settings": {
+            "video": ""
+          }
+        }
+      },
+      "block_order": [
+        "50469c40-b191-4cca-ac7c-6a6cd0c7b8b4",
+        "bb3e6ad7-c917-47d9-9bce-5edf5ff286f6",
+        "36be080e-5b28-4b62-b5a9-478c96b656e7",
+        "dcb13e8f-be87-42ed-b4b9-65da316b09a1",
+        "video_HdymeQ"
+      ],
+      "custom_css": [
+        "@media (max-width: 767px) {[role=\"article\"] {padding: 0 15px; }}"
+      ],
+      "settings": {
+        "container": "w-full",
+        "sidebar_show": false,
+        "sidebar_position": "right_column",
+        "show_product_card": true,
+        "pc_title": "MAKE YOURS",
+        "pc_image": "shopify://shop_images/Rectangle_14.png",
+        "pc_product_title": "ZERO MAIDA MULTIGRAIN LOW GI BREAD",
+        "pc_description": "Baked with clean, real ingredients. No tricks.",
+        "pc_button_text": "VIew Detail",
+        "pc_price": "RS. 75.00",
+        "pc_url": "shopify://products/multi-protein-bread-zero-maida-simply-whole-wheat",
+        "design": "layout2",
+        "blog_show_breadcrumb": false,
+        "blog_show_author": false,
+        "blog_show_date": false,
+        "blog_show_tags": false,
+        "blog_show_social": false,
+        "blog_show_comment": false,
+        "related_title": "More Recipes",
+        "show_related_articles": false,
+        "article_align_content": "text-left",
+        "article_show_tags": true,
+        "article_show_date": false,
+        "article_show_excerpt": false,
+        "article_show_button": false
+      }
+    },
+    "related_explore_PfTVy7": {
+      "type": "related-explore",
+      "blocks": {
+        "card_936iAt": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_1_65c9213a-282f-4783-86f5-e669b7cadb53.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "Prep Time: 20 min",
+            "card_link": ""
+          }
+        },
+        "card_caRqhU": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_1_65c9213a-282f-4783-86f5-e669b7cadb53.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "Prep Time: 20 min",
+            "card_link": ""
+          }
+        },
+        "card_EdheQd": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_183c118a-e793-4b30-87da-57f1ce41c300.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "Prep Time: 20 min",
+            "card_link": ""
+          }
+        },
+        "card_C8c6Jt": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_2.png",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "Prep Time: 20 min",
+            "card_link": ""
+          }
+        },
+        "card_j4XxVD": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_183c118a-e793-4b30-87da-57f1ce41c300.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "Prep Time: 20 min",
+            "card_link": ""
+          }
+        },
+        "card_WTGpiK": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_2.png",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "",
+            "card_link": ""
+          }
+        },
+        "card_ymDwFQ": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_183c118a-e793-4b30-87da-57f1ce41c300.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "",
+            "card_link": ""
+          }
+        },
+        "card_dqECBj": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_2.png",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "",
+            "card_link": ""
+          }
+        },
+        "card_99dQ6K": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_183c118a-e793-4b30-87da-57f1ce41c300.webp",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "Prep Time: 20 min",
+            "card_link": ""
+          }
+        },
+        "card_crEtYE": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_2.png",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "Prep Time: 20 min",
+            "card_link": ""
+          }
+        },
+        "card_hb9CLA": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/Rectangle_30_2.png",
+            "card_title": "Spicy Chickpea Toast with Zero Maida Protein Bread",
+            "card_text": "Prep Time: 20 min",
+            "card_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_936iAt",
+        "card_caRqhU",
+        "card_EdheQd",
+        "card_C8c6Jt",
+        "card_j4XxVD",
+        "card_WTGpiK",
+        "card_ymDwFQ",
+        "card_dqECBj",
+        "card_99dQ6K",
+        "card_crEtYE",
+        "card_hb9CLA"
+      ],
+      "disabled": true,
+      "name": "More Like This",
+      "settings": {
+        "main_title": "More Like This",
+        "sub_title": "",
+        "pagination_text": "Explore All",
+        "padding_top": 88,
+        "padding_bottom": 86,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 28,
+        "color_background": "",
+        "color_text": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related_explore_PfTVy7"
+  ]
+}

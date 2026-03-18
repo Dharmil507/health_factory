@@ -1,0 +1,379 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+{% if section.settings.check != false %}
+    margin-top: -30px;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+{% endif %}
+}
+.shop-swiper {
+    perspective: 1200px;
+    overflow:hidden;
+}
+.shop-swiper-wrapper {
+    display: flex;
+    transform-style: preserve-3d;
+}
+.shop-swiper-slide {
+    flex: none;
+}
+.shop-swiper:after,
+.shop-swiper:before {
+    content: '';
+    position: absolute;
+    /* background-image: url(https://cdn.shopify.com/s/files/1/0678/2707/3162/files/Subtract_top.png?v=1762497519);
+    background-size: cover; */
+    height: 40px;
+    top: -8%;
+    z-index: 1;
+    width: 120%;
+    height: 120px;
+    background: #f99e3e;
+    border-radius: 0% 0% 100% 100%;
+    left: -13%;
+
+
+}
+.shop-swiper:after{
+    transform:rotate(180deg);
+    border-radius: 0% 0% 100% 100%;
+    top: auto;
+    bottom: -8%;
+}
+img.collection_image {
+    width: 100%;
+    height: 100%;
+}
+.shop-center-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.shop-slide {display: flex;flex-direction: column;align-items: center;justify-content: center;position: relative;}
+.collection_name {
+    font-weight: 470;
+    font-size: 96px;
+    line-height: 120%;
+    letter-spacing: 0;
+    color: #FFFFFFCC;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+    position: absolute;
+    transition: 0.3s;
+    opacity: 0;
+    background: #0000003d;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.shop-swiper-slide.swiper-slide-active .collection_name {
+    opacity: 1;
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        {% if section.settings.check != false %}
+            margin-top: -20px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        {% endif %}
+    }
+    .collection_name {
+        font-size: 40px;
+    }
+    .shop-swiper:after, .shop-swiper:before{
+        height: 80px;
+    }
+    .shop-swiper:before{
+        top: -30px;
+    }
+}
+@media only screen and (max-width: 600px) {
+    .shop-swiper:after, .shop-swiper:before{
+        height: 60px;
+    }
+.shop-swiper:before{
+        top: -40px;
+}
+.shop-swiper:after{
+        bottom: -40px;
+}
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="common-container">
+        <div fade-in-anim class="featured-grid-block">
+            <div fade-in-anim class="common-title-center">
+                    {% if section.settings.h2image %}
+                        <h2 class="image-heading">
+                            {% if section.settings.title2 != blank %}
+                                <span>{{ section.settings.title2 }}</span>
+                            {% endif %}
+                            {% if section.settings.h2image != blank %}
+                                <img class="gifimg" src="{{ section.settings.h2image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.h2image.alt }}">
+                            {% endif %}
+                            {% if section.settings.title3 != blank %}
+                                <span>{{ section.settings.title3 }}</span>
+                            {% endif %}
+                        </h2>
+                    {% endif %}
+                    {% if section.settings.title4 != blank %}
+                        <h2>{{ section.settings.title4 }}</h2>
+                    {% endif %}
+                {% if section.settings.text != blank %}
+                    <div class="along-text">{{ section.settings.text }}</div>
+                {% endif %}
+                {% if section.settings.text1 != blank %}
+                    <div class="tagline-text">{{ section.settings.text1 }}</div>
+                {% endif %}
+            </div>
+            <div fade-in-anim class="shop-swiper shop-{{ section.id }}">
+                <div class="shop-swiper-wrapper">
+                    {% for block in section.blocks %}
+                        {% if block.settings.collection_image != blank or block.settings.href != blank %}
+                            <div class="shop-swiper-slide">
+                                <a href="{{ block.settings.href }}" class="shop-slide">
+                                    {% if block.settings.collection_image != blank %}
+                                        <img class="collection_image" src="{{ block.settings.collection_image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.collection_image.alt }}">
+                                    {% endif %}
+                                    <div class="collection_name">{{ block.settings.collection_name }}</div>
+                                </a>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div fade-in-anim class="arrow is-prev prev-{{ section.id }}">{% render 'arrow-left' %}</div>
+                <div fade-in-anim class="arrow is-next next-{{ section.id }}">{% render 'arrow-right' %}</div>
+            </div>
+            {% if section.settings.href != blank %}
+                <div fade-in-anim class="shop-center-block">
+                <a class="primary-button" href="{{ section.settings.href }}"><span>{{ section.settings.label }}</span></a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const swipershop = new Swiper('.shop-{{ section.id }}', {
+      slidesPerView: 1,
+      spaceBetween: 64,
+      wrapperClass: 'shop-swiper-wrapper',
+      slideClass: 'shop-swiper-slide',
+      loop:true,
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: "auto",
+      coverflowEffect: {
+        rotate: 14,
+        stretch: 0,
+        depth: 14,
+        modifier: 1,
+        slideShadows: true,
+      },
+     {% if section.settings.check1 != false %}
+      loop:true,
+      speed: 500,
+      autoplay: {
+            delay: 3000,
+      },
+      {% endif %}
+        breakpoints: {
+            0: { slidesPerView: 1.25, spaceBetween: 8 },
+            500: { slidesPerView: 1.125, spaceBetween: 8 },
+            768: { slidesPerView: 1.125, spaceBetween: 24 },
+            991: { slidesPerView: "auto", spaceBetween: 8 },
+            1024: { slidesPerView: "auto", spaceBetween: 64 },
+        },
+      navigation: {
+          nextEl: '.next-{{ section.id }}',
+          prevEl: '.prev-{{ section.id }}',
+      },
+    });
+});
+</script>
+{% schema %}
+{
+    "name": "Shop Collection",
+    "class": "index-section shop_collection",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+          "type": "header",
+          "content": "Title With Image"
+        },
+        {
+            "type": "text",
+            "id": "title2",
+            "label": "Text Before Iamge"
+        },
+         {
+            "type": "image_picker",
+            "id": "h2image",
+            "label": "Center Image"
+        },
+        {
+            "type": "text",
+            "id": "title3",
+            "label": "Text After Iamge"
+        },
+        {
+            "type": "text",
+            "id": "title4",
+            "label": "Heading H2"
+        },
+        {
+            "type": "richtext",
+            "id": "text",
+            "label": "Description Text"
+        },
+        {
+            "type": "text",
+            "id": "text1",
+            "label": "Tag Line Text"
+        },
+        {
+            "type": "text",
+            "id": "label",
+            "label": "Button Label"
+        },
+        {
+            "type": "url",
+            "id": "href",
+            "label": "Button url"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "check1",
+            "label": "Autoplay",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Element Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "collection_image",
+                    "label": "Collection Image"
+                },
+                {
+                    "type": "text",
+                    "id": "collection_name",
+                    "label": "Collection Name"
+                },
+                {
+                    "type": "url",
+                    "id": "href",
+                    "label": "Collection Link"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Shop Collection"
+        }
+    ]
+}
+{% endschema %}

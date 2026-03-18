@@ -1,0 +1,474 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+    .arrow {
+        background: #FFD57B;
+        top:30%;
+    }
+    .arrow.is-next {
+        right: 30%;
+    }
+    .arrow.is-prev {
+        left: 30%;
+    }
+}
+.swiper-product-content {
+    opacity: 0;
+    transition:0.3s;
+    display: flex;
+    flex-direction: column;
+    max-width: 320px;
+    margin: auto;
+}
+.bestseller-swiper-slide{
+    .fp-tagline {
+        position: absolute;
+        rotate: -10deg;
+        font-size: 20px;
+        top: -2%;
+        opacity: 0;
+        transition:0.3s;
+        max-width:120px;
+        left:-5%;
+    }
+}
+.bestseller-swiper-slide.swiper-slide-active{
+    .swiper-product-content {
+        opacity: 1;
+    }
+    .fp-tagline{
+        opacity: 1;
+    }
+}
+.bestseller-relative {
+        width: 100%;
+        padding: 0 140px;
+        box-sizing: border-box;
+        position:relative;
+    margin-top: 100px;
+}
+
+.bestseller-swiper-wrapper {
+    display: flex;
+}
+.bestseller-swiper-slide {
+    flex: none;
+}
+.bestseller-swiper {
+    position: relative;
+    z-index: 1;
+}
+.bread-bg {
+	width: 420px;
+	height: 466px;
+	position: absolute;
+	background: #F99E3D;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -80%);
+	border-radius: 140px 140px 0px 0px;
+}
+img.gifimg.is-1 {margin-bottom: 14px;}
+img.gifimg.is-2 {
+    margin-bottom: 14px;
+}
+img.swiper-bestseller-image {
+    width: 100%;
+    height: auto;
+}
+.swiper-bestseller-image-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.swiper-bread {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+}
+.bestseller-relative {
+    margin-top: 98px;
+}
+.bestseller-swiper-slide {
+    width:450px;
+}
+.swiper-product-title {
+    font-weight: 470;
+    font-size: 32px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    color: #F99E3D;
+    font-family: 'obviouslynarrow_bold';
+}
+
+@media only screen and (max-width: 1770px) {
+    .bestseller-relative {
+        padding: 0px 80px;
+    }
+    .bread-bg {
+        width: 390px;
+        height: 440px;   
+        transform: translate(-50%, -82%);
+    }
+    .bestseller-swiper-slide .fp-tagline {
+        left: -8%;
+    }
+}
+@media only screen and (max-width: 1660px) {
+    .bread-bg {
+        width: 370px;
+        height: 430px;    
+    }
+}
+
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+         .arrow {
+            top:30%;
+        }
+    }
+}
+@media only screen and (max-width: 1440px) {
+    .bestseller-swiper-slide .fp-tagline {
+        font-size: 16px;
+        max-width: 100px;
+    }
+    .bestseller-relative {
+        margin-top: 78px;
+    }
+    .bread-bg {
+        width: 300px;
+        height: 338px;
+        transform: translate(-50%, -85%);
+        border-radius: 110px 110px 0px 0px;
+    }
+
+}
+@media only screen and (max-width: 1340px) {
+    .bread-bg {
+        width: 290px;
+        height: 328px;
+    }
+    .swiper-product-title{
+        font-size:28px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        .arrow{
+            top: 32%;
+        }
+        .arrow.is-next{
+            right: 8px;
+        }
+         .arrow.is-prev{
+            left: 8px;
+        }
+    }
+        .bestseller-relative {
+            padding: 0px 16px;
+        }
+        .bestseller-card {
+            max-width: 250px;
+            position: relative;
+        }
+        .bestseller-swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .swiper-product-title {
+            font-size: 24px;
+        }
+
+        .swiper-product-content p {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .swiper-bread {
+            gap: 14px;
+        }
+
+        .bread-bg {
+            width: 234px;
+            height: 260px;
+            border-radius: 90px 90px 0px 0px;
+            transform: translate(-50%, -94%);
+        }
+        .bestseller-swiper-slide .fp-tagline {
+            font-size: 16px;
+            top: -10px;
+            left: -19%;
+        }
+
+        .bestseller-relative {
+            margin-top: 82px;
+        }
+}
+.gifimg.is-2 img,
+.gifimg.is-1 img {
+    padding: 0px 5px;
+}
+@media only screen and (max-width: 767px) {
+    img.gifimg.is-1 {
+        margin-bottom: 6px;
+    }
+    img.gifimg.is-2 {
+        margin-bottom: 4px;
+    }
+    #shopify-section-{{ section.id }} {
+        .arrow {
+            top: 22%;
+        }
+    }
+    .gifimg.is-2 img,
+    .gifimg.is-1 img {
+        padding: 0px;
+        max-width:18px;
+    }
+}
+{% endstyle %}
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="collection-container">
+        <div class="center-title-wrap">
+            {% if section.settings.h2image != blank or section.settings.title2 != blank  %}
+                <h2 class="image-heading">
+                    {% if section.settings.title2 != blank %}
+                        <span>{{ section.settings.title2 }}</span>
+                    {% endif %}
+                    {% if section.settings.h2image != blank %}
+                        <div class="gifimg is-1">
+                                <img src="{{ section.settings.h2image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.h2image.alt }}">
+                        </div>
+                    {% endif %}
+                    {% if section.settings.title3 != blank %}
+                        <span>{{ section.settings.title3 }}</span>
+                    {% endif %}
+                    {% if section.settings.h3image != blank %}
+                        <div class="gifimg is-2">
+                                <img src="{{ section.settings.h3image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.h2image3.alt }}">
+                        </div>
+                    {% endif %}
+
+                    {% if section.settings.title4 != blank %}
+                        <span>{{ section.settings.title4 }}</span>
+                    {% endif %}
+                </h2>
+            {% endif %}
+        </div>
+        <div class="bestseller-relative">
+            <div class="bestseller-swiper bestseller-{{ section.id }}">
+                <div class="bestseller-swiper-wrapper">
+                    {% for block in section.blocks %}
+                        {% assign product = all_products[block.settings.product] %}
+                        <div class="bestseller-swiper-slide" data-color="{{ block.settings.color }}">
+                            {% render 'bestseller-product-card',
+                               product:product,
+                            %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div scale-down-scrub class="arrow is-prev prev-{{ section.id }}">{% render 'arrow-left' %}</div>
+            <div scale-down-scrub class="arrow is-next next-{{ section.id }}">{% render 'arrow-right' %}</div>
+            <div class="bread-bg"></div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const swiper = new Swiper('.bestseller-{{ section.id }}', {
+    	loop: true,
+    	slidesPerView: 3,
+    	spaceBetween: 150, 
+        wrapperClass: 'bestseller-swiper-wrapper',
+        slideClass: 'bestseller-swiper-slide',
+    	centeredSlides: true,
+        {% if section.settings.check1 != false %}
+        loop:true,
+        speed: 500,
+        autoplay: {
+                delay: 3000,
+        },
+        {% endif %}
+        navigation: {
+            nextEl: '.next-{{ section.id }}',
+            prevEl: '.prev-{{ section.id }}',
+        },
+        breakpoints: {
+            0: { slidesPerView: 1, spaceBetween: 8 },
+            320: { slidesPerView: 1, spaceBetween: 8 },
+            768: { slidesPerView: 1, spaceBetween: 8 },
+            991: { slidesPerView: 3, spaceBetween: 100 },
+            1336: { slidesPerView: 3, spaceBetween: 150 },
+        },
+    	on: {
+    	  init: function() { updateScale(this); },
+    	  slideChange: function() { updateScale(this); }
+    	}
+    }); 
+    function updateScale(swiper) {
+        swiper.slides.forEach((slide, index) => {
+            const isActive = (index === swiper.activeIndex);
+            const scale = isActive ? 1 : 0.85;
+            const y = isActive ? 0 : 40;
+            gsap.to(slide, { scale: scale, y: y, duration: 0.3 });
+            if (isActive) {
+            	gsap.to('.bread-bg', { background: slide.dataset.color })
+            	gsap.to('.fp-tagline', { background: slide.dataset.color })
+            	gsap.to('.swiper-product-title', { color: slide.dataset.color })
+        	}
+        });
+    }
+});
+</script>
+{% schema %}
+{
+    "name": "Product Slider",
+    "class": "index-section product_slider",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title2",
+            "label": "Text Before Iamge"
+        },
+         {
+            "type": "image_picker",
+            "id": "h2image",
+            "label": "First Image"
+        },
+        {
+            "type": "text",
+            "id": "title3",
+            "label": "Text After Iamge"
+        },
+        {
+            "type": "image_picker",
+            "id": "h3image",
+            "label": "Second Image"
+        },
+        {
+            "type": "text",
+            "id": "title4",
+            "label": "Last text"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check1",
+            "label": "Autoplay",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Slider Block",
+            "settings": [
+                {
+                    "type": "product",
+                    "id": "product",
+                    "label": "Select Product"
+                },
+                {
+                    "type": "color",
+                    "id": "color",
+                    "label": "Background Color"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Product Slider"
+        }
+    ]
+}
+{% endschema %}

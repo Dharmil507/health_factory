@@ -1,0 +1,420 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow-x:hidden;
+    {% if section.settings.check != false %}
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    {% endif %}
+}
+.section-default {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+}
+.section-default h2 {
+    font-size: 108px !important;
+    line-height: 120%;
+    letter-spacing: 0;
+    max-width: 720px;
+    text-align: center;
+}
+.imge-vloc-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;    
+    gap: 40px;
+}
+.imge-vloc-wrap.is-2 {
+    position: absolute;
+    right: -10%;
+    bottom: -6%;
+    width: auto;
+}
+
+.follow-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  width: 220px;
+  height: auto;
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+div#canvas-parent {
+    padding: 0px 16px;
+}
+
+img.icon-smile {
+    width: 54px;
+}
+
+img.icon-dhan {
+    width: 33px;
+}
+
+.imge-vloc-wrap {
+    gap: 10px;
+}
+
+.imge-vloc-wrap.is-2 {
+    display: flex;
+    position: relative;
+    right: 0;
+    bottom: 0;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.section-default {
+    max-width: 400px;
+}
+
+.imge-vloc-wrap.is-2 {
+    margin-right: 80px;
+}
+
+.imge-vloc-wrap.is-2 img.icon-dhan {
+    margin-top: -60px;
+}
+
+img.icon-dhan {}
+
+.follow-image {
+    position: absolute;
+    opacity: 1;
+    max-width: 150px;
+}
+
+img.follow-image {
+    display: none;
+}
+
+img.follow-image:nth-child(5), img.follow-image:nth-child(2), img.follow-image:nth-child(3), img.follow-image:nth-child(4) {
+    display: block;
+}
+
+img.follow-image:nth-child(2) {
+    top: 20px;
+    left: 17px;
+}
+
+img.follow-image:nth-child(3) {
+    top: 20%;
+    right: 17px;
+    left: auto;
+}
+
+img.follow-image:nth-child(4) {
+    bottom: 22%;
+    top: auto;
+    left: 17px;
+}
+
+img.follow-image:nth-child(5) {
+    bottom: 20px;
+    top: auto;
+    left: auto;
+    right: 17px;
+}
+}
+@media only screen and (max-width: 767px) {
+.section-default h2 {
+    font-size: 54px !important;
+    width:110%;
+}
+img.follow-image:nth-child(3){
+            top: 15%;
+}
+    img.follow-image:nth-child(4) {
+        bottom: 13%;
+    }
+}
+{% endstyle %}
+<div id="canvas-parent" class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="section-default">
+        <div class="imge-vloc-wrap is-1">
+            {% if section.settings.image != blank %}
+                <img class="icon-smile" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+            {% endif %}
+            {% if section.settings.image1 != blank %}
+                <img class="icon-dhan" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+            {% endif %}
+        </div>
+        <h2>{{ section.settings.title }}</h2>
+        <div class="imge-vloc-wrap is-2">
+            {% if section.settings.image2 != blank %}
+                <img class="icon-smile" src="{{ section.settings.image2 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image2.alt }}">
+            {% endif %}
+            {% if section.settings.image3 != blank %}
+                <img class="icon-dhan" src="{{ section.settings.image3 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image3.alt }}">
+            {% endif %}
+        </div>
+    </div>
+    {% for block in section.blocks %}
+        {% if block.settings.image != blank %}
+            <img class="follow-image" data-img="person" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+        {% endif %}
+    {% endfor %}
+</div>
+<!-- ✅ Use only GSAP 3 + imagesLoaded 5 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+   if ($(window).width() > 769) {
+  const body = document.body;
+  const canvasParent = document.getElementById("canvas-parent");
+  if (!canvasParent) return;
+
+  let isInsideCanvas = false;
+  canvasParent.addEventListener("mouseenter", () => (isInsideCanvas = true));
+  canvasParent.addEventListener("mouseleave", () => (isInsideCanvas = false));
+
+  // Math helpers
+  const MathUtils = {
+    lerp: (a, b, n) => (1 - n) * a + n * b,
+    distance: (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1),
+  };
+
+  // Mouse tracking
+  let mousePos = { x: 0, y: 0 };
+  let lastMousePos = { x: 0, y: 0 };
+  let cacheMousePos = { x: 0, y: 0 };
+
+  function getMousePos(ev) {
+    return { x: ev.clientX, y: ev.clientY };
+  }
+
+  window.addEventListener("mousemove", (ev) => {
+    if (isInsideCanvas) mousePos = getMousePos(ev);
+  });
+
+  const getMouseDistance = () =>
+    MathUtils.distance(mousePos.x, mousePos.y, lastMousePos.x, lastMousePos.y);
+
+  // Trail image class
+  class TrailImage {
+    constructor(el) {
+      this.DOM = { el };
+      this.defaultStyle = { scale: 1, x: 0, y: 0, opacity: 0 };
+      this.getRect();
+    }
+    getRect() {
+      this.rect = this.DOM.el.getBoundingClientRect();
+    }
+    isActive() {
+      return gsap.isTweening(this.DOM.el) || parseFloat(this.DOM.el.style.opacity) > 0;
+    }
+  }
+
+  // Image trail system
+  class ImageTrail {
+    constructor() {
+      this.images = [...document.querySelectorAll("#canvas-parent img.follow-image")].map(
+        (img) => new TrailImage(img)
+      );
+      this.imagesTotal = this.images.length;
+      this.imgPosition = 0;
+      this.zIndexVal = 1;
+      this.threshold = 200;
+      requestAnimationFrame(() => this.render());
+    }
+
+    render() {
+      if (!isInsideCanvas) {
+        requestAnimationFrame(() => this.render());
+        return;
+      }
+
+      const distance = getMouseDistance();
+      cacheMousePos.x = MathUtils.lerp(cacheMousePos.x, mousePos.x, 0.1);
+      cacheMousePos.y = MathUtils.lerp(cacheMousePos.y, mousePos.y, 0.1);
+
+      if (distance > this.threshold) {
+        this.showNextImage();
+        this.zIndexVal++;
+        this.imgPosition =
+          this.imgPosition < this.imagesTotal - 1 ? this.imgPosition + 1 : 0;
+        lastMousePos = { ...mousePos };
+      }
+
+      if (this.images.every((img) => !img.isActive()) && this.zIndexVal !== 1) {
+        this.zIndexVal = 1;
+      }
+
+      requestAnimationFrame(() => this.render());
+    }
+
+    showNextImage() {
+      const img = this.images[this.imgPosition];
+      if (!img) return;
+
+      gsap.killTweensOf(img.DOM.el);
+
+      gsap.set(img.DOM.el, {
+        opacity: 1,
+        scale: 1,
+        zIndex: this.zIndexVal,
+        x: cacheMousePos.x - img.rect.width / 2,
+        y: cacheMousePos.y - img.rect.height / 2,
+      });
+
+      gsap.to(img.DOM.el, {
+        duration: 0.9,
+        ease: "expo.out",
+        x: mousePos.x - img.rect.width / 2,
+        y: mousePos.y - img.rect.height / 2,
+      });
+
+      gsap.to(img.DOM.el, {
+        duration: 1,
+        ease: "power1.out",
+        opacity: 0,
+        delay: 0.4,
+      });
+
+      gsap.to(img.DOM.el, {
+        duration: 1,
+        ease: "quint.out",
+        scale: 0.2,
+        delay: 0.4,
+      });
+    }
+  }
+
+  // Wait until Shopify block images load
+  imagesLoaded(document.querySelectorAll("#canvas-parent .follow-image"), () => {
+    new ImageTrail();
+  });
+}
+});
+</script>
+
+{% schema %}
+{
+    "name": "Mouse Move Banner",
+    "class": "index-section mouse_move_banner",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image Icon1"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Image Icon2"
+        },
+        {
+            "type": "image_picker",
+            "id": "image2",
+            "label": "Image Icon3"
+        },
+        {
+            "type": "image_picker",
+            "id": "image3",
+            "label": "Image Icon4"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 320,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        }, 
+        {
+            "type": "checkbox",
+            "id": "check",
+            "label": "Border Radius",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Upload/Select Image"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Mouse Move Banner"
+        }
+    ]
+}
+{% endschema %}

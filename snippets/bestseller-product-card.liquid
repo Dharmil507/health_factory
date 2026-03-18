@@ -1,0 +1,15 @@
+<div class="bestseller-card">
+    <div class="fp-tagline">{{ product.metafields.custom.product_tag }}</div>
+    <div class="swiper-bread">
+        {% if product.metafields.custom.png_image != blank %}
+            <a href="{{ product.url }}" class="swiper-bestseller-image-wrap">
+                <img class="swiper-bestseller-image" src="{{ product.metafields.custom.png_image | img_url: 'master' }}" width="" height="" alt="{{ product.title }}">
+            </a>
+        {% endif %}
+        <div class="swiper-product-content">
+            <a href="{{ product.url }}" class="swiper-product-title">{{ product.title }}</a>
+            <p>{{ product.metafields.custom.short_line  }}</p>
+            <a class="atc-view" href="{{ product.url }}"><span>Add to Cart | {{ product.price | money_without_trailing_zeros }}</span></a>
+        </div>
+    </div>
+</div>

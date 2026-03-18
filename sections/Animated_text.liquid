@@ -1,0 +1,254 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+padding-top: {{ section.settings.padding_top }}px;
+padding-bottom: {{ section.settings.padding_bottom }}px;
+background-color: {{ section.settings.color_background }};
+color: {{ section.settings.color_text }};
+}
+.textinfo {
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 140%;
+    letter-spacing: 0;
+    text-align: center;
+    font-family: 'quicksandsemibold';
+    margin-top: 30px;
+}
+
+.holdcontent h2.h2-title {
+    font-size: 56px !important;
+    max-width: 550px;
+}
+
+.holdcontent h2.h2-title div {
+}
+
+.holdcontent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: auto;
+    max-width: 1380px;
+}
+
+img.animated-cion {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+}
+
+img.animated-cion.is-1 {
+    left: 29%;
+    top: 3%;
+}
+
+img.animated-cion.is-2 {
+    left: 70%;
+    top: -10%;
+}
+
+img.animated-cion.is-3 {
+    left: 5%;
+    top: 44%;
+}
+
+img.animated-cion.is-4 {
+    top: 90%;
+    left: 10%;
+}
+
+img.animated-cion.is-5 {
+    left: 87%;
+    top: 93%;
+}
+@media only screen and (max-width: 1660px) {
+.textinfo {
+    font-size: 40px;
+}
+img.animated-cion {
+    max-width: 40px;
+}
+}
+@media only screen and (max-width: 768px) {
+#shopify-section-{{ section.id }} {
+padding-top: {{ section.settings.mobile_padding_top }}px;
+padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+}
+.textinfo {
+    font-size: 18px;
+    margin-top: 16px;
+}
+
+.holdcontent h2.h2-title {
+    font-size: 28px !important;
+    max-width: 300px;
+}
+
+img.animated-cion {
+    max-width: 20px;
+}
+
+img.animated-cion.is-1 {
+    top: 0;
+    left: 16px;
+}
+
+img.animated-cion.is-2 {
+    top: -6px;
+    right: 16px;
+    left: auto;
+}
+
+img.animated-cion.is-3 {
+    left: 10px;
+}
+
+img.animated-cion.is-4 {
+    max-width: 10px;
+    left: 16px;
+}
+
+img.animated-cion.is-5 {
+    right: 16px;
+    left: auto;
+    max-width: 10px;
+}
+}
+{% endstyle %}
+
+<div class="relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div fade-in-anim class="holdcontent">
+          {% if section.settings.title1 != blank %}
+             <h2 class="h2-title">{{ section.settings.title1 }}</h2>
+          {% endif %}
+          {% if section.settings.desc != blank %}
+            <div scrub-each-word class="textinfo">{{ section.settings.desc }}</div>
+          {% endif %}
+          {% if section.settings.desc2 != blank %}
+            <div scrub-each-word class="textinfo is-2">{{ section.settings.desc2 }}</div>
+          {% endif %}
+        </div>
+    </div>
+    {% for block in section.blocks %}
+        {% if block.settings.image != blank %}
+            <img scale-down-scrub class="animated-cion is-{{ forloop.index }}" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}"> 
+        {% endif %}
+    {% endfor %}
+</div>
+<script src="https://cdn.jsdelivr.net/gh/timothydesign/script/split-type.js" async defer></script>
+<script>
+window.addEventListener('load', function () {
+$(document).ready(function () {
+let typeSplit2 = new SplitType('[scrub-each-word]', { types: 'word', tagName: 'span' });
+     $("[scrub-each-word]").each(function (index) {
+      let tm = gsap.timeline({
+          scrollTrigger: {
+            trigger: $(this),
+            start: "top 50%",
+            end: "bottom 50%",
+            toggleActions: "play none none none"
+        }
+    });
+  tm.from($(this).find(".word"), { opacity: 0.2, duration: 0.2, ease: "power1.out", stagger: { each: 0.1 } });
+});
+});
+});
+ </script>
+{% schema %}
+{
+"name": "Animated Text Banner",
+"class": "index-section animated_text-section",
+"settings": [
+{
+"type": "text",
+"id": "custom_class",
+"label": "Custom Class"
+},
+{
+"type": "text",
+"id": "title1",
+"label": "Heading"
+},
+{
+"type": "richtext",
+"id": "desc",
+"label": "Information"
+},
+{
+"type": "richtext",
+"id": "desc2",
+"label": "Information"
+},
+{
+"type": "range",
+"id": "padding_top",
+"min": 0,
+"max": 320,
+"step": 4,
+"unit": "px",
+"label": "Desktop Padding Top",
+"default": 36
+},
+{
+"type": "range",
+"id": "padding_bottom",
+"min": 0,
+"max": 320,
+"step": 4,
+"unit": "px",
+"label": "Desktop Padding Bottom",
+"default": 36
+},
+{
+"type": "range",
+"id": "mobile_padding_top",
+"min": 0,
+"max": 220,
+"step": 4,
+"unit": "px",
+"label": "Mobile Padding Top",
+"default": 20
+},
+{
+"type": "range",
+"id": "mobile_padding_bottom",
+"min": 0,
+"max": 220,
+"step": 4,
+"unit": "px",
+"label": "Mobile Padding Bottom",
+"default": 20
+},
+{
+"type": "color",
+"id": "color_text",
+"label": "Text Color"
+},
+{
+"type": "color",
+"id": "color_background",
+"label": "Background Color"
+}
+],
+ "blocks": [
+        {
+            "type": "block",
+            "name": "Element Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+            ]
+        }
+    ],
+"presets": [
+{
+"name": "Animated Text",
+}
+]
+}
+{% endschema %}

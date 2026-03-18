@@ -1,0 +1,614 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "favicon": "shopify://shop_images/32pxX32px-Bread-Loaf-Icon.png",
+    "container_width": 1300,
+    "color_primary": "#682a2f",
+    "color_main_bg": "#ffffff",
+    "color_field_bg": "#ffffff",
+    "color_btn_bg": "#553324",
+    "color_btn_text": "#ffffff",
+    "color_btn_secondary_border": "#553324",
+    "color_btn_secondary_text": "#553324",
+    "color_btn_bg_hover": "#553324",
+    "prod_sale_price_color": "#666666",
+    "prod_type_color": "#666666",
+    "color_annoucement_bg": "#f07422",
+    "color_annoucement_text": "#ffffff",
+    "color_topbar_bg": "#553324",
+    "color_topbar_text": "#000000",
+    "color_header_bg": "#f9f4ef",
+    "color_header_link": "#000000",
+    "color_header_transparent": "#000000",
+    "color_menu_bar_bg": "#f9f4ef",
+    "color_menu_bar_text": "#171717",
+    "color_footer_bg": "#f7f6f2",
+    "color_footer_text": "#000000",
+    "color_footer_subtext": "#666666",
+    "color_footer_link_hover": "#000000",
+    "color_footer_bottom_bg": "#f7f6f2",
+    "img_overlay_opacity": 20,
+    "tooltip_background_color": "#000000",
+    "type_base_font": "poppins_n4",
+    "use_custom_font_body": false,
+    "custom_body_font": "https://cdn.shopify.com/s/files/1/0555/4300/5393/files/quicksand-semibold-webfont.woff2?v=1762490646",
+    "custom_body_weight": "400",
+    "type_base_size": 18,
+    "type_base_line_height": 28,
+    "type_header_font": "poppins_n4",
+    "use_custom_font_heading": false,
+    "custom_heading_font": "https://cdn.shopify.com/s/files/1/0561/2742/2636/files/Jost-Regular.ttf?v=1618297125@400\nhttps://cdn.shopify.com/s/files/1/0561/2742/2636/files/Jost-Medium.ttf?v=1618297125@500",
+    "custom_heading_weight": "400",
+    "type_header_base_size": 49,
+    "pcard_layout": "4",
+    "pcard_alignment": "center",
+    "pcard_image_ratio": "original",
+    "show_second_img": true,
+    "pcard_limit_values_number": 2,
+    "show_cart_button": false,
+    "show_quickview_button": false,
+    "show_wishlist_button": false,
+    "show_compare_button": false,
+    "show_countdown": true,
+    "on_sale_badge": "show_percentage",
+    "show_badge_soldout": true,
+    "show_review_badge": false,
+    "show_badge_sale": true,
+    "show_vendor": false,
+    "uppercase_prd_name": false,
+    "pcard_show_lowest_prices": false,
+    "variant_option_design1": "button",
+    "variant_option_design2": "image",
+    "variant_option_design3": "button",
+    "variant_option_title4": "Type",
+    "variant_option_design4": "color",
+    "variant_option_design5": "image",
+    "product_colors": "red: #FF6961,\nyellow: #FDDA76,\nblack: #000000,\nblack band: #000000,\nblue: #8DB4D2,\ngreen: #C1E1C1,\npurple: #B19CD9,\nsilver: #EEEEEF,\nwhite: #FFFFFF,\nbrown: #836953,\nlight brown: #B5651D,\ndark turquoise: #23cddc,\norange: #FFB347,\ntan: #E9D1BF,\nviolet: #B490B0,\npink: #FFD1DC,\ngrey: #E0E0E0,\nsky: #96BDC6,\npale leaf: #CCD4BF,\nlight blue: #b1c5d4,\ndark grey: #aca69f,\nbeige: #EBE6DB,\nbeige band: #EED9C4,\ndark blue: #063e66,\ncream: #FFFFCC,\nlight pink: #FBCFCD,\nmint: #bedce3,\ndark gray: #3A3B3C,\nrosy brown: #c4a287,\nlight grey:#D3D3D3,\ncopper: #B87333,\nrose gold: #ECC5C0,\nnight blue: #151B54,\ncoral: #FF7F50,\nlight purple: #C6AEC7",
+    "filter_color1": "",
+    "share_facebook": true,
+    "contact_phone_number": "",
+    "contact_email": "care@cyahi.com",
+    "social_twitter_link": "",
+    "social_facebook_link": "https://www.facebook.com/TheHealthfactoryindia",
+    "social_pinterest_link": "",
+    "social_instagram_link": "https://www.instagram.com/thehealthfactoryindia?igsh=MTVtbnZqdnBzcGlyaw%3D%3D&utm_source=qr",
+    "cart_drawer_show_accelerated_button": true,
+    "cart_notes_enable": false,
+    "discount_code_enable": false,
+    "cart_estimate_shipping": false,
+    "default_country_estimate_shipping": "IN",
+    "popular_search_queries": "Multigrain, Pav, Zero - Maida, Protein Bread",
+    "wishlist_page": "wishlist-1",
+    "product_compare_page": "",
+    "show_cookie_consent": false,
+    "cookie_design_mode": false,
+    "gm_api": "",
+    "instagram_token": "",
+    "custom_css": ".sf-footer__block-inner h3 {\n  font-family: \"SF-Body-font\";\n  font-weight: 500;\n}\n.sf__index-featured-collection .sf__pcard-content a.block {\n  margin-top: 1.25rem;\n}\n.sf__index-collection-list .collection-card__image {\n  transition: transform 0.8s cubic-bezier(0.05, 0.2, 0.1, 1);\n}\n.sf__index-collection-list .collection-card--hover-scaling-down:hover .collection-card__inner .sf-image--loaded img,\n.collection-card--hover-scaling-down:hover .collection-card__inner .sf-image--loaded svg {\n  transform: none;\n  -webkit-transform: none;\n  transition: transform 0.8s;\n}\n.sf__index-collection-list .collection-card--hover-scaling-down:hover a.collection-card__image.block.overflow-hidden.w-full {\n  -webkit-transform: scale(1.15) translateZ(0);\n  transform: scale(1.15) translateZ(0);\n  transition: transform 0.8s;\n}\n.sf__index-collection-list .collection-card--hover-scaling-down a.collection-card__image.block.overflow-hidden.w-full {\n  transition: all 1s;\n}\n\n.section__subheading,\n.content__subheading {\n  color: #c96e15;\n  font-size: 14px;\n  font-family: \"SF-Body-font\";\n  font-weight: 500;\n  letter-spacing: 1px;\n  margin-bottom: 10px;\n}\n.content__box-16212276967bd2e716 {\n  padding: 40px;\n  background-image: url(\"https://cdn.shopify.com/s/files/1/0561/2742/2636/files/1_1d68cc71-0dfe-4d2f-b2e8-1419ebb07b41.jpg?v=1621226206\");\n  background-size: cover;\n  background-repeat: no-repeat;\n}\n.sf__index-collection-list .collection-card__inner h3 a {\n  font-size: 24px;\n}\n.sf__index-collection-list .collection-card__inner h3:hover a {\n  color: #999999;\n}\n.sf__index-collection-list .collection-card__info p {\n  color: #000000;\n}\n@media (min-width: 1536px) {\n  .content__box-16212276967bd2e716 {\n    padding-left: 150px;\n  }\n  .sf__slide-content {\n    padding-left: 100px;\n  }\n}\n@media (max-width: 767px) {\n  .sf__index-slideshow a.sf__mobile-button {\n    width: 100%;\n  }\n  .sf__index-slideshow .sf__mobile-subheading img {\n    max-width: 100px;\n    margin: 0 auto 10px;\n  }\n  footer.sf-footer .sf-footer__accordion h3.sf__accordion-button {\n    font-family: \"SF-Body-font\";\n  }\n}\n@media (max-width: 576px) {\n  .sf__index-img-with-text .sf__btn-primary {\n    width: 100%;\n  }\n}",
+    "review_app": "judge",
+    "currency_code_enabled": true,
+    "checkout_accent_color": "#c2acb4",
+    "checkout_button_color": "#000000",
+    "checkout_error_color": "#942323",
+    "show_variant_swatch_image": true,
+    "use_theme_currencies": true,
+    "theme_currencies": "USD | EUR | GBP | VND",
+    "sections": {
+      "header": {
+        "type": "header",
+        "blocks": {
+          "hover_collection_nCXPVB": {
+            "type": "hover_collection",
+            "settings": {
+              "heading": "Shop Now",
+              "title": "Shop By Category",
+              "menu": "shop-by-category"
+            }
+          }
+        },
+        "block_order": [
+          "hover_collection_nCXPVB"
+        ],
+        "custom_css": [
+          ".collection-card__image .sf-image {min-height: 339px; border-radius: 999px 999px 0px 0px;}",
+          ".sf-image {border-radius: 999px 999px 999px 0px;}",
+          ".sf-image.sf-logo-mobile {border-radius: 0px !important;}"
+        ],
+        "settings": {
+          "header_design": "logo-left-menu-center",
+          "container": "w-full",
+          "header_sticky": false,
+          "transparent_on_top": false,
+          "logo_text": "The Health Factory",
+          "logo": "shopify://shop_images/Frame_1_2.png",
+          "logo1": "shopify://shop_images/Frame_31.png",
+          "logo_svg": "",
+          "logo_mobile_svg": "",
+          "logo_transparent_svg": "",
+          "logo_max_width": 200,
+          "sticky_logo_max_width": 200,
+          "mobile_logo_max_width": 155,
+          "main_menu": "main-menu",
+          "secondary_menu": "main-menu",
+          "mobile_menu": "main-menu",
+          "uppercase_parent_level": false,
+          "search": "show_icon",
+          "show_account_icon": true,
+          "show_cart_icon": true,
+          "show_wishlist_icon": false,
+          "show_compare_icon": false,
+          "show_currency_switcher": false,
+          "show_country_selector": false,
+          "show_language_switcher": false
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "dd48d5ea-1932-4e4c-b891-b4e2d82182ca": {
+            "type": "menu",
+            "settings": {
+              "menu": "main-menu",
+              "title": "Services",
+              "width": "33%",
+              "order_first": false,
+              "open_default": false
+            }
+          },
+          "49e72833-c68f-4a7b-ab64-3ef0cae99bcb": {
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "title": "Infomation",
+              "width": "33%",
+              "order_first": false,
+              "open_default": false
+            }
+          },
+          "49c938ec-36e0-4004-9aaf-53e8fbdf8015": {
+            "type": "our_store",
+            "disabled": true,
+            "settings": {
+              "title": "Company",
+              "description": "",
+              "show_email": false,
+              "show_phone": true,
+              "show_socials_link": false,
+              "width": "25%",
+              "order_first": false,
+              "open_default": false
+            }
+          },
+          "5af6200e-4dee-40da-b746-0187efd0cd2b": {
+            "type": "newsletter",
+            "settings": {
+              "title": "Subscribe for Healthy Recipes",
+              "description": "Love The Health Factory breads?<br>\nGet healthy, hustle-friendly recipes straight to your inbox.",
+              "email_placeholder": "type email here..",
+              "form_style": "bordered",
+              "show_social": true,
+              "show_agree_checkbox": false,
+              "width": "33%",
+              "order_first": true,
+              "open_default": true
+            }
+          }
+        },
+        "block_order": [
+          "dd48d5ea-1932-4e4c-b891-b4e2d82182ca",
+          "49e72833-c68f-4a7b-ab64-3ef0cae99bcb",
+          "49c938ec-36e0-4004-9aaf-53e8fbdf8015",
+          "5af6200e-4dee-40da-b746-0187efd0cd2b"
+        ],
+        "settings": {
+          "design": "footer-3",
+          "container": "w-full",
+          "bordered": false,
+          "copyright": "<span class=\"text-sm\">Copyright © 2023 The Health Factory.</span> All Rights Reserved <br> CIN: U74999MH2016PTC287753",
+          "show_country_selector": false,
+          "show_currency_selector": false,
+          "show_language_selector": false,
+          "show_social_links": true,
+          "show_payment_icons": true,
+          "payment_icons_width": 300
+        }
+      },
+      "annoucement": {
+        "type": "annoucement",
+        "settings": {
+          "show_announcement": true,
+          "homepage_only": true,
+          "show_close": false,
+          "message": "(New Customers Only) Buy The Summer Set, Get 4 FREE Ghia Tumblers | Use code FIRSTSPRITZ",
+          "message_link": "",
+          "show_divider": false
+        }
+      },
+      "mobile-sticky-bar": {
+        "type": "mobile-sticky-bar",
+        "settings": {
+          "show_mobile_sticky": true,
+          "show_home_icon": true,
+          "show_collection_icon": true,
+          "show_cart_icon": true,
+          "show_search_icon": true,
+          "show_account_icon": false,
+          "show_wishlist_icon": false
+        }
+      },
+      "mb_cat": {
+        "type": "mb_cat",
+        "blocks": {
+          "69e8ed19-fe33-40d0-8ec0-38394c7c68f7": {
+            "type": "cat",
+            "disabled": true,
+            "settings": {
+              "cat": "",
+              "title": "New Arrivals",
+              "url": "",
+              "menu": "",
+              "lb": "New",
+              "lb_cl": "#c2acb4",
+              "icons_op": "2",
+              "icon": ""
+            }
+          },
+          "db331683-1480-4c17-8ccb-d75e95f9e541": {
+            "type": "catimg",
+            "disabled": true,
+            "settings": {
+              "cat": "",
+              "title": "Sarees by Collection",
+              "url": "",
+              "lb": "",
+              "lb_cl": "#c2acb4",
+              "icons_op": "2",
+              "icon": "",
+              "cat1": "hello-spring",
+              "url1": "",
+              "cat2": "silken-winters",
+              "url2": "",
+              "cat3": "casablanca-nights",
+              "url3": "",
+              "cat4": "bahaar",
+              "url4": "",
+              "cat5": "rendezvous",
+              "url5": "",
+              "cat6": "",
+              "url6": "",
+              "cat7": "",
+              "url7": "",
+              "cat8": "",
+              "url8": "",
+              "cat9": "",
+              "url9": "",
+              "cat10": "",
+              "url10": "",
+              "cat11": "",
+              "url11": "",
+              "cat12": "",
+              "url12": "",
+              "cat13": "",
+              "url13": "",
+              "cat14": "",
+              "url14": "",
+              "cat15": "",
+              "url15": "",
+              "cat16": "",
+              "url16": "",
+              "cat17": "",
+              "url17": "",
+              "cat18": "",
+              "url18": "",
+              "cat19": "",
+              "url19": "",
+              "cat20": "",
+              "url20": "",
+              "cat21": "",
+              "url21": "",
+              "cat22": "",
+              "url22": "",
+              "cat23": "",
+              "url23": "",
+              "cat24": "",
+              "url24": "",
+              "cat25": "",
+              "url25": ""
+            }
+          },
+          "cfef307a-b9d3-4b7f-bb37-da3aeef180d9": {
+            "type": "cat",
+            "disabled": true,
+            "settings": {
+              "cat": "",
+              "title": "Women's Wear",
+              "url": "",
+              "menu": "",
+              "lb": "",
+              "lb_cl": "#e91e63",
+              "icons_op": "2",
+              "icon": ""
+            }
+          },
+          "2799f081-5ac2-469d-8218-d406dc073517": {
+            "type": "cat",
+            "disabled": true,
+            "settings": {
+              "cat": "",
+              "title": "Accessories",
+              "url": "",
+              "menu": "",
+              "lb": "",
+              "lb_cl": "#e91e63",
+              "icons_op": "2",
+              "icon": ""
+            }
+          },
+          "020c57f7-150b-40de-9f09-9728f84e44ec": {
+            "type": "cat",
+            "disabled": true,
+            "settings": {
+              "cat": "",
+              "title": "Home & Living",
+              "url": "",
+              "menu": "",
+              "lb": "",
+              "lb_cl": "#e91e63",
+              "icons_op": "2",
+              "icon": ""
+            }
+          },
+          "4038cc2b-f86e-4bb6-99ef-78005d4dc2c2": {
+            "type": "cat",
+            "settings": {
+              "cat": "",
+              "title": "Giftcards",
+              "url": "shopify://products/gift-card",
+              "menu": "",
+              "lb": "",
+              "lb_cl": "#e91e63",
+              "icons_op": "2",
+              "icon": ""
+            }
+          }
+        },
+        "block_order": [
+          "69e8ed19-fe33-40d0-8ec0-38394c7c68f7",
+          "db331683-1480-4c17-8ccb-d75e95f9e541",
+          "cfef307a-b9d3-4b7f-bb37-da3aeef180d9",
+          "2799f081-5ac2-469d-8218-d406dc073517",
+          "020c57f7-150b-40de-9f09-9728f84e44ec",
+          "4038cc2b-f86e-4bb6-99ef-78005d4dc2c2"
+        ],
+        "settings": {}
+      },
+      "mb_nav": {
+        "type": "mb_nav",
+        "blocks": {
+          "mb_nav-9": {
+            "type": "cur",
+            "settings": {}
+          },
+          "aba3373b-434a-4c5c-b763-89f129324745": {
+            "type": "acc",
+            "settings": {}
+          },
+          "fd54ab46-6129-4b67-b255-3f53689bb658": {
+            "type": "menu",
+            "settings": {
+              "title": "My Orders",
+              "url": "",
+              "open_link": "_self",
+              "menu": "",
+              "icon": "boxes",
+              "lb": "",
+              "lb_cl": ""
+            }
+          },
+          "bf357489-6138-4806-bf5b-621414b0f2b6": {
+            "type": "menu",
+            "settings": {
+              "title": "Help Center & FAQs",
+              "url": "https://www.cyahi.com/apps/help-center",
+              "open_link": "_self",
+              "menu": "",
+              "icon": "question-circle",
+              "lb": "",
+              "lb_cl": ""
+            }
+          },
+          "ac5c7682-e197-4668-bf66-313576287abd": {
+            "type": "menu",
+            "settings": {
+              "title": "Birthday Club",
+              "url": "https://cyahi.myshopify.com/apps/birthday",
+              "open_link": "_self",
+              "menu": "",
+              "icon": "birthday-cake",
+              "lb": "",
+              "lb_cl": ""
+            }
+          },
+          "2c11d59b-58fa-4fb9-afb2-d15e410d6b36": {
+            "type": "sea",
+            "settings": {}
+          }
+        },
+        "block_order": [
+          "mb_nav-9",
+          "aba3373b-434a-4c5c-b763-89f129324745",
+          "fd54ab46-6129-4b67-b255-3f53689bb658",
+          "bf357489-6138-4806-bf5b-621414b0f2b6",
+          "ac5c7682-e197-4668-bf66-313576287abd",
+          "2c11d59b-58fa-4fb9-afb2-d15e410d6b36"
+        ],
+        "settings": {}
+      },
+      "Common-tag": {
+        "type": "Common-tag",
+        "blocks": {
+          "block_9cyf3r": {
+            "type": "block",
+            "settings": {
+              "text": "Zero Maida."
+            }
+          },
+          "block_mKQ3Le": {
+            "type": "block",
+            "settings": {
+              "image": "shopify://shop_images/Frame_3_92b792b1-0789-4a2f-a809-84e2ebb62f12.png",
+              "text": ""
+            }
+          },
+          "block_MCRP89": {
+            "type": "block",
+            "settings": {
+              "text": "Zero Compromise."
+            }
+          }
+        },
+        "block_order": [
+          "block_9cyf3r",
+          "block_mKQ3Le",
+          "block_MCRP89"
+        ],
+        "settings": {
+          "custom_class": "",
+          "image": "shopify://shop_images/Group_213_1.webp",
+          "padding_top": 100,
+          "padding_bottom": 160,
+          "laptop_padding_top": 80,
+          "laptop_padding_bottom": 140,
+          "mobile_padding_top": 40,
+          "mobile_padding_bottom": 60,
+          "color_text": "#682a2f",
+          "color_background": "#ffd57b",
+          "check": true
+        }
+      },
+      "New-Footer": {
+        "type": "New-Footer",
+        "blocks": {
+          "menu_block_8YVC8D": {
+            "type": "menu_block",
+            "settings": {
+              "title": "Shop",
+              "menu": "shop"
+            }
+          },
+          "menu_block_RRiRGk": {
+            "type": "menu_block",
+            "settings": {
+              "title": "About Us",
+              "menu": "about-us"
+            }
+          },
+          "menu_block_8pxxfj": {
+            "type": "menu_block",
+            "settings": {
+              "title": "Our Products",
+              "menu": "our-products"
+            }
+          },
+          "menu_block_myzBhe": {
+            "type": "menu_block",
+            "settings": {
+              "title": "Help",
+              "menu": "help"
+            }
+          }
+        },
+        "block_order": [
+          "menu_block_8YVC8D",
+          "menu_block_RRiRGk",
+          "menu_block_8pxxfj",
+          "menu_block_myzBhe"
+        ],
+        "settings": {
+          "custom_class": "",
+          "text": "",
+          "text1": "<p>We’re here to rethink everyday food and make real health effortless. <br/>Bread is just the beginning.</p>",
+          "image": "shopify://shop_images/Frame_18.png",
+          "mobilecheck": true,
+          "image1": "shopify://shop_images/Frame_27.png",
+          "url": "/",
+          "text2": "Subscribe for Healthy Recipes",
+          "text3": "<p>Love The Health Factory breads? Get healthy, hustle-friendly recipes straight to your inbox.</p>",
+          "check1": true,
+          "cc": "<p>© 2023 The Health Factory</p>",
+          "check2": true,
+          "padding_top": 80,
+          "padding_bottom": 32,
+          "laptop_padding_top": 80,
+          "laptop_padding_bottom": 32,
+          "mobile_padding_top": 40,
+          "mobile_padding_bottom": 20,
+          "color_text": "#ffffff",
+          "color_background": "#682a2f",
+          "check": true
+        }
+      },
+      "Ticker-section": {
+        "type": "Ticker-section",
+        "blocks": {
+          "block_hbRCqK": {
+            "type": "block",
+            "settings": {
+              "title1": "<p>(New Customers Only) Buy The Summer Set, Get 4 FREE Ghia Tumblers | Use code <strong>FIRSTSPRITZ</strong></p>"
+            }
+          }
+        },
+        "block_order": [
+          "block_hbRCqK"
+        ],
+        "settings": {
+          "custom_class": "",
+          "title": "",
+          "speed": 120,
+          "gap": 48,
+          "padding_top": 12,
+          "padding_bottom": 12,
+          "mobile_padding_top": 4,
+          "mobile_padding_bottom": 8,
+          "color_text": "#ffffff",
+          "color_background": "#f07422"
+        }
+      }
+    },
+    "content_for_index": []
+  },
+  "presets": {
+    "Default": {
+      "sections": {
+        "featured-collection": {
+          "type": "featured-collection",
+          "settings": {
+            "collection": "frontpage"
+          }
+        },
+        "featured-product": {
+          "type": "featured-product",
+          "settings": {}
+        }
+      },
+      "content_for_index": [
+        "featured-collection",
+        "featured-product"
+      ]
+    }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      ".prose h6 {margin: 0px !important;}",
+      ".page-landing_page iframe {display: none;}"
+    ]
+  }
+}

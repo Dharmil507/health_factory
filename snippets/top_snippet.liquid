@@ -1,0 +1,33 @@
+<div class="jdgm-widget jdgm-preview-badge rating-star">
+      {{ product.metafields.judgeme.badge }}
+</div>
+<h1 class="main-product-title">{{ product.title }}</h1>
+{% if product.metafields.custom.short_line != blank %}
+<div class="small-description">{{ product.metafields.custom.short_line }}</div>
+{% endif %}
+<div class="benefits-block">
+{% if product.metafields.custom.benefits.value != blank %}
+<div class="bmtabcontent">
+    <div class="benefitswrap">
+        {% for benefits in product.metafields.custom.benefits.value %}
+            <div class="benefits-item">
+                {% if benefits.image != blank %}
+                <div class="benefits-image">
+                    <img src="{{ benefits.image | img_url: 'master' }}" width="" height="" alt="benefits Image">
+                </div>
+                {% endif %}
+                {% if benefits.title != blank %}
+                    <div class="benefits-content-title"> 
+                        {% if benefits.richtitle != blank %}
+                            {{ benefits.richtitle | metafield_tag }}
+                        {% else %}
+                            {{ benefits.title }}
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+</div>

@@ -1,0 +1,6 @@
+{% comment %}Only the items – no header/footer{% endcomment %}
+<div class="scd__items">
+  {% for item in cart.items %}
+    {% render 'cart-drawer-item', item: item %}
+  {% endfor %}
+</div>

@@ -1,0 +1,188 @@
+{% assign first_variant = product.selected_or_first_available_variant %}
+
+<div class="addon-card"
+     data-product-handle="{{ product.handle }}"
+     data-product-id="{{ product.id }}"
+     data-first-variant-id="{{ first_variant.id }}"
+     tabindex="0">
+
+  <a href="{{ product.url }}" class="addon-card__image-wrapper">
+    {% assign png_image = product.metafields.custom.png_image %}
+    {% if png_image %}
+      <img class="addon-image" src="{{ png_image | img_url: 'master' }}" alt="{{ product.title }}">
+    {% else %}
+      <img class="addon-image" src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title }}">
+    {% endif %}
+  </a>
+
+  <a href="{{ product.url }}" class="addon-card__content">
+    <h3 class="addon-card__title">{{ product.title | truncatewords: 7, "..." }}</h3>
+    <div class="addon-card__price">
+      
+      {{ first_variant.price | money }}
+      {% if first_variant.compare_at_price > first_variant.price %}
+        <del class="addon-card__compare">{{ first_variant.compare_at_price | money }}</del>
+      {% endif %}
+    </div>
+  </a>
+
+  <!-- DATE + QTY + ADD BUTTON -->
+  {% comment %} <div class="add-to-cart-below-block">
+    <div class="add-to-cart-content">
+      <div class="add-to-cart-title">{{ product.title }}</div>
+
+      <!-- DATE -->
+      <input type="date"
+             class="addon-date"
+             min="{{ 'now' | date: '%Y-%m-%d' }}"
+             value="{{ 'now' | date: '%Y-%m-%d' }}"
+             style="margin-top:10px;">
+    <!-- QTY UI -->
+    <div class="addon-qty-wrapper" style="margin-top:10px; display:flex; align-items:center; gap:10px;">
+
+      <button class="qty-minus" type="button" style="padding:5px 10px;">−</button>
+
+      <input type="number"
+            class="addon-qty"
+            min="2"
+            value="2"
+            style="width:60px; text-align:center;">
+
+      <button class="qty-plus" type="button" style="padding:5px 10px;">+</button>
+
+    </div>
+
+    <!-- Error Message -->
+    <div class="qty-error" style="color:red; font-size:12px; display:none;">
+      Quantity must be minimum 2
+    </div>
+
+
+      <!-- REAL ADD TO CART BUTTON -->
+      <button class="addon-add-btn" style="margin-top:15px;">
+        Add to Cart
+      </button>
+
+    </div>
+  </div> {% endcomment %}
+
+</div>
+
+
+{% comment %} <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  if (window._addonBound) return;
+  window._addonBound = true;
+
+  /* -----------------------------------
+       QTY BUTTON LOGIC 
+  ----------------------------------- */
+  document.querySelectorAll(".addon-card").forEach(card => {
+    const qtyInput = card.querySelector(".addon-qty");
+    const minusBtn = card.querySelector(".qty-minus");
+    const plusBtn = card.querySelector(".qty-plus");
+    const errorMsg = card.querySelector(".qty-error");
+
+    // Plus button
+    plusBtn.addEventListener("click", () => {
+      qtyInput.value = Number(qtyInput.value) + 1;
+      errorMsg.style.display = "none";
+    });
+
+    // Minus button
+    minusBtn.addEventListener("click", () => {
+      let current = Number(qtyInput.value);
+
+      if (current > 2) {
+        qtyInput.value = current - 1;
+        errorMsg.style.display = "none";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    });
+
+    // Prevent blank input
+    qtyInput.addEventListener("input", () => {
+      if (!qtyInput.value || Number(qtyInput.value) < 2) {
+        qtyInput.value = 2;
+        errorMsg.style.display = "block";
+      } else {
+        errorMsg.style.display = "none";
+      }
+    });
+  });
+
+  /* -----------------------------------
+        ADD TO CART LOGIC 
+  ----------------------------------- */
+  document.querySelectorAll(".addon-add-btn").forEach(btn => {
+    btn.addEventListener("click", async function (e) {
+      e.preventDefault();
+
+      const card = this.closest(".addon-card");
+      const variantId = Number(card.dataset.firstVariantId);
+      const qty = Number(card.querySelector(".addon-qty").value);
+      const dateValue = card.querySelector(".addon-date").value || "";
+
+      if (!dateValue) {
+        alert("Please select a date!");
+        return;
+      }
+
+      if (qty < 2) {
+        alert("Minimum quantity is 2");
+        return;
+      }
+
+      const payload = {
+        items: [
+          {
+            id: variantId,
+            quantity: qty,
+            properties: { "Date": dateValue }
+          }
+        ]
+      };
+
+      try {
+        await fetch("/cart/add.js", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        localStorage.setItem("openDrawerAfterReload", "1");
+        location.reload();
+
+      } catch (error) {
+        console.error("Cart Error:", error);
+      }
+    });
+  });
+
+});
+
+
+/* -----------------------------------
+   OPEN CART AFTER RELOAD
+----------------------------------- */
+window.addEventListener("load", function () {
+  if (localStorage.getItem("openDrawerAfterReload") !== "1") return;
+
+  localStorage.removeItem("openDrawerAfterReload");
+
+  const observer = new MutationObserver(() => {
+    const drawer = document.querySelector("#shopify-section-cart-drawer");
+    const icon = document.querySelector(".sf-cart-icon");
+
+    if (drawer && icon) {
+      observer.disconnect();
+      requestAnimationFrame(() => icon.click());
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+</script>
+ {% endcomment %}

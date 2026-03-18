@@ -1,0 +1,339 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    color: {{ section.settings.color_text }};
+    background-color: {{ section.settings.color_background }};
+    position: relative;
+    overflow:hidden;
+    .global-container {
+        padding: 0px 245px;
+    }
+    .common-pagination {
+        display:none;
+        span.swiper-pagination-bullet {
+            background: #682A2F !important;
+            &::after{
+                 background: #682A2F !important;
+            }
+        }  
+        span.swiper-pagination-bullet.swiper-pagination-bullet-active{
+            background: hsl(355deg 42% 29% / 20%) !important;
+        }
+    }
+}
+.claim-content-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    background: #FFD57B;
+    padding-bottom: 42px;
+    width: 100%;
+}
+
+img.claim-cion {
+    min-height: 80px;
+    max-height: 80px;
+}
+/* .claim-swiper-block:nth-child(6),
+.claim-swiper-block:nth-child(5),
+.claim-swiper-block:nth-child(2){
+    img.claim-cion {
+        mix-blend-mode: multiply;
+    }
+} */
+.claim-name {
+    font-weight: 470;
+    font-size: 24px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+}
+
+.claim-text {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0;
+    text-align: center;
+    font-family: 'quicksandsemibold';
+    max-width: 270px;
+    margin-top: 12px;
+}
+
+.claim-swiper-block {
+    display: flex;
+    width: 24%;
+    flex: none;
+}
+
+.claim-wrapper {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+img.claim-true {
+    position: absolute;
+}
+
+.claim-text-wrap {
+    margin-top: 32px;
+}
+
+svg.svg-value {
+    width: 100%;
+    margin-top: -10px;
+    scale: 1.01;
+}
+
+.claim-swiper {
+    margin-top: 68px;
+}
+.clean_hero .along-text {
+    max-width: 660px;
+}
+.clean_hero h2 {
+    max-width: 600px;
+}
+ .healthy_claims  h2,
+.healthy_claims .along-text {
+    max-width: 720px;
+}
+@media only screen and (max-width: 1660px) {
+    #shopify-section-{{ section.id }} .global-container {
+        padding: 0px 80px;
+    }
+    
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+    
+
+}
+@media only screen and (max-width: 1400px) {
+    .claim-swiper-block{
+        width: 30%;
+    }
+}
+@media only screen and (max-width: 991px) {
+    #shopify-section-{{ section.id }} .global-container {
+        padding: 0px 50px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        .common-pagination {
+            display:flex;
+            margin-top:24px;
+        }
+    }
+        #shopify-section-{{ section.id }} .global-container {
+        padding: 0px 16px;
+    }
+    svg.svg-value{
+        scale: 1.16;
+    }
+    .healthy_claims h2 {
+        max-width: 320px;
+    }
+    .claim-swiper {
+        margin-top: 24px;
+    }
+    .claim-wrapper {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap:0px;
+    }
+    .claim-swiper-block {
+        width: 100%;
+    }
+    .claim-content-block {
+        overflow: hidden;
+    }
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+        <div class="centerlized-block">
+            <h2>{{ section.settings.title }}</h2>
+            <div fade-in-anim class="along-text">{{ section.settings.text }}</div>
+        </div>
+        <div fade-in-anim class="claim-swiper claim-{{ section.id }}">
+            <div class="claim-wrapper">
+                {% for block in section.blocks %}
+                    <div class="claim-swiper-block">
+                        <div class="claim-content-block">
+                        {% render 'value-card_svg' %}
+                        {% if block.settings.image1 != blank %}
+                            <img class="claim-true" src="{{ block.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image1.alt }}"> 
+                        {% endif %}
+                        {% if block.settings.image != blank %}
+                            <img class="claim-cion" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}"> 
+                        {% endif %}
+                        <div class="claim-text-wrap">
+                            <div class="claim-name">{{ block.settings.name }}</div>
+                            <div class="claim-text">{{ block.settings.text }}</div>
+                        </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="common-pagination pagination-{{ section.id }}"></div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if ($(window).width() < 769) {
+        const swiperfetured = new Swiper('.claim-{{ section.id }}', {
+            slidesPerView: 1.25,
+            spaceBetween: 8,
+            wrapperClass: 'claim-wrapper',
+            slideClass: 'claim-swiper-block',
+            pagination: {
+                el: '.pagination-{{ section.id }}',
+                clickable:true,
+            },
+        });
+    }
+});
+</script>
+
+{% schema %}
+{
+    "name": "Healthy Claims",
+    "class": "index-section healthy_claims",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "text",
+            "label": "Description"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Healthy Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image1",
+                    "label": "True Icon"
+                },
+                {
+                    "type": "text",
+                    "id": "name",
+                    "label": "Name"
+                },
+                {
+                    "type": "richtext",
+                    "id": "text",
+                    "label": "Description"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Healthy Claims"
+        }
+    ]
+}
+{% endschema %}

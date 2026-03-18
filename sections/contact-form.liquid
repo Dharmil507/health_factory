@@ -1,0 +1,428 @@
+{%- assign st = section.settings -%}
+<section data-section-type="contact-page" data-section-id={{ section.id }}>
+  <div class="{{ section.settings.container }} mt-7 pb-7 xl:mt-15 xl:pb-15">
+    <div class="contact-flex flex flex-wrap-reverse xl:flex-wrap ">
+      <div class="contact-container {% if section.blocks.size > 0 %}xl:w-8/12 xl:pr-24 w-full{% else %}xl:w-6/12 mx-auto w-full{% endif %}">
+        {%- if st.title != blank -%}
+        <h3 class="text-2xl font-medium mb-2">{{ st.title }}</h3>
+        {%- endif -%}
+        {% if section.settings.text1 != blank and st.title == blank %}
+            <h1 class="contact-title">
+                <span>{{ section.settings.text1 }}</span>
+                <span class="image-heading">
+                        {% if section.settings.title2 != blank %}
+                            <span>{{ section.settings.title2 }}</span>
+                        {% endif %}
+                        {% if section.settings.h2image != blank %}
+                            <div class="gifimg">
+                                <img src="{{ section.settings.h2image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.h2image.alt }}">
+                            </div>
+                        {% endif %}
+                        {% if section.settings.title3 != blank %}
+                            <span>{{ section.settings.title3 }}</span>
+                        {% endif %}
+                </span>
+            </h1>
+        {% endif %}
+        {%- if st.description != blank -%}
+        <div style="color: var(--color-secondary);" class="mb-10">{{ st.description }}</div>
+        {%- endif -%}
+        {%- form 'contact' -%}
+          {%- capture success_message -%}
+            {{ 'contact.form.post_success' | t }}
+          {%- endcapture -%}
+          {% render 'form__success', form: form, success_message: success_message %}
+          {% render 'form__error', form: form %}
+          <div class="grid grid-cols-1 sm:grid-cols-2 mb-[15px] gap-4">
+            {% if section.settings.show_name %}
+            <div class="w-full">
+              <input type="text" class="w-full align-middle" name="contact[name]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" id="inputName" placeholder="{{ 'contact.form.name' | t }}">
+              <div id="name-error" class="error-font text-red-600 text-sm mt-1 hidden">
+                Name cannot exceed 10 words.
+              </div>
+            </div>
+            {% endif %}
+            <div class="w-full">
+              <input type="email" class="w-full align-middle" name="contact[email]" required autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" id="inputEmail" placeholder="{{ 'contact.form.email' | t }}">
+              <div id="email-error" class="error-font text-red-600 text-sm mt-1 hidden">
+                Only Gmail addresses allowed and must start with a letter.
+              </div>
+            </div>
+            {% if section.settings.show_phone %}
+            <div class="w-full col-span-2">
+              <input type="tel" class="w-full align-middle" name="contact[phone]" autocorrect="off" autocapitalize="off" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" id="inputPhone" placeholder="{{ 'contact.form.phone' | t }}">
+            </div>
+            {% endif %}
+          </div>
+          <div class="grid mb-[20px]">
+            <div class="w-full">
+              <textarea class="w-full align-middle" name="contact[body]" rows="8" required placeholder="{{ 'contact.form.message' | t }}" id="textareaMessage">{%- if form.body -%}{{ form.body }}{%- endif -%}</textarea>
+            </div>
+          </div>
+          {% if section.settings.show_signup_email %}
+          <div class="checkbox-wrap flex items-start mb-[30px]">
+            <label for="save-info" class="flex items-start cursor-pointer">
+              
+              <!-- Hidden native checkbox -->
+              <input type="checkbox" name="contact[saveInfo]" id="save-info"
+                class="peer hidden">
+
+              <!-- Custom styled checkbox -->
+              <span class="custom-box w-[14px] h-[14px] block"></span>
+
+              <span class="ml-[12px] mt-[-4px]">
+                {{ 'contact.form.save_infor_message' | t }}
+              </span>
+            </label>
+          </div>
+
+          {% endif %}
+          <button type="submit" class="sf__btn sf__btn-primary">{{ 'contact.form.send' | t }}</button>
+        {%- endform -%}
+      </div>
+      {% if section.blocks.size > 0 %}
+      <div class="w-full md:flex md:-mx-4 xl:mx-0 xl:w-4/12 xl:block xl:mb-0 mb-7">
+        {% for block in section.blocks %}
+          {% assign bs = block.settings %}
+          {% case block.type %}
+            {% when 'textblock' %}
+              <div class="md:w-3/12 md:px-4 xl:w-full xl:px-0 sf__text-block mb-7">
+                <h3 class="font-medium mb-5 text-lg">{{ bs.title }}</h3>
+                <div style="color: var(--color-secondary);">{{ bs.content }}</div>
+              </div>
+           {% when 'socialmedia' %}
+              <div class="md:w-3/12 md:px-4 xl:w-full xl:px-0 sf__text-block mb-7">
+                <h3 class="font-medium mb-5 text-lg">{{ bs.title }}</h3>
+                <div class="-mx-4">{% render 'social-media-links' %}</div>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="contact-block-rwap">
+      {% for block in section.blocks %}
+          {% case block.type %}
+              {% when 'block' %}
+              <div class="contact-block-content">
+                  {% render 'top_contact-svg' %}
+                  {% if block.settings.image != blank %}
+                      <div class="contact-image-wrap"> 
+                          <img class="contact-image" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                      </div>
+                  {% endif %}
+                  <div class="contact-content">
+                      <div class="contact-title">{{ block.settings.text }}</div>
+                      <div class="contact_text-content">{{ block.settings.text1 }}</div>
+                  </div>
+              </div>
+          {% endcase %}
+        {% endfor %}
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('contact_form');
+    if (!form) return;
+
+    const nameInput   = document.getElementById('inputName');
+    const emailInput  = document.getElementById('inputEmail');
+    const nameError   = document.getElementById('name-error');
+    const emailError  = document.getElementById('email-error');
+    const nameCounter = document.getElementById('name-counter');
+
+    // Gmail + first character must be a letter
+    const gmailRegex = /^[a-zA-Z][a-zA-Z0-9._%+-]*@gmail\.com$/i;
+
+    // ========= AUTO-FILL FROM LOCALSTORAGE =========
+    if (nameInput && localStorage.getItem('contact_name')) {
+        nameInput.value = localStorage.getItem('contact_name');
+    }
+
+    if (emailInput && localStorage.getItem('contact_email')) {
+        emailInput.value = localStorage.getItem('contact_email');
+    }
+
+    // ========= NAME VALIDATION (Max 50 characters) =========
+    function validateName() {
+        if (!nameInput) return true;
+
+        const value = nameInput.value.trim();
+        const charCount = value.length;
+
+        if (charCount === 0) {
+            nameError.classList.add('hidden');
+            nameError.textContent = '';
+            nameInput.setCustomValidity('');
+            if (nameCounter) nameCounter.textContent = '0 / 50';
+            if (nameCounter) nameCounter.classList.remove('text-red-600');
+            return true;
+        }
+
+        if (charCount > 50) {
+            nameError.textContent = `Name cannot exceed 50 characters (currently ${charCount})`;
+            nameError.classList.remove('hidden');
+            nameInput.setCustomValidity('Name too long');
+            if (nameCounter) nameCounter.classList.add('text-red-600');
+        } else {
+            nameError.classList.add('hidden');
+            nameError.textContent = '';
+            nameInput.setCustomValidity('');
+            if (nameCounter) nameCounter.classList.remove('text-red-600');
+        }
+
+        if (nameCounter) nameCounter.textContent = `${charCount} / 50`;
+
+        return charCount <= 50;
+    }
+
+    // ========= EMAIL VALIDATION (Gmail + starts with letter) =========
+    function validateEmail() {
+        if (!emailInput) return true;
+
+        const value = emailInput.value.trim();
+
+        if (value === '') {
+            emailError.classList.add('hidden');
+            emailError.textContent = '';
+            emailInput.setCustomValidity('');
+            return true;
+        }
+
+        if (!/^[a-zA-Z]/.test(value.charAt(0))) {
+            emailError.textContent = 'Email must start with a letter (not number or symbol)';
+            emailError.classList.remove('hidden');
+            emailInput.setCustomValidity('Invalid start');
+            return false;
+        }
+
+        if (!gmailRegex.test(value)) {
+            emailError.textContent = 'Only Gmail addresses are allowed (e.g. john@gmail.com)';
+            emailError.classList.remove('hidden');
+            emailInput.setCustomValidity('Only Gmail allowed');
+            return false;
+        }
+
+        emailError.classList.add('hidden');
+        emailError.textContent = '';
+        emailInput.setCustomValidity('');
+        return true;
+    }
+
+    // Real-time validation
+    if (nameInput) nameInput.addEventListener('input', validateName);
+    if (emailInput) emailInput.addEventListener('input', validateEmail);
+
+    // ========= ON SUBMIT: VALIDATION + SAVE TO LOCALSTORAGE =========
+    form.addEventListener('submit', function (e) {
+        const nameValid = validateName();
+        const emailValid = validateEmail();
+
+        if (!nameValid || !emailValid) {
+            e.preventDefault();
+            if (!nameValid) nameInput.reportValidity();
+            if (!emailValid) emailInput.reportValidity();
+            return;
+        }
+
+        // Save to localStorage
+        if (nameInput) localStorage.setItem('contact_name', nameInput.value);
+        if (emailInput) localStorage.setItem('contact_email', emailInput.value);
+    });
+
+    // Initial reset
+    if (nameCounter) nameCounter.textContent = `${nameInput?.value.length || 0} / 50`;
+});
+</script>
+
+
+<style>
+  .custom-box {
+  border: 1px solid #682A2F4D;
+  border-radius: 4px;
+  position: relative;
+  transition: all 0.2s ease;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.checkbox-wrap {
+    color: #682A2F;
+}
+.peer:checked + .custom-box {
+  background-color: #682A2F;
+  border-color: #682A2F;
+}
+
+.peer:checked + .custom-box::after {
+  content: "";
+  position: absolute;
+  left: auto;
+  top: 7%;
+  width: 25%;
+  height: 61%;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.contact-container input#save-info {
+    position: absolute;
+    opacity: 0;
+}
+</style>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container type",
+      "default": "container-fluid",
+      "options": [
+        {
+          "value": "container-fluid",
+          "label": "Default"
+        },
+        {
+          "value": "w-full",
+          "label": "Full width"
+        },
+        {
+          "value": "container",
+          "label": "Use container box"
+        }
+      ]
+    },
+    {
+          "type": "header",
+          "content": "Block Content"
+    },
+    {
+        "type": "text",
+        "id": "text1",
+        "label": "Heading H1"
+    },
+    {
+        "type": "text",
+        "id": "text2",
+        "label": "Heading H2"
+    },
+    {
+      "type": "header",
+      "content": "Title With Image"
+    },
+    {
+        "type": "text",
+        "id": "title2",
+        "label": "Text Before Iamge"
+    },
+     {
+        "type": "image_picker",
+        "id": "h2image",
+        "label": "Center Image"
+    },
+    {
+        "type": "text",
+        "id": "title3",
+        "label": "Text After Iamge"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "We would love to hear from you."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>If you’ve got great products your making or looking to work with us then drop us a line.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Contact form"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_name",
+      "label": "Show field name",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Show field phone number",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_signup_email",
+      "label": "Show email sign up",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "textblock",
+      "name": "Text block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Block Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>7895 Piermont Dr NE Albuquerque, NM 198866, <a href='#'>See Our Stores</a></p>"
+        }
+      ]
+    },
+    {
+        "type": "block",
+        "name": "Contact Block",
+        "settings": [
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Image"
+            },
+            {
+                "type": "richtext",
+                "id": "text",
+                "label": "Title"
+            },
+            {
+                "type": "richtext",
+                "id": "text1",
+                "label": "Designation"
+            },
+        ]
+    },
+    {
+      "type": "socialmedia",
+      "name": "Social media",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Social Media"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

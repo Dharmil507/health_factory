@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {}
+    },
+    "custom_code_DdkUnj": {
+      "type": "custom-code",
+      "disabled": true,
+      "name": "Custom css code",
+      "settings": {
+        "custom_css": ""
+      }
+    },
+    "175750362186adae4a": {
+      "type": "apps",
+      "settings": {
+        "heading": "Find Store",
+        "subheading": "",
+        "header_alignment": "center",
+        "container": "container",
+        "background_color": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "175748908796a4e38e": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "heading": "Find Store",
+        "subheading": "",
+        "header_alignment": "center",
+        "container": "container",
+        "background_color": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_code_DdkUnj",
+    "175750362186adae4a",
+    "175748908796a4e38e"
+  ]
+}

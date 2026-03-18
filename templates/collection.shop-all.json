@@ -1,0 +1,289 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-page-header",
+      "blocks": {
+        "559106bb-028d-479c-a2e4-387721818c9f": {
+          "type": "banner",
+          "settings": {
+            "collection": "india-wide-deliveries"
+          }
+        },
+        "c77f58e0-1ebd-40c1-a8ea-292e25fd227e": {
+          "type": "banner",
+          "disabled": true,
+          "settings": {
+            "collection": "frontpage",
+            "image": "shopify://shop_images/Zero-Maida-Zero-Guilt_-1920x600_Bannerst.jpg"
+          }
+        },
+        "b30a822e-371d-45a4-b3e5-4f6d76d99bc5": {
+          "type": "banner",
+          "disabled": true,
+          "settings": {
+            "collection": "protein-cookie",
+            "image": "shopify://shop_images/Full-Pack-Shot-Banner_Web_New-ST_658d83db-b128-4d66-a062-1200edaa8ec2.jpg"
+          }
+        },
+        "338336c2-3d4d-4c65-9fd6-0281e3d029a6": {
+          "type": "banner",
+          "disabled": true,
+          "settings": {
+            "collection": "shop-all",
+            "image": "shopify://shop_images/Zero-Maida-Zero-Guilt_---1920x600_Bannerst.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "559106bb-028d-479c-a2e4-387721818c9f",
+        "c77f58e0-1ebd-40c1-a8ea-292e25fd227e",
+        "b30a822e-371d-45a4-b3e5-4f6d76d99bc5",
+        "338336c2-3d4d-4c65-9fd6-0281e3d029a6"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "w-full",
+        "layout": "without_breadcrumb",
+        "header_height": "adapt",
+        "text_alignment": "center",
+        "vertical_alignment": "center",
+        "text_color": "dark",
+        "bg_color": "#ffffff",
+        "bg_image": "shopify://shop_images/Updated-05_2.jpg",
+        "enable_parallax": false,
+        "upper_title": false,
+        "show_desc": false,
+        "collection_all_desc": ""
+      }
+    },
+    "main": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "26ef6509-772d-4c44-bd90-efc089bd9355": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "button",
+            "title": "Size",
+            "filtergroup": "XS,S,M,L,XL",
+            "show_label": true,
+            "use_accordion": true,
+            "open_filtergroup": true
+          }
+        },
+        "e12de6da-eab8-4abe-967c-06d0d959a18a": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "color",
+            "title": "Colors",
+            "filtergroup": "Blue, Red, White ,Black ,Pink ,Silver,Purple,Brown,Yellow,Grey,Green,Tan,Violet,Dark Grey,Beige,Light Blue, Dark Blue, Light Grey, Light Pink, Mint, Rose Gold, Night Blue, Copper, Coral, Rosy Brown",
+            "show_label": false,
+            "use_accordion": false,
+            "open_filtergroup": true
+          }
+        },
+        "fa31a837-9c99-4c92-8cfe-0527ffbe7b15": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "default",
+            "title": "Prices",
+            "filtergroup": "$0-$50,$50-$100,$100-$150,$150-$200,$200-$300,$300-$400",
+            "show_label": false,
+            "use_accordion": false,
+            "open_filtergroup": true
+          }
+        },
+        "4903963a-90f0-4fe1-be23-ee4f8749e483": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "inrow",
+            "title": "Brands",
+            "filtergroup": "Minimog,Retrolie,Abby,Brook,Learts,Vagabond",
+            "show_label": false,
+            "use_accordion": false,
+            "open_filtergroup": true
+          }
+        },
+        "00b3badd-1613-4230-85d8-f87f04306aaa": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "design_filtergroup": "inrow",
+            "title": "Tags",
+            "filtergroup": "Dress,Tops,Shirts,Fashion,Hats,Sandal,Belt,Bags,Snacker,Denim,Minimog,Vagabond,Sunglasses, Beachwear,Vintage",
+            "show_label": false,
+            "use_accordion": true,
+            "open_filtergroup": true
+          }
+        }
+      },
+      "block_order": [
+        "26ef6509-772d-4c44-bd90-efc089bd9355",
+        "e12de6da-eab8-4abe-967c-06d0d959a18a",
+        "fa31a837-9c99-4c92-8cfe-0527ffbe7b15",
+        "4903963a-90f0-4fe1-be23-ee4f8749e483",
+        "00b3badd-1613-4230-85d8-f87f04306aaa"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "container": "container-fluid",
+        "grid_layout": "grid",
+        "grid_columns": "4",
+        "show_columns_switcher": false,
+        "pagination_limit": 15,
+        "paginate_type": "infinite",
+        "show_sorting": false,
+        "show_filter": false,
+        "filters_type": "tags_filter",
+        "sidebar": "leftColumn",
+        "sidebar_title": "Filters",
+        "limit_height_widget": false,
+        "limit_height": 300,
+        "change_product_variant_on_fitlering": true,
+        "show_product_count": true,
+        "collapsed_groups": "",
+        "color_swatches": ""
+      }
+    },
+    "collection_grid_tab_V79btA": {
+      "type": "Collection-Grid-Tab",
+      "blocks": {
+        "block_CqGUfF": {
+          "type": "block",
+          "settings": {
+            "collection_image": "shopify://shop_images/Vector_11.webp",
+            "collection_name": "All Products",
+            "collection": "shop-all"
+          }
+        },
+        "block_gBxCyW": {
+          "type": "block",
+          "settings": {
+            "collection_image": "shopify://shop_images/Vector_12.webp",
+            "collection_name": "Protein",
+            "collection": "protein"
+          }
+        },
+        "block_EhmTMf": {
+          "type": "block",
+          "settings": {
+            "collection_image": "shopify://shop_images/Vector_13.webp",
+            "collection_name": "everyday",
+            "collection": "everyday"
+          }
+        },
+        "block_3EBhUx": {
+          "type": "block",
+          "settings": {
+            "collection_image": "shopify://shop_images/Vector_14.webp",
+            "collection_name": "gourmet",
+            "collection": "gourmet"
+          }
+        },
+        "block_iapNfX": {
+          "type": "block",
+          "settings": {
+            "collection_image": "shopify://shop_images/Vector_15.webp",
+            "collection_name": "Snacking",
+            "collection": "snacking"
+          }
+        },
+        "block_qLpGqf": {
+          "type": "block",
+          "disabled": true,
+          "settings": {
+            "collection_image": "shopify://shop_images/Vector_16.webp",
+            "collection_name": "Combo",
+            "collection": "combos"
+          }
+        }
+      },
+      "block_order": [
+        "block_CqGUfF",
+        "block_gBxCyW",
+        "block_EhmTMf",
+        "block_3EBhUx",
+        "block_iapNfX",
+        "block_qLpGqf"
+      ],
+      "name": "Collection Grid Tab",
+      "settings": {
+        "custom_class": "",
+        "title": "Healthy or hearty, there’s a fit for your routine.",
+        "padding_top": 48,
+        "padding_bottom": 0,
+        "laptop_padding_top": 48,
+        "laptop_padding_bottom": 0,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 20,
+        "color_text": "#682a2f",
+        "color_background": "#f99e3d",
+        "check": true
+      }
+    },
+    "join_club_UhJM6R": {
+      "type": "Join_club",
+      "name": "Join Club Banner",
+      "settings": {
+        "custom_class": "",
+        "text1": "Join The health",
+        "text2": "factory Club",
+        "image": "shopify://shop_images/Vector_9.webp",
+        "join1": "Join The Health Factory and be part of a wholesome, innovative, and thriving brand.",
+        "image1": "shopify://shop_images/Vector_10.webp",
+        "join2": "Subscribe Now",
+        "image2": "shopify://shop_images/Group_80.webp",
+        "href": "shopify://pages/subscription",
+        "padding_top": 160,
+        "padding_bottom": 160,
+        "laptop_padding_top": 140,
+        "laptop_padding_bottom": 140,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 60,
+        "color_text": "#682a2f",
+        "color_background": "#ffffff"
+      }
+    },
+    "blog_swiper_section_XUPmnq": {
+      "type": "Blog_swiper-section",
+      "name": "Blog Swiper",
+      "settings": {
+        "custom_class": "",
+        "title": "Flavour-First, Healthy Recipes.",
+        "href": "shopify://blogs/blogs",
+        "label": "Explore All",
+        "blog": "blogs",
+        "products_count": 3,
+        "padding_top": 80,
+        "padding_bottom": 100,
+        "laptop_padding_top": 80,
+        "laptop_padding_bottom": 100,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 60,
+        "color_text": "",
+        "color_background": "#fff9ef",
+        "check": true
+      }
+    }
+  },
+  "order": [
+    "collection-header",
+    "main",
+    "collection_grid_tab_V79btA",
+    "join_club_UhJM6R",
+    "blog_swiper_section_XUPmnq"
+  ]
+}

@@ -1,0 +1,52 @@
+{%- assign search_display = header_settings.search -%}
+
+{% unless search_display == 'hide' %}
+    <m-search-popup
+      class="sf-search-form flex items-center{% if icon_left == true %} pr-4{% endif %} {{ box_size }} {%- if search_display == 'show_full' -%} sf-search-form--full border border-color-border hover:border-gray-400 rounded-md{%- endif -%}"
+      data-open-search-popup
+    >
+      {% if icon_left == true %}
+          <button class="flex items-center py-2 px-3">
+              <span class="sf__tooltip-item block sf__tooltip-bottom sf__tooltip-style-2">
+                  {% comment %} <svg class="w-[18px] h-[18px]" fill="currentColor" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <path d="M508.5 468.9L387.1 347.5c-2.3-2.3-5.3-3.5-8.5-3.5h-13.2c31.5-36.5 50.6-84 50.6-136C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c52 0 99.5-19.1 136-50.6v13.2c0 3.2 1.3 6.2 3.5 8.5l121.4 121.4c4.7 4.7 12.3 4.7 17 0l22.6-22.6c4.7-4.7 4.7-12.3 0-17zM208 368c-88.4 0-160-71.6-160-160S119.6 48 208 48s160 71.6 160 160-71.6 160-160 160z"/>
+                  </svg> {% endcomment %}
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_857_194)">
+                    <path d="M23.04 23.0409L17.52 17.5209M0.959961 10.6209C0.959961 11.8895 1.20982 13.1457 1.69528 14.3177C2.18075 15.4897 2.8923 16.5546 3.78931 17.4516C4.68632 18.3486 5.75123 19.0602 6.92324 19.5456C8.09524 20.0311 9.35139 20.2809 10.62 20.2809C11.8885 20.2809 13.1447 20.0311 14.3167 19.5456C15.4887 19.0602 16.5536 18.3486 17.4506 17.4516C18.3476 16.5546 19.0592 15.4897 19.5446 14.3177C20.0301 13.1457 20.28 11.8895 20.28 10.6209C20.28 9.35237 20.0301 8.09622 19.5446 6.92422C19.0592 5.75221 18.3476 4.6873 17.4506 3.79029C16.5536 2.89327 15.4887 2.18172 14.3167 1.69626C13.1447 1.2108 11.8885 0.960938 10.62 0.960938C9.35139 0.960938 8.09524 1.2108 6.92324 1.69626C5.75123 2.18172 4.68632 2.89327 3.78931 3.79029C2.8923 4.6873 2.18075 5.75221 1.69528 6.92422C1.20982 8.09622 0.959961 9.35237 0.959961 10.6209Z" stroke="#F07422" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <defs>
+                    <clipPath id="clip0_857_194">
+                    <rect width="24" height="24" fill="white"/>
+                    </clipPath>
+                    </defs>
+                  </svg>
+                  <span class="sf__tooltip-content">{{ 'general.search.placeholder_short' | t }}</span>
+              </span>
+          </button>
+      {% endif %}
+      {%- if search_display == 'show_full' -%}
+        <span class="pl-3 text-[#666] whitespace-nowrap">{{ 'general.search.placeholder' | t }}</span>
+      {%- endif -%}
+      {% if icon_left == blank or icon_left == false %}
+          <button type="submit" class="py-2 px-3">
+              <span class="sf__tooltip-item block sf__tooltip-bottom sf__tooltip-style-2">
+                  {% comment %} <svg class="w-[18px] h-[18px]" fill="currentColor" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <path d="M508.5 468.9L387.1 347.5c-2.3-2.3-5.3-3.5-8.5-3.5h-13.2c31.5-36.5 50.6-84 50.6-136C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c52 0 99.5-19.1 136-50.6v13.2c0 3.2 1.3 6.2 3.5 8.5l121.4 121.4c4.7 4.7 12.3 4.7 17 0l22.6-22.6c4.7-4.7 4.7-12.3 0-17zM208 368c-88.4 0-160-71.6-160-160S119.6 48 208 48s160 71.6 160 160-71.6 160-160 160z"/>
+                  </svg> {% endcomment %}
+                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_857_194)">
+                    <path d="M23.04 23.0409L17.52 17.5209M0.959961 10.6209C0.959961 11.8895 1.20982 13.1457 1.69528 14.3177C2.18075 15.4897 2.8923 16.5546 3.78931 17.4516C4.68632 18.3486 5.75123 19.0602 6.92324 19.5456C8.09524 20.0311 9.35139 20.2809 10.62 20.2809C11.8885 20.2809 13.1447 20.0311 14.3167 19.5456C15.4887 19.0602 16.5536 18.3486 17.4506 17.4516C18.3476 16.5546 19.0592 15.4897 19.5446 14.3177C20.0301 13.1457 20.28 11.8895 20.28 10.6209C20.28 9.35237 20.0301 8.09622 19.5446 6.92422C19.0592 5.75221 18.3476 4.6873 17.4506 3.79029C16.5536 2.89327 15.4887 2.18172 14.3167 1.69626C13.1447 1.2108 11.8885 0.960938 10.62 0.960938C9.35139 0.960938 8.09524 1.2108 6.92324 1.69626C5.75123 2.18172 4.68632 2.89327 3.78931 3.79029C2.8923 4.6873 2.18075 5.75221 1.69528 6.92422C1.20982 8.09622 0.959961 9.35237 0.959961 10.6209Z" stroke="#F07422" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <defs>
+                    <clipPath id="clip0_857_194">
+                    <rect width="24" height="24" fill="white"/>
+                    </clipPath>
+                    </defs>
+                  </svg>
+                  <span class="sf__tooltip-content">{{ 'general.search.placeholder_short' | t }}</span>
+              </span>
+          </button>
+      {% endif %}
+    </m-search-popup>
+{% endunless %}

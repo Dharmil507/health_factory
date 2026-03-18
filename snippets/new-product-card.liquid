@@ -1,0 +1,46 @@
+{% assign first_variant = product.selected_or_first_available_variant %}
+<div class="addon-card addon-card--atc"
+     data-product-id="{{ product.id }}"
+     data-product-handle="{{ product.handle }}"
+      data-variant-id="{{ first_variant.id }}">
+  <a href="{{ product.url }}" class="addon-card__image-wrapper">
+    {% assign png_image = product.metafields.custom.png_image %}
+    {% if png_image %}
+      <img class="addon-image" src="{{ png_image | img_url: 'master' }}" alt="{{ product.title }}">
+    {% else %}
+      <img class="addon-image" src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title }}">
+    {% endif %}
+    {% unless product.available %}
+     <span class="flex prod__tag prod__tag--soldout">
+       {{ 'products.product.sold_out' | t }}
+     </span>
+    {% endunless %}
+  </a>
+  <a href="{{ product.url }}" class="addon-card__content">
+      <h3 class="addon-card__title">{{ product.title | truncatewords: 7, "..." }}</h3>
+  </a>
+
+    <button type="button" class="addon-card__atc-btn addon-card__price">
+        Add to Cart - 
+        {{ first_variant.price | money }}
+        {% if first_variant.compare_at_price > first_variant.price %}
+          <del class="addon-card__compare">{{ first_variant.compare_at_price | money }}</del>
+        {% endif %}
+    </button>
+    <div class="mini-cart-form custom_purchase_wrapper" style="background:{{ product.metafields.custom.color | default:'#A16BAD' }}">
+      <div class="wraper-mini-form">
+        <div class="close-btn"><svg xmlns="http://www.w3.org/2000/svg" version="1" viewBox="0 0 24 24"><path d="M13 12l5-5-1-1-5 5-5-5-1 1 5 5-5 5 1 1 5-5 5 5 1-1z"/></svg></div>
+        <div class="top-bar-icon" style="background:{{ product.metafields.custom.color | default:'#A16BAD' }}"></div>
+        <h3 class="addon-card__title">{{ product.title | truncatewords: 7, "..." }}</h3>
+        {% if product.available %}
+        {% render 'new-custom-swatch', card_product: product %}
+        {% else %}
+          <div class="subscribe-form">
+              <a href="{{ product.url }}" class="subscribe-redirect">
+              <span>View Details</span>
+              </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+</div>

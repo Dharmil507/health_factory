@@ -1,0 +1,460 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.color_background }};
+    color: {{ section.settings.color_text }};
+    position: relative;
+    overflow:hidden;
+}
+.creative-grid-block {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    border-top-left-radius: 50px;
+    overflow: hidden;
+    border-top-right-radius: 50px;
+    background: #FFF9EF;
+}
+
+.creative-grid-right {
+    overflow: hidden;
+    padding: 80px 100px;    
+    padding-right: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.creative-container {
+    padding: 0px 20px;
+}
+.creative-grid-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+        min-height: 700px;
+}
+
+img.cg-image-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+}
+.creative-content-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 450px;
+    &:last-child{
+        max-width: 500px;
+        .creative-text{
+            width:100%;
+        }
+    }
+}
+.creative-content-block h2 {
+    font-size: 64px !important ;
+    text-align: inherit;
+    margin: 0;
+}
+   /*
+.creative-swiper-slide:last-child .creative-content-block h2 {
+  font-size: 48px !important;
+} */
+.creative-text {
+    margin-top: 12px;
+    font-family: 'quicksandsemibold';
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0;   
+     width: 95%;
+}
+.creative-text p {
+    margin-top: 12px;
+}
+.creative-text p strong {
+    font-weight: 470;
+    font-size: 16px;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+    background: #FFD57B;
+    border-radius: 2px;
+    padding: 1px 4px 3px;
+    border: 2px solid #FFF;
+}
+.creative-grid-left {
+    position: relative;
+}
+.creative-swiper-slide{
+    width:100%;
+}
+.creative-swiper-wrapper {
+    display: flex;
+}
+.creative-swiper-slide {
+    flex: none;
+}
+img.cg-image-banner {
+    opacity: 0;
+    transition: 0.3s;
+}
+img.cg-image-banner.active {
+    opacity: 1;
+}
+.creative-grid-right {
+    position: relative;
+}
+.creative-grid-right{
+    .common-pagination {
+        position: relative;
+        bottom: 0;
+        margin-top: 40px;
+        justify-content: flex-start;
+        span.swiper-pagination-bullet {
+            background: #682A2F !important;
+            &::after{
+                 background: #682A2F !important;
+            }
+        }  
+        span.swiper-pagination-bullet.swiper-pagination-bullet-active{
+            background: #682A2F40 !important
+        }
+    }
+}
+.cg--banner{
+    display:none;
+}
+@media only screen and (max-width: 1660px) {
+.creative-grid-right {
+    padding-top:50px;
+    padding-bottom:50px;
+    padding-left: 50px;
+    padding-right: 20px;
+}
+.creative-content-block {
+    &:last-child {
+        max-width: 440px;
+    }
+    h2 {
+        font-size: 48px !important;
+    }
+}
+/* .creative-swiper-slide:last-child .creative-content-block h2 {
+    font-size: 40px !important;
+} */
+.creative-text p {
+    margin-top: 8px;
+}
+}
+
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 991px) {
+    .creative-grid-block {
+        display: flex;
+        flex-direction: column;
+        border-top-left-radius: 25px;
+        border-top-right-radius: 25px;
+    }
+    .creative-grid-left {
+        aspect-ratio: 1/1;
+            min-height: 300px;
+    }
+    .creative-grid-right {background: #682A2F;color: #FFF;}
+    .creative-content-block {
+        &:last-child {
+            max-width: 90%;
+        }
+        h2 {
+        color: inherit !important;
+        }
+    }
+    #shopify-section-{{ section.id }} {
+        background-color: #F07422;
+    }
+    .creative-text p strong {
+        color: #682A2F;
+    }
+    .creative-grid-right {
+        & .common-pagination {
+            & span.swiper-pagination-bullet {
+                &::after {
+                    background: #ffffff !important;
+                }
+            }
+        }
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 767px) {
+.creative-container {
+    padding: 0px 16px;
+}
+.creative-content-block {
+    &:last-child {
+        max-width: 100%;
+    }
+    h2{
+        font-size: 36px !important;
+    }
+}
+.creative-grid-right{
+    .common-pagination {
+        span.swiper-pagination-bullet.swiper-pagination-bullet-active{
+            background: #FFFFFF40 !important
+        }
+    }
+}
+/* .creative-swiper-slide:last-child .creative-content-block h2 {
+    font-size: 32px !important;
+} */
+.creative-grid-right {
+    padding: 20px 15px;
+}
+.creative-text {
+    font-size: 15px;
+}
+.creative-text p strong {
+    font-size: 14px;
+}
+.creative-grid-left {
+    display: none;
+}
+img.cg--banner {
+    display: block;
+}
+
+.creative-grid-right {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+.creative-content-block {
+    padding: 16px 20px;
+    padding-bottom: 0;
+}
+
+.common-pagination {
+    padding: 0px 20px;
+    padding-bottom: 24px;
+}
+}
+@media only screen and (max-width: 450px) {
+.creative-content-block {
+    h2{
+        font-size: 32px !important;
+    }
+}
+}
+{% endstyle %}
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="creative-container">
+        <div fade-in-anim class="creative-grid-block">
+            <div class="creative-grid-left">
+                {% for block in section.blocks %}
+                    {% if block.settings.collection_image != blank %}
+                        <img data-index="{{ forloop.index }}" class="cg-image-banner" src="{{ block.settings.collection_image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image1.alt }}">
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <div class="creative-grid-right">
+                <div class="creative-swiper creative-{{ section.id }}">
+                    <div class="creative-swiper-wrapper">
+                        {% for block in section.blocks %}
+                            <div class="creative-swiper-slide">
+                                {% if block.settings.collection_mobile_image != blank %}
+                                    <img class="cg--banner" src="{{ block.settings.collection_mobile_image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image1.alt }}">
+                                    {% else %}
+                                     <img class="cg--banner" src="{{ block.settings.collection_image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image1.alt }}"> 
+                                {% endif %}
+                                <div class="creative-content-block">
+                                    <h2>{{ block.settings.title }}</h2>
+                                    <div class="creative-text">{{ block.settings.text1 }}</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="common-pagination pagination-{{ section.id }}"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const allImages = document.querySelectorAll('.creative-grid-left .cg-image-banner');
+  function syncImageWithSlide(activeIndex) {
+    allImages.forEach((img, idx) => {
+      img.classList.toggle('active', idx == activeIndex);
+    });
+  }
+  const swipercreative = new Swiper('.creative-{{ section.id }}', {
+    slidesPerView: 1,
+    spaceBetween: 24,
+    wrapperClass: 'creative-swiper-wrapper',
+    slideClass: 'creative-swiper-slide',
+    {% if section.settings.check1 != false %}
+    loop:true,
+    speed: 500,
+    autoplay: {
+          delay: 3000,
+    },
+    {% endif %}
+    pagination: {
+      el: '.pagination-{{ section.id }}',
+      clickable: true,
+    },
+    on: {
+      init: function () {
+        syncImageWithSlide(this.realIndex); 
+      },
+      slideChange: function () {
+        syncImageWithSlide(this.realIndex);
+      }
+    }
+  });
+  if (swipercreative.initialized) {
+    syncImageWithSlide(swipercreative.realIndex);
+  }
+});
+</script>
+{% schema %}
+{
+    "name": "Creative Slider",
+    "class": "index-section creative_slider",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "check1",
+            "label": "Autoplay",
+            "default": true
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Slider Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "collection_image",
+                    "label": "Image"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "collection_mobile_image",
+                    "label": "Mobile Image"
+                },
+                {
+                    "type": "richtext",
+                    "id": "title",
+                    "label": "Title"
+                },
+                {
+                    "type": "richtext",
+                    "id": "text1",
+                    "label": "Content"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Creative Slider"
+        }
+    ]
+}
+{% endschema %}

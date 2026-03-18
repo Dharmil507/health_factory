@@ -1,0 +1,519 @@
+{% style %}
+#shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    color: {{ section.settings.color_text }};
+    background-color: {{ section.settings.color_background }};
+    position: relative;
+    overflow:hidden;
+    .global-container {
+        padding: 0px 200px;
+    }
+}
+.right-icon-render {
+    width: 35px;
+    height: 35px;
+    color: #FFF;
+}
+
+.grid-right-block {
+    background: #682A2F;
+    color: #FFF;
+    padding: 80px;
+    border-radius: 24px;
+}
+
+.grid-right-block h2 {
+    color: inherit !important;
+    text-align: inherit;
+    font-size: 40px !important;
+}
+
+.grid-two-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.grid-left-block {
+    background: #FFD57B;
+    border-radius: 24px;
+    position: relative;
+}
+
+img.centerlizedimage {
+    max-width: 280px;
+    max-height: 280px;
+    z-index: 1;
+}
+
+.all-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 360px;
+    height: 360px;
+}
+img.grid-right-icon {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: 48px;
+    right: 48px;
+}
+
+.grid-right-block {
+    position: relative;
+}
+
+.right-icon-render {
+    position: absolute;
+}
+.behind-block {
+    width: 100%;
+    height: 100%;
+    border-radius: 100%;
+    background: #F99E3D;
+    position: absolute;
+}
+
+.grid-bread {
+    position: absolute;
+}
+
+img.arrow-icon {
+    position: absolute;
+}
+
+img.grid-icon {
+    width: 80px;
+    height: 80px;
+}
+.grid-right-block {
+    position: relative;
+    padding-bottom: 130px;
+}
+
+.right-icon-render {
+    position: absolute;
+}
+
+.grid-left-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div#isgrid-1 {
+    top: 20%;
+    left: 10%;
+}
+
+.grid-title {
+    font-weight: 470;
+    font-size: 20px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'obviouslynarrow_bold';
+}
+
+.grid-bread {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.grid-right-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 40px;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0;
+    max-width: 500px;
+    font-family: 'quicksandsemibold';
+}
+
+div#isgrid-2 {
+    top: 4%;
+    right: 27%;
+}
+
+div#isgrid-3 {
+    top: 44%;
+    right: 6%;
+}
+
+div#isgrid-4 {
+    bottom: 15%;
+    left: 10%;
+}
+
+div#isgrid-5 {
+    right: 24%;
+    bottom: 7%;
+}
+
+img.arrow-icon.is-1 {
+    top: 26px;
+    left: 6px;
+}
+
+img.arrow-icon {
+    max-width: 70px;
+    max-height: 40px;
+}
+
+img.arrow-icon.is-2 {
+    right: 75px;
+    top: 0;
+}
+
+img.arrow-icon.is-3 {
+    right: -31px;
+    max-width: 60px;
+}
+
+img.arrow-icon.is-4 {
+    bottom: 65px;
+    left: 0;
+}
+
+img.arrow-icon.is-5 {
+    bottom: -10px;
+    right: 100px;
+}
+.right-icon-render.is-1 {
+    top: 50%;
+    right: 10%;
+}
+
+.right-icon-render.is-2 {
+    width: 25px;
+    left: 30%;
+    bottom: 10%;
+}
+@media only screen and (max-width: 1660px) {
+    #shopify-section-{{ section.id }} .global-container {
+        padding: 0px 80px;
+    }
+    .all-wrap{
+        width: 310px;
+        height: 310px;
+    }
+    .grid-right-block{
+        padding-bottom: 100px;
+    }
+    div#isgrid-2 {
+        top: 8%;
+    }
+    div#isgrid-5 {
+        bottom: 11%;
+    }
+}
+@media only screen and (max-width: 1500px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.laptop_padding_top }}px;
+        padding-bottom: {{ section.settings.laptop_padding_bottom }}px;
+    }
+}
+@media only screen and (max-width: 1400px) {
+    .grid-right-block {
+    padding: 50px;
+}
+div#isgrid-1 {
+    top: 25%;
+    left: 5%;
+}
+img.grid-right-icon{
+        top: 40px;
+    right: 40px;
+}
+    div#isgrid-2 {
+        top: 3%;
+    }
+        div#isgrid-5 {
+        bottom: 8%;
+        right: 19%;
+    }
+div#isgrid-3 {
+    top: 52%;
+    right: 4%;
+}
+}
+@media only screen and (max-width: 991px) {
+ #shopify-section-{{ section.id }} .global-container {
+        padding: 0px 50px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+     #shopify-section-{{ section.id }} .global-container {
+        padding: 0px 16px;
+    }
+.grid-two-block {
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.grid-left-block {
+    height: 390px;
+}
+
+.all-wrap {
+    width: 190px;
+    height: 190px;
+}
+
+img.centerlizedimage {
+    max-width: 160px;
+}
+
+img.grid-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.grid-title {
+    font-size: 14px;
+}
+
+img.arrow-icon {
+    max-width: 35px;
+    max-height: 25px;
+}
+
+img.arrow-icon.is-3 {
+    max-width: 40px;
+    right: -20px;
+}
+
+img.arrow-icon.is-2 {
+    top: -8px;
+}
+
+img.arrow-icon.is-4 {
+    bottom: 38px;
+}
+
+img.arrow-icon.is-5 {
+    right: 70px;
+}
+
+.grid-right-block {
+    padding: 30px 16px 33px 16px;
+}
+
+.grid-right-block h2 {
+    font-size: 24px !important;
+}
+
+img.grid-right-icon {
+    width: 58px;
+    height: 58px;
+    top: 10px;
+    right: 25px;
+}
+
+.grid-right-text {
+    font-size: 16px;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.right-icon-render.is-1 {
+    width: 25px;
+    height: 25px;
+    top: 51%;
+}
+
+.right-icon-render.is-2 {
+    display: none;
+}
+}
+{% endstyle %}
+
+<div class="section-relative{% if section.settings.custom_class != blank %} {{ section.settings.custom_class }} {% endif %}">
+    <div class="global-container">
+       <div class="grid-two-block">
+            <div class="grid-left-block">
+                <div fade-in-anim class="all-wrap">
+                        <div class="behind-block"></div>
+                        {% if section.settings.image1 != blank %}
+                            <img class="centerlizedimage" src="{{ section.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image1.alt }}">
+                        {% endif %}
+                        {% for block in section.blocks %}
+                        {% if block.settings.image1 != blank %}
+                            <img scale-down-scrub  class="arrow-icon is-{{ forloop.index }}" src="{{ block.settings.image1 | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image1.alt }}">
+                        {% endif %}
+                        {% endfor %} 
+                </div>
+                {% for block in section.blocks %}
+                        <div scale-down-scrub  id="isgrid-{{ forloop.index }}" class="grid-bread">
+                            <div class="grid-icon-wrap">
+                                {% if block.settings.image != blank %}
+                                    <img class="grid-icon" src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="{{ block.settings.image.alt }}">
+                                {% endif %}
+                            </div>
+                            <div class="grid-title">{{ block.settings.name }}</div>
+                        </div>
+                {% endfor %} 
+            </div>
+            <div class="grid-right-block">
+                <h2>{{ section.settings.title }}</h2>
+                <div fade-in-anim class="grid-right-text">{{ section.settings.text }}</div>
+                {% if section.settings.image != blank %}
+                    <img scale-down-scrub class="grid-right-icon" src="{{ section.settings.image | img_url: 'master' }}" width="" height="" alt="{{ section.settings.image.alt }}">
+                {% endif %}
+                 {% for i  in (1..2) %}
+                    <div scale-down-scrub class="right-icon-render is-{{ forloop.index }}">{% render 'stra_icon' %}</div>
+                {% endfor %}
+            </div>
+       </div>
+    </div>
+</div>
+<script>
+
+</script>
+
+{% schema %}
+{
+    "name": "Clean Two Block",
+    "class": "index-section clean_two_block",
+    "settings": [
+        {
+            "type": "text",
+            "id": "custom_class",
+            "label": "Custom Class"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "text",
+            "label": "Description"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Icon"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Product Image"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Top",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 220,
+            "step": 4,
+            "unit": "px",
+            "label": "Desktop Padding Bottom",
+            "default": 36
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Top",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "laptop_padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "Laptop Padding Bottom",
+            "default": 80
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_top",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Top",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "mobile_padding_bottom",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "label": "Mobile Padding Bottom",
+            "default": 20
+        },
+        {
+            "type": "color",
+            "id": "color_text",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "color_background",
+            "label": "Background Color"
+        },
+    ],
+    "blocks": [
+        {
+            "type": "block",
+            "name": "Healthy Block",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image1",
+                    "label": "True Icon"
+                },
+                {
+                    "type": "text",
+                    "id": "name",
+                    "label": "Name"
+                },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Clean Two Block"
+        }
+    ]
+}
+{% endschema %}
